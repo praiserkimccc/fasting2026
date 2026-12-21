@@ -61,6 +61,13 @@ a{color:inherit}button,input,textarea,select{font:inherit;font-size:16px;color:i
 .authline{margin:0 0 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .authline button{border:0;background:none;padding:0;color:var(--accent,#5B3E8C);font-weight:600;font-size:13px;text-decoration:underline;cursor:pointer}
 </style>
+<style>
+#acct{margin:10px 0 14px}
+#acct .abar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px 10px 14px;font-size:14px}
+#acct .abar span{line-height:1.45}
+#acct .abar button{flex:none}
+#acct .authbox{margin-top:10px}
+</style>
 </head>
 <body>
 
@@ -100,6 +107,7 @@ select{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line
 </style>
 <main class="wrap">
 <p class="cap">2026 경인&amp;서울아가페 CCC 금식수련회<br>12/28–30 · 호서대 아산캠퍼스</p>
+<div id="acct" hidden></div>
 <section class="now" aria-roledescription="carousel" aria-label="지금 안내">
 <div class="sl" id="sl" tabindex="0"></div>
 <button type="button" class="arw l" id="slp" aria-label="이전"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
@@ -277,7 +285,7 @@ input[type=text],input[type=password],textarea{width:100%;min-height:48px;border
 </div></details>
 
 <p class="sec">메시지 노트</p>
-<p class="small" style="margin:4px 0 10px">적은 내용은 이 휴대폰에만 저장돼요. 집회별로, 또는 전체를 PDF로 저장할 수 있어요.</p>
+<p class="small" style="margin:4px 0 10px">로그인하면 어느 브라우저에서든 내 노트를 볼 수 있어요. 로그인하지 않으면 이 브라우저에만 저장돼요. 집회별로, 또는 전체를 PDF로 저장할 수 있어요.</p>
 <button type="button" class="btn ghost" data-pdf="all">전체 노트 PDF로 저장</button>
 <p class="small" id="pdfmsg-all" role="status" style="margin:6px 0 0;text-align:center"></p>
 <div id="notes"></div>
@@ -694,9 +702,20 @@ $('lbx').addEventListener('click',()=>{try{lb.close()}catch(x){lb.removeAttribut
 const MSG=[['w-m1','첫째날 저녁집회','12/28 (월)','류정길 목사님 (제주 성안교회)',''],['w-m2','둘째날 새벽기도','12/29 (화)','이종훈 간사님 (성남)',''],['w-m3','둘째날 헌신집회','12/29 (화)','박성민 목사님 (KCCC 대표)',''],['w-m4','셋째날 새벽기도','12/30 (수)','조인환 간사님 (용인)',''],['w-m5','클로징 집회','12/30 (수)','임산호 간사님 (성남지구 책임)','마태복음 14:22-33']];
 const NF=[['t','제목',1],['v','본문',1],['c','내용',5],['a','적용',4],['o','한 줄 정리',2]];
 const notes=store.get('fr-notes',{});
+let noteQ={},noteT=null;
+function queueNote(k,v){if(!LIVE||!ME)return;noteQ[k]=v;clearTimeout(noteT);noteT=setTimeout(flushNotes,900)}
+async function flushNotes(){const q=noteQ;noteQ={};if(!Object.keys(q).length||!ME)return;try{await rpc('fr_set_notes',{p_token:SESS,p_notes:q})}catch(e){noteQ={...q,...noteQ}}}
+addEventListener('pagehide',()=>{if(ME&&Object.keys(noteQ).length){try{fetch(`${SB.url}/rest/v1/rpc/fr_set_notes`,{method:'POST',keepalive:true,headers:{apikey:SB.key,Authorization:'Bearer '+SB.key,'Content-Type':'application/json'},body:JSON.stringify({p_token:SESS,p_notes:noteQ})})}catch(e){}}});
+async function syncNotes(){try{const R=await rpc('fr_get_notes',{p_token:SESS})||[],srv={};R.forEach(x=>srv[x.k]=x.v);
+  const up={};for(const[k,v]of Object.entries(notes))if(v&&!(('n:'+k) in srv)&&!(k.endsWith('-v')&&!v.trim()))up['n:'+k]=v;for(const[k,v]of Object.entries(ws))if(v&&!(('w:'+k) in srv))up['w:'+k]=v;
+  if(Object.keys(up).length){await rpc('fr_set_notes',{p_token:SESS,p_notes:up});Object.assign(srv,up)}
+  for(const[k,v]of Object.entries(srv)){if(k.startsWith('n:'))notes[k.slice(2)]=v;else if(k.startsWith('w:'))ws[k.slice(2)]=v}
+  store.set('fr-notes',notes);store.set('fr-ws',ws);fillNotes()}catch(e){}}
+function clearLocalNotes(){for(const k of Object.keys(notes))delete notes[k];for(const k of Object.keys(ws))delete ws[k];store.set('fr-notes',notes);store.set('fr-ws',ws);fillNotes()}
+function fillNotes(){document.querySelectorAll('#notes [data-n]').forEach(el=>{const[id,f]=[el.dataset.n.replace(/-[a-z]$/,''),el.dataset.n.slice(-1)];const m=MSG.find(x=>x[0]===id);el.value=notes[el.dataset.n]??(f==='v'&&m?m[4]:'')});document.querySelectorAll('[data-ws]').forEach(el=>el.value=ws[el.dataset.ws]||'')}
 const nv=(id,k,txt)=>notes[id+'-'+k]??(k==='v'?txt:'');
 $('notes').innerHTML=MSG.map(([id,t,dt,who,txt])=>`<details class="box" id="${id}"><summary>${t}</summary><div class="in"><p class="small" style="margin-top:0">${dt} · 메신저 · ${who}</p>${NF.map(([k,l,r])=>`<div class="field"><label for="${id}-${k}">${l}</label><textarea id="${id}-${k}" data-n="${id}-${k}" rows="${r}">${esc(nv(id,k,txt))}</textarea></div>`).join('')}<button type="button" class="btn ghost" data-pdf="${id}">이 노트 PDF로 저장</button><p class="small" id="pdfmsg-${id}" role="status" style="margin:6px 0 0;text-align:center"></p></div></details>`).join('');
-$('notes').addEventListener('input',e=>{const t=e.target;if(t.dataset.n){notes[t.dataset.n]=t.value;store.set('fr-notes',notes)}});
+$('notes').addEventListener('input',e=>{const t=e.target;if(t.dataset.n){notes[t.dataset.n]=t.value;store.set('fr-notes',notes);queueNote('n:'+t.dataset.n,t.value)}});
 
 // PDF
 const loadJs=src=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
@@ -857,9 +876,9 @@ const WSQ={warm:{t:'Warm-up',d:'수련회를 시작하며 나를 돌아봐요.',
 const ws=store.get('fr-ws',{});
 for(const k of ['warm','wrap']){const W=WSQ[k];
  $('nm-'+k).innerHTML=`<div class="card" id="n-${k}" style="gap:6px"><span style="font-size:24px;font-weight:700;line-height:1.2">${W.t}</span><span class="small">CCC 경인, 서울아가페 금식수련회 · ${W.d}</span>${W.q.map((q,i)=>`<div class="field" style="margin:14px 0 0"><label for="ws-${k}-${i}" style="color:var(--ink);font-size:15px">Q. ${q}</label><textarea id="ws-${k}-${i}" data-ws="${k}-${i}" rows="4">${esc(ws[k+'-'+i]||'')}</textarea></div>`).join('')}</div>
-<p class="small" style="margin:10px 0">나만 보는 기록이에요. 이 휴대폰에만 저장되고 다른 사람과 나누지 않아요.</p>
+<p class="small" style="margin:10px 0">나만 보는 기록이에요. 다른 사람과 나누지 않아요. 로그인하면 어느 브라우저에서든 볼 수 있어요.</p>
 <button type="button" class="btn ghost" data-pdf="ws-${k}">${W.t} PDF로 저장</button><p class="small" id="pdfmsg-ws-${k}" role="status" style="margin:6px 0 0;text-align:center"></p>`}
-$('v-share').addEventListener('input',e=>{const t=e.target;if(t.dataset.ws){ws[t.dataset.ws]=t.value;store.set('fr-ws',ws)}});
+$('v-share').addEventListener('input',e=>{const t=e.target;if(t.dataset.ws){ws[t.dataset.ws]=t.value;store.set('fr-ws',ws);queueNote('w:'+t.dataset.ws,t.value)}});
 let nmode='share';
 function renderN(){$('nmodes').innerHTML=[['share','간증 나누기'],['warm','Warm-up'],['wrap','Wrap-up']].map(([k,l])=>`<button type="button" data-n="${k}" aria-pressed="${k===nmode}">${l}</button>`).join('');
  for(const k of ['share','warm','wrap'])$('nm-'+k).hidden=k!==nmode}
@@ -928,14 +947,17 @@ ${su?`<div><label for="apw2-${k}">비밀번호 확인</label><input type="passwo
 <p class="small aerr" role="alert" style="margin:0"></p>
 <button class="btn" type="submit">${su?'회원가입하고 시작하기':'로그인'}</button></form>
 <p class="small" style="margin:0">${su?'아이디와 비밀번호는 꼭 기억해 두세요. 이메일이나 전화번호는 받지 않아요.':'비밀번호를 잊었다면 안내 부스에 말해 주세요.'}</p></div>`}
-function gate(){if(!LIVE)return;const need=!ME;$('g-admin').hidden=!ADMIN;if(ADMIN)admLoad();
+let topOpen=false;
+function gate(){if(!LIVE)return;const need=!ME;
+ const A=$('acct');A.hidden=false;A.innerHTML=need?`<div class="abar"><span>로그인하면 기도제목·메시지 노트·Warm-up을 어느 브라우저에서든 볼 수 있어요.</span><button type="button" class="sbtn pri" data-toplogin>${topOpen?'닫기':'로그인'}</button></div>${topOpen?`<div class="authbox" data-k="t">${authHTML('t')}</div>`:''}`:`<div class="abar"><span><b>${esc(ME)}</b> 로그인 중${ADMIN?' · 운영진':''}</span><button type="button" class="sbtn" data-logout>로그아웃</button></div>`;$('g-admin').hidden=!ADMIN;if(ADMIN)admLoad();
  for(const k of ['p','n']){const root=$(k==='p'?'pm-share':'nm-share');
   [...root.children].forEach(el=>{if(el.classList.contains('authbox')){el.hidden=!need;if(need)el.innerHTML=authHTML(k)}else if(el.classList.contains('authline')){el.hidden=need;el.innerHTML=need?'':`<span><b>${esc(ME)}</b> 로그인 중</span><button type="button" data-logout>로그아웃</button>`}else if(el.id!=='pdemo'&&el.id!=='tdemo')el.style.display=need?'none':''})}}
-async function afterLogin(){try{const W=await rpc('fr_whoami',{p_token:SESS}),w=W&&W[0];ADMIN=!!(w&&w.admin)}catch(e){}prayed={};mine=[];cur=null;drawn=false;myCount=0;
+async function afterLogin(){topOpen=false;try{const W=await rpc('fr_whoami',{p_token:SESS}),w=W&&W[0];ADMIN=!!(w&&w.admin)}catch(e){}prayed={};mine=[];cur=null;drawn=false;myCount=0;
  try{const R=await rpc('fr_my_prayer',{p_token:SESS}),x=R&&R[0];myCount=x?x.my_count||0:0;if(x&&x.id)mine=[{dist:x.dist,role:x.role,camp:x.camp,name:x.name,text:x.body}]}catch(e){}
- gate();renderPray();loadT()}
-document.addEventListener('click',async e=>{const a=e.target.closest('[data-am]');if(a){const k=a.closest('.authbox').dataset.k,v=$('aid-'+k).value;amode=a.dataset.am;gate();$('aid-'+k).value=v;$('aid-'+k).focus();return}
- if(e.target.closest('[data-logout]')){try{await rpc('fr_logout',{p_token:SESS})}catch(err){}setSess();prayed={};mine=[];cur=null;drawn=false;TL=[];gate();renderPray()}});
+ gate();renderPray();loadT();syncNotes()}
+document.addEventListener('click',async e=>{if(e.target.closest('[data-toplogin]')){topOpen=!topOpen;gate();if(topOpen)$('aid-t').focus();return}
+ const a=e.target.closest('[data-am]');if(a){const k=a.closest('.authbox').dataset.k,v=$('aid-'+k).value;amode=a.dataset.am;gate();$('aid-'+k).value=v;$('aid-'+k).focus();return}
+ if(e.target.closest('[data-logout]')){await flushNotes();try{await rpc('fr_logout',{p_token:SESS})}catch(err){}setSess();clearLocalNotes();prayed={};mine=[];cur=null;drawn=false;TL=[];gate();renderPray()}});
 document.addEventListener('submit',async e=>{const f=e.target;if(!f.closest||!f.closest('.authbox'))return;e.preventDefault();
  const k=f.dataset.k,id=$('aid-'+k).value.trim().toLowerCase(),pw=$('apw-'+k).value,err=f.querySelector('.aerr'),btn=f.querySelector('button[type=submit]');
  if(!/^[a-z0-9_]{4,20}$/.test(id)){err.textContent='아이디는 영문 소문자, 숫자, _ 로 4–20자예요.';return}
@@ -960,7 +982,7 @@ renderNow();renderSched();renderPray();route();
  gate();if(!ME){renderPray();return}
  try{const R=await rpc('fr_my_prayer',{p_token:SESS}),x=R&&R[0];myCount=x?x.my_count||0:0;if(x&&x.id)mine=[{dist:x.dist,role:x.role,camp:x.camp,name:x.name,text:x.body}]}catch(e){}
  cur=null;if(drawn)await pickLive();else renderPray();
- loadT();})();
+ loadT();syncNotes();})();
 setInterval(()=>{if(!LIVE||!ME)return;if(document.visibilityState==='visible'&&$('v-share').classList.contains('on')&&nmode==='share')loadT()},45000);
 setInterval(()=>{if(!preview){renderNow();renderSched()}},30000);
 }
