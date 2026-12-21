@@ -114,7 +114,7 @@ select{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line
 <button type="button" class="arw r" id="sln" aria-label="다음"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
 <div class="pos" id="slpos" aria-live="polite"></div>
 </section>
-<details class="pv small"><summary>운영진용 · 다른 시간으로 미리보기</summary>
+<details class="pv small" id="pvbox" hidden><summary>운영진용 · 다른 시간으로 미리보기</summary>
 <label for="pvsel">미리볼 시간</label>
 <select id="pvsel"></select>
 </details>
@@ -948,7 +948,8 @@ ${su?`<div><label for="apw2-${k}">비밀번호 확인</label><input type="passwo
 <button class="btn" type="submit">${su?'회원가입하고 시작하기':'로그인'}</button></form>
 <p class="small" style="margin:0">${su?'아이디와 비밀번호는 꼭 기억해 두세요. 이메일이나 전화번호는 받지 않아요.':'비밀번호를 잊었다면 안내 부스에 말해 주세요.'}</p></div>`}
 let topOpen=false;
-function gate(){if(!LIVE)return;const need=!ME;
+function pvShow(){const on=ADMIN||!LIVE;$('pvbox').hidden=!on;if(!on&&preview){preview=null;viewDay=null;$('pvsel').value='';renderNow();renderSched()}}
+function gate(){if(!LIVE)return;const need=!ME;pvShow();
  const A=$('acct');A.hidden=false;A.innerHTML=need?`<div class="abar"><span>로그인하면 기도제목·메시지 노트·Warm-up을 어느 브라우저에서든 볼 수 있어요.</span><button type="button" class="sbtn pri" data-toplogin>${topOpen?'닫기':'로그인'}</button></div>${topOpen?`<div class="authbox" data-k="t">${authHTML('t')}</div>`:''}`:`<div class="abar"><span><b>${esc(ME)}</b> 로그인 중${ADMIN?' · 운영진':''}</span><button type="button" class="sbtn" data-logout>로그아웃</button></div>`;$('g-admin').hidden=!ADMIN;if(ADMIN)admLoad();
  for(const k of ['p','n']){const root=$(k==='p'?'pm-share':'nm-share');
   [...root.children].forEach(el=>{if(el.classList.contains('authbox')){el.hidden=!need;if(need)el.innerHTML=authHTML(k)}else if(el.classList.contains('authline')){el.hidden=need;el.innerHTML=need?'':`<span><b>${esc(ME)}</b> 로그인 중</span><button type="button" data-logout>로그아웃</button>`}else if(el.id!=='pdemo'&&el.id!=='tdemo')el.style.display=need?'none':''})}}
@@ -976,7 +977,7 @@ $('admPw').addEventListener('submit',async e=>{e.preventDefault();const u=$('adm
  try{await rpc('fr_admin_reset_pw',{p_token:SESS,p_uid:u,p_new:n});$('admMsg').textContent=`${u}의 비밀번호를 바꿨어요. 새 비밀번호를 본인에게 알려 주세요.`;$('admNew').value='';if(u===ME){setSess();gate();renderPray()}}
  catch(x){const m=String(x.message||x);$('admMsg').textContent=/no user/.test(m)?'그 아이디는 없어요.':/bad pw/.test(m)?'새 비밀번호는 6자 이상이에요.':errMsg(x)}});
 renderNow();renderSched();renderPray();route();
-(async()=>{try{if(await rpc('fr_ping')!==1)return}catch(e){return}
+(async()=>{try{if(await rpc('fr_ping')!==1){$('pvbox').hidden=false;return}}catch(e){$('pvbox').hidden=false;return}
  LIVE=true;prayed={};mine=[];$('pdemo').hidden=true;$('tdemo').hidden=true;
  if(SESS){try{const W=await rpc('fr_whoami',{p_token:SESS}),w=W&&W[0];ME=w?w.uid:'';ADMIN=!!(w&&w.admin);if(!ME)setSess()}catch(e){ME=''}}
  gate();if(!ME){renderPray();return}
