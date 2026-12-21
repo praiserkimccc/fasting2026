@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-title" content="금식수련회">
+<meta name="theme-color" content="#5B3E8C">
+<title>2026 경인&amp;아가페 금식수련회</title>
+<meta name="claude:search" content="금식수련회 참가자용 모바일 가이드북 웹앱. 지금 진행 중인 순서를 시간에 맞춰 알려주고, 시간표, 강의실과 모임 장소, 교내 지도, QT와 메시지 노트, 기도카드, 기도제목 나눔을 한곳에서 봅니다. 보라색과 하늘색 수련회 포스터 색을 쓴 휴대폰용 화면입니다.">
+<style>
+@font-face{font-family:Paperlogy;src:url(fonts/Paperlogy-4Regular.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Paperlogy;src:url(fonts/Paperlogy-5Medium.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Paperlogy;src:url(fonts/Paperlogy-6SemiBold.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Paperlogy;src:url(fonts/Paperlogy-7Bold.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#EEF3FB,#140F24);--ink:light-dark(#1E1733,#EEEAF7);--mute:light-dark(#554D6B,#B5ADC9);--card:light-dark(#FFFFFF,#1F1834);--line:light-dark(#DCD6EA,#3A3157);--pu:light-dark(#5B3E8C,#4A3275);--soft:light-dark(#E6DEF3,#2D2447);--acc:light-dark(#5B3E8C,#C9B3F2);--onpu:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Paperlogy,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px}
+h2{font-size:28px;line-height:1.2;font-weight:700;margin:6px 0 4px}
+h3{font-size:18px;margin:0}
+a{color:inherit}button,input,textarea,select{font:inherit;font-size:16px;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.small{font-size:14px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style>
+.frow2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#findform label{display:block;font-size:13px;font-weight:500;color:var(--mute);margin-bottom:4px}
+#findform select,#findform input{width:100%;box-sizing:border-box}
+#findform select:disabled{opacity:.55}
+.rcard{margin-top:12px;gap:4px}
+.rcard .rk{font-size:13px;font-weight:500;color:var(--mute)}
+.rcard .rv{font-size:17px;font-weight:700;line-height:1.4;margin-top:2px}
+.rcard .rw{font-size:14px;color:var(--mute);margin-top:2px}
+.rcard .rr{margin-top:8px;font-size:15px}
+.rcard+.rcard{margin-top:10px}
+</style>
+<style>
+.authbox{display:grid;gap:12px}
+.authbox form{display:grid;gap:12px}
+.authbox .seg{grid-template-columns:1fr 1fr;margin:0}
+.authbox input{width:100%;box-sizing:border-box}
+.authline{margin:0 0 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.authline button{border:0;background:none;padding:0;color:var(--accent,#5B3E8C);font-weight:600;font-size:13px;text-decoration:underline;cursor:pointer}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:#EBD5EC}
+.hero img{display:block;width:100%;height:auto;max-width:1200px;margin:0 auto}
+.cap{font-size:13px;color:var(--mute);margin:12px 0 10px}
+</style>
+<header class="hero">
+<img src="img/banner.webp" alt="2026 CCC 금식수련회 NO WAY? GOD'S WAY! 길이 없는 곳에 길을 만드시는 하나님 (사 43:18-21)" width="2576" height="464">
+</header>
+
+<style>
+.now{position:relative;margin-top:0;background:var(--card);border-radius:20px;box-shadow:0 12px 32px rgba(30,23,51,.18);container-type:inline-size}
+.sl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:20px;aspect-ratio:16/9}.sl::-webkit-scrollbar{display:none}
+.sd{flex:0 0 100%;min-width:0;height:100%;overflow:hidden;scroll-snap-align:start;padding:4.5cqw 10cqw;display:flex;flex-direction:column;justify-content:center;gap:2.2cqw}
+.sd>*{flex:none}.sd p.msg1{-webkit-line-clamp:1}.sd p.p4{-webkit-line-clamp:4}
+.sd.hero1{background:#F4F6FB url(img/now-bg.webp) center/cover no-repeat;color:#1E1733;padding:6.6cqw 10cqw 3cqw;gap:1.8cqw;justify-content:flex-start}
+.sd.hero1 .when,.sd.hero1 .lab{color:#554D6B}.sd.hero1 .more{color:#5B3E8C}.sd.hero1 .big b{color:#5B3E8C}.sd.hero1 .next{color:#554D6B}
+.sd.img{padding:0;display:block;background:var(--soft)}.sd.img img{display:block;width:100%;height:100%;object-fit:cover}
+.sd p{margin:0;font-size:clamp(13px,4cqw,17px);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sd .lab{font-size:clamp(12px,3.4cqw,14px);color:var(--mute);font-weight:500}
+.sd .ttl{font-size:clamp(20px,6.4cqw,30px);line-height:1.25;font-weight:700}
+.sd .more{align-self:flex-start;font-size:clamp(13px,3.6cqw,15px);font-weight:500;color:var(--acc);text-decoration:none;padding:2px 0}
+.arw{position:absolute;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;box-shadow:0 2px 8px rgba(30,23,51,.15);padding:0}
+.arw.l{left:-8px}.arw.r{right:-8px}.arw[disabled]{opacity:.35}
+.pos{position:absolute;right:12px;bottom:10px;font-size:12px;color:#fff;background:rgba(20,15,36,.5);padding:2px 9px;border-radius:999px;font-variant-numeric:tabular-nums;pointer-events:none}.pos:empty{display:none}
+.now .when{display:flex;justify-content:space-between;gap:8px;font-size:clamp(12px,3.5cqw,14px);color:var(--mute);font-weight:700}
+.now .big{font-size:clamp(21px,6.8cqw,32px);line-height:1.22;font-weight:700;margin:0}
+.now .big b{color:var(--acc)}
+.bar{height:6px;border-radius:9px;background:var(--soft);overflow:hidden;flex:none}.bar i{display:block;height:100%;background:var(--pu)}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:999px;background:var(--soft);text-decoration:none;font-weight:500;font-size:14px}
+.next{font-size:clamp(13px,3.6cqw,15px);color:var(--mute)}
+.pv{margin-top:6px}.pv summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+select{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 10px}
+</style>
+<main class="wrap">
+<p class="cap">2026 경인&amp;서울아가페 CCC 금식수련회<br>12/28–30 · 호서대 아산캠퍼스</p>
+<section class="now" aria-roledescription="carousel" aria-label="지금 안내">
+<div class="sl" id="sl" tabindex="0"></div>
+<button type="button" class="arw l" id="slp" aria-label="이전"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+<button type="button" class="arw r" id="sln" aria-label="다음"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+<div class="pos" id="slpos" aria-live="polite"></div>
+</section>
+<details class="pv small"><summary>운영진용 · 다른 시간으로 미리보기</summary>
+<label for="pvsel">미리볼 시간</label>
+<select id="pvsel"></select>
+</details>
+
+<style>
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:12px 0;margin-top:8px}
+nav.tabs a{min-height:42px;display:flex;align-items:center;justify-content:center;border-radius:12px;font-size:14px;text-decoration:none;font-weight:600;background:var(--card);border:1px solid var(--line)}
+nav.tabs a[aria-current=page]{background:var(--pu);color:var(--onpu);border-color:var(--pu)}
+.view{display:none;padding:4px 0 48px}.view.on{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chips button{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:500;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--soft);color:var(--acc);border-color:var(--soft)}
+.row{display:flex;gap:14px;padding:12px;border-bottom:1px solid var(--line);border-radius:10px}
+.row .t{flex:none;width:106px;font-variant-numeric:tabular-nums;color:var(--mute)}
+.row.cur{background:var(--soft);font-weight:700}.row.cur .t{color:var(--acc)}
+.row.done{opacity:.5}
+</style>
+<nav class="tabs" aria-label="메뉴">
+<a href="#schedule" data-v="schedule">일정</a>
+<a href="#pray" data-v="pray">기도</a>
+<a href="#word" data-v="word">말씀</a>
+<a href="#song" data-v="song">찬양</a>
+<a href="#share" data-v="share">나눔</a>
+<a href="#data" data-v="data">자료</a>
+<a href="#find" data-v="find">검색</a>
+<a href="#guide" data-v="guide">안내</a>
+<a href="#ad" data-v="ad">광고</a>
+</nav>
+
+<section class="view" id="v-schedule">
+<h2>일정</h2>
+<div class="chips" id="days"></div>
+<p class="small" id="dtheme" style="margin:0 0 4px;font-weight:500"></p>
+<div id="rows"></div>
+</section>
+
+<style>
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:12px 0}
+.box>summary{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 18px;font-weight:700;cursor:pointer;list-style:none}
+.box>summary::-webkit-details-marker{display:none}
+.box>summary::after{content:'+';font-size:22px;color:var(--acc);flex:none}.box[open]>summary::after{content:'–'}
+.box .in{padding:0 18px 18px}
+.box ol,.box ul{margin:0;padding-left:22px}.box li{margin:6px 0}
+.verse{background:var(--soft);border-radius:12px;padding:12px 14px;margin:0 0 12px;font-size:15px}
+.note{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:14px;margin:10px 0}
+.sec{font-size:15px;font-weight:700;color:var(--acc);margin:28px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:grid;gap:14px}
+.tag{justify-self:start;background:var(--pu);color:var(--onpu);font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px}
+.ptext{font-size:19px;line-height:1.7;margin:0}
+.btn{width:100%;min-height:46px;border-radius:14px;border:0;background:var(--pu);color:var(--onpu);font-weight:500;font-size:16px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);min-height:42px}
+.btn.did{background:var(--soft);color:var(--ink)}
+.stack{display:grid;gap:12px;margin-top:14px}
+form{display:grid;gap:14px}
+label{font-size:14px;color:var(--mute);font-weight:700}
+input[type=text],input[type=password],textarea{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:10px 14px}
+.chk{display:flex;gap:10px;align-items:center;color:var(--ink);min-height:44px;font-weight:400}
+.chk input{width:20px;height:20px}
+.mine{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:6px}
+</style>
+<section class="view" id="v-pray">
+<style>
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:light-dark(#E7E8EE,#2A2540);padding:4px;border-radius:14px;margin:12px 0 18px}
+.seg button{min-height:38px;border:0;border-radius:10px;background:transparent;font-weight:500;font-size:14px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(30,23,51,.12)}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ph .where{font-size:14px;color:var(--mute);font-weight:700}
+.ph select{width:auto;min-height:40px;font-size:14px;padding:0 8px;border-radius:10px}
+.plinks{display:flex;justify-content:space-between;gap:10px;margin-top:6px}
+.tl{background:none;border:0;padding:8px 2px;min-height:40px;font-weight:500;font-size:14px;color:var(--acc)}
+.back{background:none;border:0;padding:10px 0;min-height:44px;font-size:15px;color:var(--mute)}
+.demo{font-size:13px;color:var(--mute);margin:20px 0 0;text-align:center}
+.ptitle{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 10px}
+.ptitle h3{font-size:18px}
+.sbtns{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.sbtn{min-height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:500;font-size:14px}
+.sbtn.pri{background:var(--pu);color:var(--onpu);border-color:var(--pu)}
+.sbtn.done{background:var(--soft);color:var(--acc);border-color:var(--soft)}
+.psec{margin-top:30px}
+</style>
+<h2>기도</h2>
+<div class="seg" id="pmodes" role="group" aria-label="기도 메뉴"></div>
+
+<div id="pm-share">
+<div class="authbox" data-k="p" hidden></div>
+<p class="small authline" data-k="p" hidden></p>
+<section aria-labelledby="mytitle">
+<div class="ptitle"><h3 id="mytitle">내 기도제목</h3></div>
+<button class="btn ghost" type="button" id="addBtn" hidden>내 기도제목 입력하기</button>
+<div id="p-mycard" hidden>
+<div class="card">
+<span class="where small" id="mywhere" style="font-weight:700"></span>
+<p class="ptext" id="mytext" style="white-space:pre-wrap"></p>
+</div>
+<div class="sbtns" style="margin-top:10px"><button type="button" class="sbtn" id="editBtn">수정하기</button></div>
+</div>
+<div id="p-post" hidden>
+<form id="pform">
+<div><label for="fdist">지구</label><select id="fdist"></select></div>
+<div><label for="frole">구분</label><select id="frole"><option value="">구분을 고르세요</option><option>순장</option><option>순원</option><option>나사렛</option><option>간사</option></select></div>
+<div><label for="fcamp">캠퍼스</label><input type="text" id="fcamp" placeholder="예) 인하대" autocomplete="off"></div>
+<div><label for="fname">이름</label><input type="text" id="fname" placeholder="예) 김하늘" autocomplete="off"></div>
+<label class="chk"><input type="checkbox" id="fanon"> 이름 대신 '익명'으로 올리기</label>
+<div><label for="ftext">기도제목</label><textarea id="ftext" rows="5" placeholder="함께 기도받고 싶은 제목을 적어 주세요"></textarea></div>
+<p class="small" id="ferr" role="alert" style="margin:0"></p>
+<button class="btn" type="submit" id="fsubmit">기도제목 올리기</button>
+<button class="btn ghost" type="button" id="fcancel">취소</button>
+</form>
+</div>
+</section>
+
+<section class="psec" id="p-share" aria-labelledby="sharetitle">
+<div class="ptitle"><h3 id="sharetitle">함께 기도하기</h3>
+<label for="pscope" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">뽑을 범위</label>
+<select id="pscope" style="width:auto;min-height:40px;font-size:14px;padding:0 8px;border-radius:10px"><option value="all">전체</option><option value="mine">우리 지구</option><option value="other">다른 지구</option></select></div>
+<button class="btn" id="firstDraw" type="button">랜덤 기도제목 뽑기</button>
+<div id="p-drawn" hidden>
+<div class="card">
+<span class="where small" id="pwhere" style="font-weight:700"></span>
+<p class="ptext" id="ptext"></p>
+<span class="small" id="pmeta"></span>
+</div>
+<div class="sbtns" style="margin-top:10px">
+<button type="button" class="sbtn" id="drawBtn">다른 기도제목 뽑기</button>
+<button type="button" class="sbtn pri" id="prayBtn">기도했어요</button>
+</div>
+</div>
+<p class="small" id="pcount" style="margin:12px 0 0"></p>
+</section>
+<p class="demo" id="pdemo">체험판 · 기록은 이 휴대폰에만 저장되고, 다른 사람의 기도제목은 예시예요.</p>
+</div>
+
+<div id="pm-cards" hidden>
+<p class="small" style="margin-top:0">2026 경인CCC+서울아가페 금식수련회 기도카드</p>
+<div id="cards"></div>
+</div>
+
+<div id="pm-chain" hidden>
+<div class="card"><h3>연쇄기도체인</h3><p style="margin:0"><span class="small" style="font-weight:500">장소</span><br><b>생활관 D동 1층 휴게실</b></p><p style="margin:0">수련회 기간 동안 이어서 중보하는 연쇄기도체인 시간표는 준비 중이에요. 정해지면 이곳에 올라와요.</p><a class="go" href="https://map.naver.com/p/search/%ED%98%B8%EC%84%9C%EB%8C%80%ED%95%99%EA%B5%90%20%EC%95%84%EC%82%B0%EC%BA%A0%ED%8D%BC%EC%8A%A4%20%EC%83%9D%ED%99%9C%EA%B4%80%20D%EB%8F%99" target="_blank" rel="noopener">생활관 D동 길찾기</a></div>
+</div>
+</section>
+
+<style>
+.gal{display:grid;gap:10px;margin:12px 0}
+.gal button{padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);display:block;width:100%}
+.gal img{display:block;width:100%;height:auto}
+.field{display:grid;gap:6px;margin:12px 0}
+.field textarea{min-height:96px}
+</style>
+<section class="view" id="v-word">
+<h2>말씀</h2>
+<p class="small">QT 본문과 집회 메시지를 들으며 적는 노트예요.</p>
+
+<details class="box" id="w-qt"><summary>풍삶 QT</summary><div class="in">
+<div class="chips" id="qtdays"></div>
+<div class="gal" id="qtgal"></div>
+<p class="small">이미지를 누르면 크게 볼 수 있어요.</p>
+<details class="box"><summary>QT 방법</summary><div class="in">
+<p><b>하나님께 귀를 기울이는 것을 배웁시다!</b> 성경은 하나님께서 우리에게 친히 쓰신 편지예요. “주님, 당신의 권면과 명령들을 이해하고 순종하도록 도와주옵소서.”라는 자세로 읽어요.</p>
+<p><b>준비</b> · 성경, 펜, 종이, 조용한 곳. 성령께서 인도해 주시도록 먼저 기도해요.</p>
+<p><b>관찰</b> · “이 구절이 무엇을 말하는가?” 여러 번 읽거나 그대로 옮겨 적어 보세요.</p>
+<p><b>해석</b> · “이 구절은 무엇을 의미하는가? 하나님과 인간에 대하여 무엇을 말하는가?”</p>
+<p><b>적용</b> · “이 구절은 나의 생활에 어떻게 적용되는가?”</p>
+<ul><li>순종해야 할 명령이 있는가?</li><li>요구할 수 있는 약속이 있는가?</li><li>고백해야 할 죄가 있는가?</li><li>바꾸어야 할 태도가 있는가?</li><li>본받을 만한 모범이 있는가?</li></ul>
+</div></details>
+<p class="small">2027년에도 CCC 큐티책 〈풍삶〉으로 큐티하세요. 책·PDF·바인더는 <a href="https://cccnews.shop.blogpay.co.kr/">풍삶 · cccletter</a>, 웹으로는 <a href="https://www.kccc.org/?p=qt">CCC COMMUNITAS</a>에서 볼 수 있어요.</p>
+</div></details>
+
+<p class="sec">메시지 노트</p>
+<p class="small" style="margin:4px 0 10px">적은 내용은 이 휴대폰에만 저장돼요. 집회별로, 또는 전체를 PDF로 저장할 수 있어요.</p>
+<button type="button" class="btn ghost" data-pdf="all">전체 노트 PDF로 저장</button>
+<p class="small" id="pdfmsg-all" role="status" style="margin:6px 0 0;text-align:center"></p>
+<div id="notes"></div>
+
+</section>
+
+<section class="view" id="v-song">
+<h2>찬양</h2>
+<div class="card" id="s-list" style="margin-top:12px;gap:10px">
+<span class="small" style="font-weight:500">유튜브 재생목록</span>
+<span style="font-size:19px;font-weight:700;line-height:1.35">26년 경인,서울아가페 금식수련회</span>
+<p style="margin:0">수련회에서 함께 부를 찬양을 미리 듣고 마음을 준비해요.</p>
+<a class="btn" href="https://www.youtube.com/playlist?list=PLV5qabQmUlW4" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>유튜브에서 재생하기</a>
+</div>
+<p class="small" style="margin:10px 0 0">유튜브 앱이나 새 창에서 열려요.</p>
+<p class="sec">집회 찬양</p>
+<style>
+.songs{list-style:none;margin:10px 0 0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:18px}
+.song{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}.song:last-child{border-bottom:0}
+.sn{flex:none;width:20px;color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
+.st{flex:1;font-size:15px;line-height:1.4}
+.sl2{flex:none;display:flex;gap:6px}
+.sl2 a{min-height:32px;display:inline-flex;align-items:center;padding:0 10px;border-radius:999px;border:1px solid var(--line);font-size:13px;font-weight:500;text-decoration:none;color:var(--acc)}
+</style>
+<ol class="songs"><li class="song"><span class="sn">1</span><span class="st">오 주여 당신 앞에</span><span class="sl2"><a href="https://praiserkim.notion.site/43c01e3cf13181ca9f7bd3509226361f" target="_blank" rel="noopener">가사</a><a href="https://www.youtube.com/watch?v=A9QwIna4A60" target="_blank" rel="noopener">영상</a></span></li><li class="song"><span class="sn">2</span><span class="st">GOODBYE YESTERDAY</span><span class="sl2"><a href="https://praiserkim.notion.site/43c01e3cf1318135b529d9c1c62ffe45" target="_blank" rel="noopener">가사</a><a href="https://www.youtube.com/watch?v=nXdCbTGxmFk" target="_blank" rel="noopener">영상</a></span></li><li class="song"><span class="sn">3</span><span class="st">불 가운데 있을 때</span><span class="sl2"><a href="https://praiserkim.notion.site/43c01e3cf13181c49a6cf18bb791a115" target="_blank" rel="noopener">가사</a><a href="https://www.youtube.com/watch?v=AntLvkOmu2Y" target="_blank" rel="noopener">영상</a></span></li><li class="song"><span class="sn">4</span><span class="st">주의 손이</span><span class="sl2"><a href="https://praiserkim.notion.site/43c01e3cf13181348d46ca3b0d7f1991" target="_blank" rel="noopener">가사</a><a href="https://www.youtube.com/watch?v=xW5gim_oTjo" target="_blank" rel="noopener">영상</a></span></li><li class="song"><span class="sn">5</span><span class="st">하나님이 원하시는 예배는</span><span class="sl2"><a href="https://praiserkim.notion.site/43c01e3cf131814dbdb0ca34ff9d1d9e" target="_blank" rel="noopener">가사</a><a href="https://www.youtube.com/watch?v=2Po4TGNM_24" target="_blank" rel="noopener">영상</a></span></li><li class="song"><span class="sn">6</span><span class="st">깨끗게 해</span><span class="sl2"><a href="https://praiserkim.notion.site/43c01e3cf131815e8a23fa6bc1d513ec" target="_blank" rel="noopener">가사</a><a href="https://www.youtube.com/watch?v=_y5akg1G14s" target="_blank" rel="noopener">영상</a></span></li><li class="song"><span class="sn">7</span><span class="st">GOODBYE YESTERDAY (한영)</span><span class="sl2"><a href="https://praiserkim.notion.site/43c01e3cf1318174ac7cde5fd4789162" target="_blank" rel="noopener">가사</a><a href="https://www.youtube.com/watch?v=mAk5sfh6CnE" target="_blank" rel="noopener">영상</a></span></li><li class="song"><span class="sn">8</span><span class="st">우린 쉬지 않으리</span><span class="sl2"><a href="https://praiserkim.notion.site/43c01e3cf1318135a44bdb95f5ee5f35" target="_blank" rel="noopener">가사</a><a href="https://www.youtube.com/watch?v=6_E6OKtLv0Q" target="_blank" rel="noopener">영상</a></span></li><li class="song"><span class="sn">9</span><span class="st">내 기쁨 되신 주</span><span class="sl2"><a href="https://praiserkim.notion.site/43c01e3cf13181668eb1de3b9c75369d" target="_blank" rel="noopener">가사</a><a href="https://www.youtube.com/watch?v=DRIl2iVWdfo" target="_blank" rel="noopener">영상</a></span></li><li class="song"><span class="sn">10</span><span class="st">Way Maker (길을 만드시는 분)</span><span class="sl2"><a href="https://praiserkim.notion.site/43c01e3cf131810faf74ecf56a76205d" target="_blank" rel="noopener">가사</a><a href="https://www.youtube.com/watch?v=fsSJ_fbsHAo" target="_blank" rel="noopener">영상</a></span></li><li class="song"><span class="sn">11</span><span class="st">자유</span><span class="sl2"><a href="https://praiserkim.notion.site/43c01e3cf131814dac88e69545f9f098" target="_blank" rel="noopener">가사</a><a href="https://www.youtube.com/watch?v=UxoZGxoBR1o" target="_blank" rel="noopener">영상</a></span></li><li class="song"><span class="sn">12</span><span class="st">감사와 찬양 드리며</span><span class="sl2"><a href="https://praiserkim.notion.site/43c01e3cf13180bf9521ed89cdc51aab" target="_blank" rel="noopener">가사</a><a href="https://www.youtube.com/watch?v=pI0W1trCI98" target="_blank" rel="noopener">영상</a></span></li><li class="song"><span class="sn">13</span><span class="st">주의 밝은 빛으로</span><span class="sl2"><a href="https://praiserkim.notion.site/43c01e3cf13180eaa7fae6886e9d28ee" target="_blank" rel="noopener">가사</a><a href="https://www.youtube.com/watch?v=A7SrLerGDKI" target="_blank" rel="noopener">영상</a></span></li><li class="song"><span class="sn">14</span><span class="st">그는 졸지 않고</span><span class="sl2"><a href="https://praiserkim.notion.site/43c01e3cf13180c0a3bafb3a271698ba" target="_blank" rel="noopener">가사</a><a href="https://www.youtube.com/watch?v=94sMLiehJ8U" target="_blank" rel="noopener">영상</a></span></li><li class="song"><span class="sn">15</span><span class="st">보라 새 일을</span><span class="sl2"><a href="https://praiserkim.notion.site/43c01e3cf1318082b8edfd68293c7cde" target="_blank" rel="noopener">가사</a><a href="https://www.youtube.com/watch?v=VS144lgUImU" target="_blank" rel="noopener">영상</a></span></li><li class="song"><span class="sn">16</span><span class="st">푯대를 향하여</span><span class="sl2"><a href="https://praiserkim.notion.site/43c01e3cf13180fca100c868252840a7" target="_blank" rel="noopener">가사</a><a href="https://www.youtube.com/watch?v=KAIuTUg7iR4" target="_blank" rel="noopener">영상</a></span></li><li class="song"><span class="sn">17</span><span class="st">오직 주만이</span><span class="sl2"><a href="https://praiserkim.notion.site/43c01e3cf13180c9b01ad63b9f3ce3f3" target="_blank" rel="noopener">가사</a><a href="https://www.youtube.com/watch?v=Nz_ajlUving" target="_blank" rel="noopener">영상</a></span></li><li class="song"><span class="sn">18</span><span class="st">보라 너희는 두려워 말고</span><span class="sl2"><a href="https://praiserkim.notion.site/43c01e3cf13180c19339cd7bd6faf7a4" target="_blank" rel="noopener">가사</a><a href="https://www.youtube.com/watch?v=Nz_ajlUving" target="_blank" rel="noopener">영상</a></span></li></ol>
+<p class="small" style="margin:8px 0 0">"가사"는 노션 가이드북의 가사 페이지, "영상"은 유튜브 재생목록 속 그 곡으로 열려요.</p>
+</section>
+
+<style>
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute)}
+td.rm{font-weight:700;white-space:nowrap}
+tr.me td{background:var(--soft)}
+.search{margin:4px 0 10px}
+.go{display:inline-flex;align-items:center;gap:3px;margin-top:4px;font-size:13px;font-weight:500;color:var(--acc);text-decoration:none;white-space:nowrap}
+.go svg{flex:none}
+.tip{display:block;margin-top:4px;font-size:12px;font-weight:500;color:var(--acc);line-height:1.45;white-space:normal}
+.blds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.blds a{display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:42px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-size:14px;font-weight:500}
+.blds a span{color:var(--acc);font-size:13px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:4.5em;margin-inline-start:-5em;color:var(--mute);font-size:13px}}
+</style>
+<section class="view" id="v-share">
+<style>
+.tbar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.tbar select{width:auto;min-height:38px;font-size:14px;padding:0 8px;border-radius:10px;flex:1 1 0}
+.post{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;gap:8px;margin-top:10px}
+.post .meta{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute);font-weight:500}
+.post .txt{margin:0;white-space:pre-wrap;line-height:1.7}
+.rx{display:flex;flex-wrap:wrap;gap:6px}
+.rx button{min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:500;font-variant-numeric:tabular-nums}
+.rx button[aria-pressed=true]{background:var(--soft);color:var(--acc);border-color:var(--soft)}
+.rx .del{margin-left:auto;border:0;color:var(--mute);background:none}
+</style>
+<h2>나눔</h2>
+<div class="seg" id="nmodes" role="group" aria-label="나눔 메뉴"></div>
+<div id="nm-share">
+<div class="authbox" data-k="n" hidden></div>
+<p class="small authline" data-k="n" hidden></p>
+<div class="card" id="n-write" style="gap:10px">
+<span class="ttl" style="font-size:18px;font-weight:700">오늘 하루의 간증을 나눠주세요.</span>
+<button class="btn" type="button" id="tOpen">간증 나누기</button>
+<form id="tform" hidden>
+<div><label for="tdist">지구</label><select id="tdist"></select></div>
+<div><label for="trole">구분</label><select id="trole"><option value="">구분을 고르세요</option><option>순장</option><option>순원</option><option>나사렛</option><option>간사</option></select></div>
+<div><label for="tname">이름</label><input type="text" id="tname" placeholder="예) 김하늘" autocomplete="off"></div>
+<label class="chk"><input type="checkbox" id="tanon"> 이름 대신 '익명'으로 올리기</label>
+<div><label for="ttext">간증</label><textarea id="ttext" rows="5" placeholder="오늘 하루 하나님께서 하신 일을 적어 주세요"></textarea></div>
+<p class="small" id="terr" role="alert" style="margin:0"></p>
+<button class="btn" type="submit">올리기</button>
+<button class="btn ghost" type="button" id="tCancel">취소</button>
+</form>
+</div>
+<div class="tbar">
+<label for="tsort" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">정렬</label>
+<select id="tsort"><option value="new">최신순</option><option value="rx">반응순</option></select>
+<label for="tfdist" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">지구</label>
+<select id="tfdist"></select>
+<label for="tfday" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">날짜</label>
+<select id="tfday"></select>
+</div>
+<div id="tlist"></div>
+<p class="demo" id="tdemo">체험판 · 내가 올린 간증과 반응은 이 휴대폰에만 저장되고, 다른 사람의 간증은 예시예요.</p>
+</div>
+<div id="nm-warm" hidden></div>
+<div id="nm-wrap" hidden></div>
+</section>
+
+<section class="view" id="v-ad">
+<h2>광고</h2>
+<div class="card" id="a-offer" style="margin-top:12px;gap:8px">
+<span class="small" style="font-weight:500">둘째날 헌신집회</span>
+<span style="font-size:18px;font-weight:700;line-height:1.4">JEMI 헌신결의와 헌금</span>
+<p style="margin:0">둘째날 헌신예배 때 JEMI 헌신결의와 헌금 시간이 있습니다.</p>
+</div>
+<div class="card" id="a-jemi" style="margin-top:12px;gap:10px">
+<span class="small" style="font-weight:500">JEMI 2028</span>
+<span style="font-size:18px;font-weight:700;line-height:1.4">JEMI 2028에 여러분을 초대합니다.</span>
+<a class="vthumb" href="https://www.youtube.com/watch?v=Pv7SWMUQ960" target="_blank" rel="noopener" aria-label="JEMI 2028 초대 영상 유튜브에서 보기"><img src="img/jemi-2028.webp" alt="JEMI AD 2028 · JESUS Mission from JEJU" loading="lazy"><span class="play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></a>
+<a class="btn" href="https://www.youtube.com/watch?v=Pv7SWMUQ960" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>영상 보기</a>
+</div>
+<p class="small" style="margin:10px 0 0">영상은 유튜브 앱이나 새 창에서 열려요.</p>
+<style>
+.vthumb{position:relative;display:block;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}
+.vthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.vthumb .play{position:absolute;left:12px;bottom:12px;width:46px;height:46px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:flex;align-items:center;justify-content:center;padding-left:3px;box-sizing:border-box}
+</style>
+</section>
+
+<section class="view" id="v-data">
+<h2>자료</h2>
+<div class="card" id="d-bible" style="margin-top:12px;gap:8px"><span class="small" style="font-weight:500">성서강해</span><span style="font-size:18px;font-weight:700;line-height:1.4">성서강해 자료</span><p style="margin:0">성서강해 자료는 추후 업로드 예정이에요.</p></div>
+<div class="card" id="d-lecture" style="margin-top:12px;gap:8px"><span class="small" style="font-weight:500">선택특강</span><span style="font-size:18px;font-weight:700;line-height:1.4">선택특강 자료</span><p style="margin:0">선택특강 자료는 추후 업로드 예정이에요.</p></div>
+</section>
+
+<section class="view" id="v-find">
+<h2>검색</h2>
+<p class="small" style="margin:4px 0 0">등록할 때 적은 정보로 내 기도학교·성서강해와 선택특강을 찾아요.</p>
+<p class="small" id="qat" style="margin:6px 0 0;font-weight:500"></p>
+<form id="findform" class="card" style="margin-top:12px;gap:12px" autocomplete="off">
+<div class="frow2"><div><label for="qdist">지구</label><select id="qdist"><option value="">지구 선택</option></select></div>
+<div><label for="qcamp">캠퍼스</label><select id="qcamp" disabled><option value="">지구를 먼저 골라요</option></select></div></div>
+<div><label for="qname">이름</label><input type="text" id="qname" placeholder="홍길동"></div>
+<div class="frow2"><div><label for="qsex">성별</label><select id="qsex"><option value="">성별 선택</option><option>남자</option><option>여자</option></select></div>
+<div><label for="qyr">학번</label><input type="text" id="qyr" inputmode="numeric" placeholder="예: 25" maxlength="4"></div></div>
+<p class="small" id="qerr" role="alert" style="margin:0"></p>
+<button class="btn" type="submit" id="qbtn">검색하기</button>
+</form>
+<div id="qres" aria-live="polite"></div>
+<p class="small" style="margin:12px 0 0">등록 정보는 이 사이트에 그대로 저장되지 않아요. 입력한 다섯 가지가 모두 맞아야 결과가 나와요.</p>
+</section>
+
+<section class="view" id="v-guide">
+<h2>안내</h2>
+
+<details class="box" id="g-help"><summary>사이트 사용법</summary><div class="in">
+<h3 style="font-size:16px;margin:4px 0 6px">맨 위 안내 카드</h3>
+<ul>
+<li>지금 진행 중인 순서와 다음 순서를 시간에 맞춰 알려 줘요. 수련회 전에는 남은 날짜가 보여요.</li>
+<li>양쪽 ‹ › 버튼을 누르거나 옆으로 밀면, 지금 필요한 안내(장소, 노트 등)가 한 장씩 넘어가요. 오른쪽 아래 숫자는 몇 번째 장인지 알려 줘요.</li>
+<li>각 장의 "자세히 보기"를 누르면 해당 내용으로 바로 이동해요.</li>
+</ul>
+<h3 style="font-size:16px;margin:16px 0 6px">메뉴</h3>
+<ul>
+<li><b>일정</b> · 날짜를 고르면 그날의 주제와 시간표가 보여요. 지금 순서는 강조되고, 끝난 순서는 흐리게 보여요.</li>
+<li><b>기도</b> · 내 기도제목을 입력하고 수정할 수 있어요. "랜덤 기도제목 뽑기"를 누르면 다른 사람의 기도제목이 나와요. 기도한 뒤 "기도했어요"를 눌러 주세요. 기도카드와 연쇄기도 안내도 여기 있어요.</li>
+<li><b>말씀</b> · 날짜별 풍삶 QT와 QT 방법을 볼 수 있어요. 집회마다 메시지 노트를 적고, PDF로 저장할 수 있어요.</li>
+<li><b>찬양</b> · 수련회 찬양 유튜브 재생목록을 열 수 있어요.</li>
+<li><b>나눔</b> · Warm-up과 Wrap-up 질문에 답을 적고 PDF로 저장할 수 있어요(나만 보는 기록). 오늘 하루의 간증을 올리고, 다른 사람의 간증에 반응을 남길 수 있어요. 최신순·반응순으로 정렬하고, 지구와 날짜로 골라 볼 수 있어요.</li>
+<li><b>안내</b> · 모임 장소, 강의실, 교내 지도, 생활 안내, 금식·섭식 안내가 있어요. 선택특강은 강의·강사·건물 이름으로 검색할 수 있어요.</li>
+</ul>
+<h3 style="font-size:16px;margin:16px 0 6px">기록 저장</h3>
+<ul>
+<li>기도제목과 메시지 노트는 내 휴대폰의 이 브라우저에만 저장돼요. 다른 사람에게는 보이지 않아요.</li>
+<li>카카오톡 안에서 연 화면과 사파리·크롬에서 연 화면은 저장 공간이 달라요. 처음 연 곳에서 계속 열어 주세요.</li>
+<li>브라우저 기록을 지우면 저장한 내용도 지워져요. 노트는 PDF로 저장해 두면 안전해요.</li>
+</ul>
+<h3 style="font-size:16px;margin:16px 0 6px">홈 화면에 추가하기</h3>
+<ul>
+<li><b>아이폰</b> · 사파리에서 열고 아래 공유 버튼 → "홈 화면에 추가"</li>
+<li><b>안드로이드</b> · 크롬에서 열고 오른쪽 위 ⋮ → "홈 화면에 추가"</li>
+<li>앱처럼 바로 열 수 있어서 수련회 동안 편해요.</li>
+</ul>
+<p class="small" style="margin:14px 0 0">그 밖에 궁금한 점은 안내 부스(대강당 로비, 08:00–22:00)나 생활순장에게 물어봐 주세요.</p>
+</div></details>
+
+<p class="sec">장소</p>
+<details class="box" id="g-district"><summary>지구별 모임 장소</summary><div class="in"><table><thead><tr><th>지구</th><th>장소</th></tr></thead><tbody id="tb-district"></tbody></table></div></details>
+<details class="box" id="g-bible"><summary>기도학교 · 성서강해 장소</summary><div class="in">
+<p class="note" style="margin-top:0"><b>기도학교는 교육문화관</b>에서 해요. 성서강해는 아래 강의실로 가요.</p>
+<table class="stack"><thead><tr><th>강의</th><th>강사</th><th>강의실</th></tr></thead><tbody id="tb-bible"></tbody></table>
+</div></details>
+<details class="box" id="g-lecture"><summary>선택특강 장소 (21개)</summary><div class="in">
+<p class="note" style="margin-top:0"><b>제1공학관 6층 강의실</b>(603호, 603-1호)은 <b>3층 출입구 앞에 있는 계단</b>으로만 올라갈 수 있어요.</p>
+<label for="lq">강의·강사·건물 검색</label>
+<input type="text" id="lq" class="search" placeholder="예) 연애, 박현지, 공학관" autocomplete="off">
+<table class="stack"><thead><tr><th>강의</th><th>강사</th><th>강의실</th></tr></thead><tbody id="tb-lecture"></tbody></table>
+<p class="small" id="lqn"></p>
+</div></details>
+<details class="box" id="g-place"><summary>숙소 · 섭식 장소</summary><div class="in">
+<p style="margin:0"><b>숙소</b> · 생활관 A동, B동, C동, D동, F동</p>
+<div class="blds" id="bldRoom"></div>
+<p style="margin:16px 0 0"><b>섭식</b> · 후생관</p>
+<div class="blds" id="bldMeal"></div>
+<p class="small" style="margin:0">버튼을 누르면 네이버지도에서 그 건물이 열려요.</p>
+</div></details>
+<details class="box" id="g-map"><summary>교내 지도 · 건물</summary><div class="in">
+<p style="margin-top:0">전체 집회장은 <b>교육문화관</b>이에요. 정면에서 보면 왼쪽이 강의실, 오른쪽이 숙소 방향이에요.</p>
+<p class="note">제1공학관 6층 강의실은 3층 출입구 앞 계단으로만 올라갈 수 있어요.</p>
+<p class="small" style="margin:0">건물을 누르면 네이버 지도에서 위치를 보고 길찾기를 할 수 있어요.</p>
+<div class="blds" id="blds"></div>
+<div class="gal" id="mapgal"></div>
+<p class="small">이미지를 누르면 크게 볼 수 있어요. 건물별 사진은 추가될 예정이에요.</p>
+</div></details>
+
+<p class="sec">생활</p>
+<details class="box" id="g-rules"><summary>준수사항</summary><div class="in"><ol>
+<li><b>샬롬! 환영합니다.</b> 진행을 위해 아래 사항을 즐거운 마음으로 지켜 주세요.</li>
+<li><b>순간순간 성령충만!</b> 기도와 찬양으로 영적 분위기를 만들고 서로를 존중해요.</li>
+<li><b>시간 엄수! 명찰 사수!</b> 명찰은 항상 착용하고, 시간표를 꼭 지켜 주세요.</li>
+<li><b>습득물·분실물은 대강당 로비 안내데스크로.</b> 현금, 핸드폰 같은 귀중품은 직접 챙겨 주세요.</li>
+<li><b>생활순장 파이팅!</b> 건의·문의는 생활순장을 통해 해 주세요.</li>
+<li><b>숙소는 옮길 수 없습니다.</b> 순 안에서 서로 이름을 빨리 익혀 한 가족이 되어요.</li>
+<li><b>환경 청결.</b> 건물 안팎과 화장실을 깨끗하게 써 주세요.</li>
+</ol></div></details>
+<details class="box" id="g-room"><summary>숙소</summary><div class="in"><ul>
+<li>숙소가 정해지면 배정 정보가 올라올 예정이에요.</li>
+<li>침구가 없어요(침대 매트리스만 있어요). <b>이불과 베개를 꼭 챙겨 오세요.</b></li>
+</ul></div></details>
+<details class="box" id="g-booth"><summary>안내 부스</summary><div class="in"><ul>
+<li><b>08:00–22:00 · 대강당 로비</b></li>
+<li>분실물을 잃어버렸거나 주웠을 때 와 주세요.</li>
+<li>생수를 500원에 살 수 있어요.</li>
+<li>그 밖의 문의도 안내 부스로 와 주세요.</li>
+</ul></div></details>
+<details class="box" id="g-shuttle"><summary>셔틀</summary><div class="in"><ul>
+<li><b>천안아산역 ↔ 호서대</b> <a class="go" href="https://map.naver.com/p/search/%EC%B2%9C%EC%95%88%EC%95%84%EC%82%B0%EC%97%AD" target="_blank" rel="noopener">천안아산역 길찾기</a></li>
+<li>왕복 5,000원 / 편도 3,000원</li>
+<li>지구 버스 담당 간사님께 문의해 주세요.</li>
+</ul></div></details>
+
+<p class="sec">금식 · 건강</p>
+<details class="box" id="g-fast"><summary>금식 중 주의사항</summary><div class="in"><ol>
+<li>물은 하루 7컵 정도 마시는 것이 좋아요.</li>
+<li>물은 한 번에 벌컥벌컥 말고, 조금씩 나누어 씹듯이 마셔요. 공복에 급히 마시면 토할 수 있어요.</li>
+<li>몸과 입에서 냄새가 나기 쉬우니 양치와 세면을 자주 해요.</li>
+<li>음식 이야기나 생각은 위액을 늘려 속이 더 쓰릴 수 있으니 자제해요.</li>
+<li>관절과 근육이 아플 수 있어요. 동성끼리 안마로 섬기고, 가볍게 스트레칭해요.</li>
+<li>위가 약하면 녹색 위액을 토할 수 있어요. 당황하지 말고 편한 자세로 잠시 쉬어요.</li>
+<li>괜찮다고 느껴져도 뛰거나 과격하게 움직이지 않아요.</li>
+<li>속쓰림, 팔다리 저림은 당연한 반응이에요. 많이 힘들면 기도를 부탁하고, 집회에는 빠지지 않아요.</li>
+</ol></div></details>
+<details class="box" id="g-meal"><summary>섭식 (금식 후 보호식)</summary><div class="in"><ol>
+<li>첫 날에는 먼저 김치 국물 종류를 마시고, 아침저녁으로 묽은 미음을 먹어요.</li>
+<li>현미, 율무, 보리쌀이 좋아요. 밀가루 음식은 피해요.</li>
+<li>알칼리성 식품을 많이 먹어요.</li>
+<li>우유, 계란, 닭고기, 돼지고기 같은 육류는 피하고 채식 위주로 먹어요.</li>
+<li>식사량은 조금씩 늘려 가요.</li>
+<li>금식한 끼니 수만큼 섭식해요.</li>
+</ol></div></details>
+<details class="box" id="g-agape"><summary>아가페실 (의료)</summary><div class="in"><ul>
+<li><b>24시간 운영</b> · 장소는 추후 안내</li>
+<li>메스꺼움, 어지러움, 두통, 현기증, 근육통은 금식 중 흔한 증상이에요. 바로 오기보다는, 시간이 지나도 계속되면 방문해 주세요.</li>
+</ul></div></details>
+
+<p class="sec">준비 중</p>
+<div class="box" style="padding:16px 18px"><p style="margin:0">저녁집회 스트리밍, 포토존, 기도학교 자료(드라이브 공유 예정)는 정해지면 이곳에 올라와요.</p></div>
+</section>
+</main>
+
+<dialog id="lb" aria-label="이미지 크게 보기" style="padding:0;border:0;max-width:100vw;max-height:100vh;width:100vw;height:100vh;background:rgba(10,6,20,.92)">
+<button type="button" id="lbx" style="position:fixed;top:12px;right:12px;min-height:42px;min-width:56px;border-radius:999px;border:0;background:#fff;color:#1E1733;font-weight:500;z-index:2">닫기</button>
+<div style="width:100%;height:100%;overflow:auto;-webkit-overflow-scrolling:touch"><img id="lbimg" alt="" style="display:block;width:100%;max-width:1100px;margin:0 auto;height:auto"></div>
+</dialog>
+
+<script src="find-data.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SB={url:'https://ffqptxbbwvvthkmmtqih.supabase.co',key:'sb_publishable_Lw4oJPcV51y3ZpTmpAWzvQ_lZRXhCmA'};
+let LIVE=false;
+let SESS=(()=>{try{return localStorage.getItem('fr-sess')||''}catch(e){return''}})(),ME='';
+const setSess=(t,u)=>{SESS=t||'';ME=u||'';try{t?localStorage.setItem('fr-sess',t):localStorage.removeItem('fr-sess')}catch(e){}};
+async function rpc(fn,args={}){const c=new AbortController(),tm=setTimeout(()=>c.abort(),9000);
+ try{const res=await fetch(`${SB.url}/rest/v1/rpc/${fn}`,{method:'POST',headers:{apikey:SB.key,Authorization:'Bearer '+SB.key,'Content-Type':'application/json'},body:JSON.stringify(args),signal:c.signal});
+  const j=await res.json().catch(()=>null);if(!res.ok)throw new Error((j&&j.message)||('HTTP '+res.status));return j}finally{clearTimeout(tm)}}
+const errMsg=e=>{const m=String(e&&e.message||e);if(/login required/.test(m)){setSess();setTimeout(()=>{gate()},0);return'다시 로그인해 주세요.'}return /slow down/.test(m)?'조금 뒤에 다시 올려 주세요.':/limit/.test(m)?'한 사람이 올릴 수 있는 간증 수를 넘었어요.':/too long/.test(m)?'글이 너무 길어요. 조금 줄여 주세요.':'연결이 잠시 불안정해요. 잠시 후 다시 시도해 주세요.'};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const pad=n=>String(n).padStart(2,'0'),hm=m=>pad(Math.floor(m/60))+':'+pad(m%60),T=(h,m=0)=>h*60+m;
+
+const A={'g-room':'숙소','g-place':'숙소 · 섭식 장소','g-rules':'준수사항','g-map':'교내 지도','g-bible':'성서강해 장소','g-lecture':'선택특강 장소','g-district':'지구별 모임 장소','g-fast':'금식 중 주의사항','g-meal':'섭식 수칙','g-agape':'아가페실','g-booth':'안내 부스','g-shuttle':'셔틀','w-qt':'오늘 QT','w-m1':'메시지 노트','w-m2':'메시지 노트','w-m3':'메시지 노트','w-m4':'메시지 노트','w-m5':'메시지 노트','p-share':'기도 뽑기','n-write':'간증 나누기','n-warm':'Warm-up','n-wrap':'Wrap-up','p-cards':'기도카드','s-list':'찬양 재생목록','a-offer':'JEMI 헌신결의'};
+const M={
+ reg:'도착하셨나요? 접수하고 숙소를 배정받으세요. 이불과 베개 챙기셨죠?',meet:'예배 시간이에요. 휴대폰은 잠시 내려두고 말씀에 집중해요.',
+ school:'성경과 노트를 챙겨 강의실로 모여 주세요. 기도학교는 교육문화관이에요.',rest:'잠시 쉬어 가요. 물은 조금씩 나누어 씹듯이 마셔 주세요.',
+ group:'모임 장소로 모여 주세요.',sleep:'오늘 하루 수고했어요. 내일 새벽기도는 06:00이에요.',dawn:'새벽기도 시간이에요. 하루를 기도로 열어요.',
+ wash:'세면하고 QT를 준비해요.',qt:'말씀 앞에 조용히 머무는 시간이에요.',free:'자유롭게 기도하는 시간이에요. 한 사람의 기도제목을 뽑아 함께 기도해 보세요.',
+ lecture:'신청한 특강 강의실을 확인해 주세요.',move:'다음 장소로 이동해 주세요.',meal:'감사함으로, 천천히 드세요. 첫 끼는 국물과 묽은 미음부터, 밀가루와 육류는 피해요.',
+ out:'짐을 챙겨 퇴실해 주세요. 두고 가는 물건이 없는지 확인해요.',home:'조심히 돌아가세요. 함께해서 감사했어요.'
+};
+const S=[
+ {label:'12/28 (월)',theme:'Forget All',items:[[T(11),T(13,30),'등록 및 숙소배정','reg',['g-room','n-warm','g-rules','g-map']],[T(13,30),T(14,30),'오프닝집회 (김용석 간사)','meet',['s-list','p-cards']],[T(14,30),T(14,45),'교육장소로 이동','move',['g-bible','g-map'],'기도학교는 교육문화관, 성서강해는 강의별 강의실로 가요.'],[T(14,45),T(17,45),'기도학교 #1, 성서강해 #1','school',['g-bible','g-map']],[T(17,45),T(18,30),'휴식','rest',['g-fast','g-agape']],[T(18,30),T(22),'저녁집회 (류정길 목사)','meet',['w-m1','s-list']],[T(22),T(22,15),'숙소로 이동','move',['g-room','g-map'],'숙소로 이동해서 순별 모임을 준비해요.'],[T(22,15),T(23),'순별 모임','group',['p-share']],[T(23),T(24),'세면 및 취침','sleep',['n-write','g-rules']]]},
+ {label:'12/29 (화)',theme:'I will make a way',items:[[T(6),T(7),'새벽기도','dawn',['w-m2','s-list']],[T(7),T(8),'세면','wash',['w-qt']],[T(8),T(9),'QT','qt',['w-qt']],[T(9),T(11),'기도학교 #2, 성서강해 #2','school',['g-bible','g-map']],[T(11),T(11,15),'교육문화관으로 이동','move',['g-map'],'Free Prayer를 위해 교육문화관으로 모여 주세요.'],[T(11,15),T(12,15),'Free Prayer','free',['p-share','p-cards','s-list']],[T(12,15),T(12,30),'교육장소로 이동','move',['g-lecture','g-map'],'신청한 선택특강 강의실로 가요. 제1공학관 6층은 3층 출입구 앞 계단으로 올라가요.'],[T(12,30),T(14,30),'선택특강','lecture',['g-lecture','g-map']],[T(14,30),T(14,45),'숙소로 이동','move',['g-place','g-meal','g-map'],'숙소로 이동해 주세요.'],[T(14,45),T(16,30),'섭식','meal',['g-meal','g-place']],[T(16,30),T(16,45),'교육문화관으로 이동','move',['s-list','g-map'],'헌신집회를 위해 교육문화관으로 모여 주세요.'],[T(16,45),T(20,45),'헌신집회 (박성민 목사)','meet',['w-m3','a-offer','s-list']],[T(20,45),T(21),'지구별모임으로 이동','move',['g-district','g-map'],'우리 지구 모임 장소로 가요.'],[T(21),T(23),'지구 및 캠퍼스 모임','group',['g-district']],[T(23),T(24),'세면 및 취침','sleep',['n-write','g-rules']]]},
+ {label:'12/30 (수)',theme:'Honor Me',items:[[T(6),T(7),'새벽기도','dawn',['w-m4','s-list']],[T(7),T(8),'세면 및 QT','qt',['w-qt']],[T(8),T(9,30),'섭식','meal',['g-meal','g-place']],[T(9,30),T(10),'퇴실','out',['g-booth']],[T(10),T(11,30),'클로징집회 (임산호 간사)','meet',['w-m5','n-wrap','s-list']],[T(11,30),T(13),'정리 및 귀가','home',['n-wrap','g-shuttle','g-booth']]]}
+];
+const link=k=>`<a href="#${k}">${A[k]}</a>`;
+
+// now
+let preview=null,viewDay=null;
+function clock(){if(preview)return preview;const n=new Date();if(n.getFullYear()===2026&&n.getMonth()===11&&n.getDate()>=28&&n.getDate()<=30)return{di:n.getDate()-28,m:n.getHours()*60+n.getMinutes()};return{di:null,real:n}}
+function state(){
+ const c=clock();
+ if(c.di===null){const t=new Date(c.real.getFullYear(),c.real.getMonth(),c.real.getDate());const d=Math.round((new Date(2026,11,28)-t)/864e5);return d>0?{pre:d}:{post:true}}
+ const it=S[c.di].items,i=it.findIndex(x=>x[0]<=c.m&&c.m<x[1]);
+ if(i>=0)return{di:c.di,m:c.m,cur:it[i],next:it[i+1]||(S[c.di+1]&&S[c.di+1].items[0]),nextDay:!it[i+1]};
+ const nx=it.find(x=>x[0]>c.m);if(nx)return{di:c.di,m:c.m,gap:true,next:nx};
+ if(c.di<2)return{di:c.di,m:c.m,gap:true,next:S[c.di+1].items[0],nextDay:true};
+ return{post:true};
+}
+const SUM={
+ 'g-room':'침구가 없어요. 이불과 베개를 꼭 챙겨 오세요. 숙소 배정은 추후 안내돼요.',
+ 'g-rules':'명찰은 항상 착용하고, 시간표를 꼭 지켜 주세요. 건의·문의는 생활순장을 통해 해 주세요.',
+ 'g-map':'전체 집회장은 교육문화관이에요. 건물 위치는 교내 지도에서 확인해요.',
+ 'g-bible':'기도학교는 교육문화관, 성서강해는 강의별 강의실로 가요.',
+ 'g-lecture':'21개 선택특강의 강의실을 강의·강사·건물 이름으로 찾을 수 있어요.',
+ 'g-district':()=>{const d=DIST.find(x=>x[0]===prof.dist);return d?`우리 지구(${d[0]}) 모임 장소는 ${d[1]}이에요.`:'지구별 모임 장소를 확인해 주세요.'},
+ 'g-fast':'물은 하루 7컵 정도, 조금씩 나누어 씹듯이 마셔요. 과격한 움직임은 피해요.',
+ 'g-place':'숙소는 생활관 A·B·C·D·F동, 섭식은 후생관이에요. 길찾기를 눌러 찾아가요.',
+ 'g-meal':'첫 끼는 김치 국물과 묽은 미음부터. 밀가루 음식과 육류는 피해요.',
+ 'g-agape':'24시간 운영해요. 증상이 시간이 지나도 계속되면 방문해 주세요.',
+ 'g-booth':'08:00–22:00 대강당 로비. 분실물 접수, 생수 500원.',
+ 'g-shuttle':'천안아산역 ↔ 호서대\n왕복 5,000원 / 편도 3,000원',
+ 'w-qt':'오늘의 풍삶 QT 본문과 묵상 길라잡이를 볼 수 있어요.',
+ 'n-warm':'수련회를 시작하며 세 가지 질문으로 나를 돌아봐요. 나만 보는 기록이에요.',
+ 'n-wrap':'수련회를 마치며 받은 은혜를 세 가지 질문으로 정리해요. PDF로 저장할 수 있어요.',
+ 'n-write':'오늘 하루 하나님께서 하신 일을 나눠 주세요. 다른 사람의 간증에도 반응을 남겨요.',
+ 'p-share':'내 기도제목을 올리고, 한 사람의 기도제목을 뽑아 함께 기도해요.',
+ 'p-cards':'수련회를 위해 함께 드리는 기도카드 7장이에요.',
+ 's-list':'수련회 찬양을 유튜브 재생목록으로 함께 들어요.',
+ 'a-offer':'둘째날 헌신예배 때 JEMI 헌신결의와 헌금 시간이 있습니다.'
+};
+const MSGT={'w-m1':'첫째날 저녁집회','w-m2':'둘째날 새벽기도','w-m3':'둘째날 헌신집회','w-m4':'셋째날 새벽기도','w-m5':'클로징 집회'};
+const TTL={'w-m1':'메시지 노트','w-m2':'메시지 노트','w-m3':'메시지 노트','w-m4':'메시지 노트','w-m5':'메시지 노트'};
+// 광고 이미지: 16:9 이미지(예: 1600×900)를 img/ 폴더에 넣고 여기에 적으면 첫 장 다음에 나와요.
+// href는 누르면 이동할 곳(#g-room 같은 사이트 안 위치나 https:// 주소), 비워 두면 누르지 않는 이미지예요.
+const ADS=[
+ {src:'img/jemi-2028.webp',alt:'JEMI 2028에 여러분을 초대합니다',href:'#a-jemi',from:[0,T(18,30)]}, // from:[날짜순서(0=12/28),시각] 이후부터 보여요
+];
+const adOn=(a,s)=>!a.from||(!s.pre&&(s.post||s.di>a.from[0]||(s.di===a.from[0]&&s.m>=a.from[1])));
+const adSlide=a=>a.href?`<a class="sd img" href="${a.href}"><img src="${a.src}" alt="${esc(a.alt)}" loading="lazy"></a>`:`<div class="sd img"><img src="${a.src}" alt="${esc(a.alt)}" loading="lazy"></div>`;
+function infoSlide(k){
+ let t=A[k],txt=typeof SUM[k]==='function'?SUM[k]():SUM[k];
+ if(MSGT[k]){txt=`${MSGT[k]} 메시지를 들으며 내용과 적용, 한 줄 정리를 적어요.`}
+ return`<div class="sd hero1"><span class="lab">함께 보기</span><span class="ttl">${t}</span><p style="white-space:pre-line">${esc(txt||'')}</p><a class="more" href="#${k}">자세히 보기 →</a></div>`;
+}
+let slIdx=0;
+function renderNow(){
+ const s=state();let main,keys=[];
+ if(s.pre){main=`<div class="when"><span>수련회까지 · 12/28 (월) 11:00 등록 시작</span></div><p class="big">D-<b>${s.pre}</b>, 기도로 준비해요</p><p class="p4" style="margin:0">이불과 베개를 꼭 챙겨 오세요. 숙소에 침구가 없어요.<br><a href="#find" style="color:inherit;font-weight:600">검색</a> 버튼에서 기도학교&amp;성서강해, 선택특강 등록 정보를 알 수 있습니다.</p>`;keys=['n-warm','g-room','g-shuttle','g-rules','a-offer','p-cards']}
+ else if(s.post){main=`<p class="big">함께해서 <b>감사했어요</b></p><p style="margin:0">수련회는 끝났지만, 서로를 위한 기도는 계속돼요.</p>`;keys=['n-wrap','p-cards','w-qt']}
+ else{const day=S[s.di].label+' · '+hm(s.m),nxt=s.next?`다음 · ${s.nextDay?'내일 ':''}${hm(s.next[0])} ${esc(s.next[2])}`:'';
+  if(s.gap){main=`<div class="when"><span>${day}</span></div><p class="big">지금은 <b>쉬는</b> 시간이에요</p><div class="next">${nxt}</div>`}
+  else{const c=s.cur,pct=Math.round((s.m-c[0])/(c[1]-c[0])*100);keys=c[4];
+   main=`<div class="when"><span>${day} · ${hm(c[0])}–${hm(c[1])}</span></div><p class="big">지금은 <b>${esc(c[2].replace(/ \(.+\)/,''))}</b>${c[3]==='move'?'하는':''} 시간입니다</p><p>${c[5]||M[c[3]]}</p><div class="next">${nxt}</div>`}}
+ const html=`<div class="sd hero1">${main}</div>`+ADS.filter(a=>adOn(a,s)).map(adSlide).join('')+keys.map(infoSlide).join(''),sl=$('sl');
+ const sig=keys.join()+'|'+ADS.filter(a=>adOn(a,s)).length;if(sl.dataset.k!==sig)slIdx=0;sl.dataset.k=sig;
+ if(sl.dataset.h!==html){sl.dataset.h=html;sl.innerHTML=html;slIdx=Math.min(slIdx,sl.children.length-1);sl.scrollLeft=slIdx*sl.clientWidth}
+ slUpd();
+}
+function slN(){return $('sl').children.length}
+function slUpd(){const n=slN();$('slpos').textContent=n>1?`${slIdx+1} / ${n}`:'';$('slp').hidden=$('sln').hidden=n<2;$('slp').disabled=slIdx===0;$('sln').disabled=slIdx>=n-1}
+function slGo(i){const sl=$('sl');slIdx=Math.max(0,Math.min(slN()-1,i));sl.children[slIdx].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest',inline:'start'});slUpd()}
+$('slp').addEventListener('click',()=>slGo(slIdx-1));$('sln').addEventListener('click',()=>slGo(slIdx+1));
+$('sl').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();slGo(slIdx-1)}if(e.key==='ArrowRight'){e.preventDefault();slGo(slIdx+1)}});
+{let t;$('sl').addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{const sl=$('sl');slIdx=Math.round(sl.scrollLeft/sl.clientWidth);slUpd()},80)})}
+function renderSched(){
+ const s=state(),d=viewDay??(s.di??0);
+ $('days').innerHTML=S.map((x,i)=>`<button type="button" data-d="${i}" aria-pressed="${i===d}">${x.label}</button>`).join('');
+ $('dtheme').textContent="No Way? God's Way! : "+S[d].theme;
+ $('rows').innerHTML=S[d].items.map(x=>{const cur=s.cur===x,done=s.di!=null&&(s.di>d||(s.di===d&&s.m>=x[1]));return`<div class="row${cur?' cur':''}${done&&!cur?' done':''}"><span class="t">${hm(x[0])}–${hm(x[1])}</span><span>${esc(x[2])}</span></div>`}).join('');
+}
+$('days').addEventListener('click',e=>{const b=e.target.closest('button');if(b){viewDay=+b.dataset.d;renderSched()}});
+const opts=[['','실제 현재 시간']];S.forEach((x,di)=>x.items.forEach(it=>opts.push([di+'|'+(it[0]+10),x.label+' '+hm(it[0]+10)+' · '+it[2]])));
+$('pvsel').innerHTML=opts.map(o=>`<option value="${o[0]}">${esc(o[1])}</option>`).join('');
+$('pvsel').addEventListener('change',e=>{const v=e.target.value;preview=v?{di:+v.split('|')[0],m:+v.split('|')[1]}:null;viewDay=null;renderNow();renderSched()});
+
+// places
+const DIST=[['부천','제1공학관 501호'],['성남','보건과학관 403호'],['수원','교육문화관'],['안산','강석규교육관 412호'],['안양','조형과학관 103호'],['용인','제2공학관 104호'],['의정부','제1공학관 502호'],['인천','예술관 211호'],['평안','강석규교육관 319호'],['아가페','조형과학관 102호']];
+const BIBLE=[['마침내 왕이 오셨다, 마태복음','권영상 간사','예술관 211호'],['DISK-무너진 성벽을 재건하라, 느헤미야 2, 3장','박대연 간사','조형과학관 103호'],['강하고 담대한 청년, 여호수아','이건설 간사','제1공학관 501호'],['예수그리스도의 복음의 시작, 마가복음','강영수 간사','제1공학관 502호'],['당신이 이 땅에 존재하는 이유, 디도서','구일 간사','조형과학관 102호'],['1. 이스라엘 민족을 구한 모세의 중보기도 / 2. 이스라엘 민족을 구한 사무엘의 구국기도','이기순 간사','제2공학관 104호']];
+const LEC=[['하나님과 함께 믿음의 결정 내리기','정현주 간사','강석규교육관 319호'],['옆집 사는 이단','김성은 간사','강석규교육관 412호'],['믿음, 사랑, 소망을 중심으로 보는 데살로니가전서','박종욱 간사','강석규교육관 214호'],['복음이 바꾸는 삶의 문법 (골로새서)','유명훈 간사','강석규교육관 215호'],['일본 스틴트 맛떼루용~','지혜민 간사','강석규교육관 327호'],['사랑하면서 살아요 플리즈..','양기혁 간사','강석규교육관 401호'],['모션으로 배우는 구약 성경','이한솔 간사','강석규교육관 402호'],['구약 성경의 파노라마','장주혜 간사','제1공학관 331호'],['뼈 때리는 성경','박상효 간사','제1공학관 404호'],['바울의 전도여행으로 보는 신약성경','리시온 간사','제1공학관 431호'],['도파민 리셋: 짓눌린 삶에서 은혜의 삶으로','이효정 간사','제1공학관 452호'],['변증, 기독교를 변호하다','김영민 간사','제1공학관 518-1호'],['하나님, 저 뭐 하면 돼요?','문혜련 간사','제1공학관 525호'],['사랑과 연애에 관한 성경적 가치관','이종태 간사','교육문화관'],['하나님 저한테 왜그러세요?! – 억까당하는 상황에서 기도하기','박현지 간사','제1공학관 603호'],['[의료선교] 왜 이웃을 사랑해야하나? 대학생활의 황금율','정윤옥 간사','제1공학관 603-1호'],['부르심에서 살아냄까지 (Calling & Mission)','김주은 간사','자연과학관 215호'],['마하나임 스쿨 : 예비 입대자 모임','남해남 간사','자연과학관 315호'],['NK 그들은 우리에게 누구인가','데이빗 양','자연과학관 410호'],['한반도 선교 역사를 통해 보는 복음통일','이금성 간사','자연과학관 506호'],['선교의 주인이신 하나님','엄용표 간사','자연과학관 507호']];
+const bld=room=>(room.match(/^(.*?관)/)||[,room])[1];
+const nav=q=>'https://map.naver.com/p/search/'+encodeURIComponent(q);
+const PIN='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-7.1 7-12a7 7 0 0 0-14 0c0 4.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+const F6='6층은 3층 출입구 앞 계단으로만 올라갈 수 있어요';
+const tip=room=>/^제1공학관 6\d\d/.test(room)?`<span class="tip">${F6}</span>`:'';
+const go=room=>`${tip(room)||'<br>'}<a class="go" href="${nav('호서대학교 아산캠퍼스 '+bld(room))}" target="_blank" rel="noopener">${PIN}길찾기</a>`;
+const rows3=L=>L.map(r=>`<tr><td data-l="강의">${esc(r[0])}</td><td data-l="강사">${esc(r[1])}</td><td data-l="강의실" class="rm">${esc(r[2])}${go(r[2])}</td></tr>`).join('');
+const BLDS=['교육문화관','강석규교육관','제1공학관','제2공학관','보건과학관','조형과학관','예술관','자연과학관'];
+let prof=store.get('fr-prof',{});
+function renderDist(){$('tb-district').innerHTML=DIST.map(d=>`<tr${prof.dist===d[0]?' class="me"':''}><td><b>${d[0]}</b>${prof.dist===d[0]?' · 우리 지구':''}</td><td class="rm">${d[1]}${go(d[1])}</td></tr>`).join('')}
+$('tb-bible').innerHTML=rows3(BIBLE);
+const bldBtn=b=>`<a href="${nav('호서대학교 아산캠퍼스 '+b)}" target="_blank" rel="noopener">${b}<span>${PIN}</span></a>`;
+$('bldRoom').innerHTML=['생활관 A동','생활관 B동','생활관 C동','생활관 D동','생활관 F동'].map(bldBtn).join('');
+$('bldMeal').innerHTML=bldBtn('후생관');
+$('blds').innerHTML=BLDS.map(b=>`<a href="${nav('호서대학교 아산캠퍼스 '+b)}" target="_blank" rel="noopener">${b}<span>${PIN}</span></a>`).join('');
+function renderLec(){const q=$('lq').value.trim();const L=q?LEC.filter(r=>r.join(' ').includes(q)):LEC;$('tb-lecture').innerHTML=rows3(L);$('lqn').textContent=q?`${L.length}개 찾음`:''}
+$('lq').addEventListener('input',renderLec);renderLec();renderDist();
+
+// galleries + lightbox
+const gal=(id,L)=>$(id).innerHTML=L.map(([src,alt])=>`<button type="button" data-src="${src}"><img src="${src}" alt="${esc(alt)}" loading="lazy"></button>`).join('');
+gal('mapgal',[['img/campus-map.webp','호서대 아산캠퍼스 지도: 전체 집회장, 숙소 A·B동과 C·D·E동, 예술관, 조형관, 보건관, 자연대, 2공학관, 1공학관, 강석규관, 행복 기숙사, 입구 위치'],['img/campus-buildings.webp','건물 번호 지도: 1 중앙 잔디, 2 강석규 교육관, 3 1공학관, 4 보건과학관, 5 조형과학관, 6 2공학관, 7 예술관, 8 자연과학관'],['img/photo-hall.webp','집회장 교육문화회관 정면 사진: 왼쪽은 강의실, 오른쪽은 숙소 방향']]);
+const QT={29:[['img/qt-29-1.webp','12월 29일 QT 본문 룻기 3:6-18'],['img/qt-29-2.webp','12월 29일 참고와 적용'],['img/qt-guide-1.webp','주간 묵상 길라잡이 28일, 29일']],30:[['img/qt-30-1.webp','12월 30일 QT 본문 룻기 4:1-10'],['img/qt-30-2.webp','12월 30일 참고와 적용'],['img/qt-guide-2.webp','주간 묵상 길라잡이 30일, 31일']]};
+let qd=29;function renderQt(){$('qtdays').innerHTML=[29,30].map(d=>`<button type="button" data-q="${d}" aria-pressed="${d===qd}">12월 ${d}일</button>`).join('');gal('qtgal',QT[qd])}
+$('qtdays').addEventListener('click',e=>{const b=e.target.closest('button');if(b){qd=+b.dataset.q;renderQt()}});
+{const n=new Date();if(n.getFullYear()===2026&&n.getMonth()===11&&n.getDate()===30)qd=30}renderQt();
+const lb=$('lb');document.addEventListener('click',e=>{const b=e.target.closest('.gal button');if(!b)return;$('lbimg').src=b.dataset.src;$('lbimg').alt=b.querySelector('img').alt;try{lb.showModal()}catch(x){lb.setAttribute('open','')}});
+$('lbx').addEventListener('click',()=>{try{lb.close()}catch(x){lb.removeAttribute('open')}});
+
+// message notes
+const MSG=[['w-m1','첫째날 저녁집회','12/28 (월)','류정길 목사님 (제주 성안교회)',''],['w-m2','둘째날 새벽기도','12/29 (화)','이종훈 간사님 (성남)',''],['w-m3','둘째날 헌신집회','12/29 (화)','박성민 목사님 (KCCC 대표)',''],['w-m4','셋째날 새벽기도','12/30 (수)','조인환 간사님 (용인)',''],['w-m5','클로징 집회','12/30 (수)','임산호 간사님 (성남지구 책임)','마태복음 14:22-33']];
+const NF=[['t','제목',1],['v','본문',1],['c','내용',5],['a','적용',4],['o','한 줄 정리',2]];
+const notes=store.get('fr-notes',{});
+const nv=(id,k,txt)=>notes[id+'-'+k]??(k==='v'?txt:'');
+$('notes').innerHTML=MSG.map(([id,t,dt,who,txt])=>`<details class="box" id="${id}"><summary>${t}</summary><div class="in"><p class="small" style="margin-top:0">${dt} · 메신저 · ${who}</p>${NF.map(([k,l,r])=>`<div class="field"><label for="${id}-${k}">${l}</label><textarea id="${id}-${k}" data-n="${id}-${k}" rows="${r}">${esc(nv(id,k,txt))}</textarea></div>`).join('')}<button type="button" class="btn ghost" data-pdf="${id}">이 노트 PDF로 저장</button><p class="small" id="pdfmsg-${id}" role="status" style="margin:6px 0 0;text-align:center"></p></div></details>`).join('');
+$('notes').addEventListener('input',e=>{const t=e.target;if(t.dataset.n){notes[t.dataset.n]=t.value;store.set('fr-notes',notes)}});
+
+// PDF
+const loadJs=src=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+let dl;const dlP=(async()=>{try{if(self.claude?.use)dl=await claude.use('downloads')}catch(e){}})();
+function sheet(list){
+ const w=document.createElement('div');
+ w.style.cssText='position:fixed;left:-10000px;top:0;width:794px;background:#fff;color:#1E1733;font:16px/1.75 Paperlogy,sans-serif;padding:56px 64px;word-break:keep-all';
+ w.innerHTML=list.map(([id,t,dt,who,txt],i)=>{const sec=NF.slice(2).map(([k,l])=>`<div style="margin-top:22px"><div style="font-weight:700;color:#5B3E8C;font-size:15px;border-bottom:2px solid #E6DEF3;padding-bottom:4px;margin-bottom:8px">${l}</div><div style="white-space:pre-wrap;min-height:${k==='o'?28:60}px">${esc(nv(id,k,txt).trim()||' ')}</div></div>`).join('');
+  return`<section style="${i?'margin-top:56px;padding-top:40px;border-top:1px dashed #DCD6EA':''}"><div style="font-size:13px;color:#554D6B">2026 경인&amp;아가페 금식수련회 · 메시지 노트</div><div style="font-size:30px;font-weight:700;margin:8px 0 2px">${t}</div><div style="font-size:14px;color:#554D6B">${dt} · ${who}</div><div style="margin-top:16px;background:#F3EFFA;border-radius:12px;padding:12px 16px;font-size:15px"><b>제목</b> · ${esc(nv(id,'t',txt).trim()||' ')}<br><b>본문</b> · ${esc(nv(id,'v',txt).trim()||' ')}</div>${sec}</section>`}).join('')+`<div style="margin-top:40px;font-size:12px;color:#8A829E">NO WAY? GOD'S WAY! · 이사야 43:18-21</div>`;
+ document.body.appendChild(w);return w;
+}
+async function makePdf(which,btn){
+ const msg=$('pdfmsg-'+which),isWs=which.startsWith('ws-'),list=isWs?[which.slice(3)]:which==='all'?MSG:MSG.filter(m=>m[0]===which);
+ btn.disabled=true;msg.textContent='PDF를 만드는 중이에요…';
+ let w;
+ try{
+  await Promise.all([loadJs('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'),loadJs('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')]);
+  try{await document.fonts.load('16px Paperlogy');await document.fonts.load('700 16px Paperlogy')}catch(e){}
+  const pdf=new jspdf.jsPDF({unit:'mm',format:'a4'}),pw=210,ph=297;let first=true;
+  for(const m of list){
+   w=isWs?wsSheet(m):sheet([m]);const cv=await html2canvas(w,{scale:2,backgroundColor:'#ffffff'});w.remove();w=null;
+   const pagePx=Math.floor(cv.width*ph/pw);
+   for(let y=0;y<cv.height;y+=pagePx){
+    const c=document.createElement('canvas');c.width=cv.width;c.height=Math.min(pagePx,cv.height-y);
+    c.getContext('2d').drawImage(cv,0,y,cv.width,c.height,0,0,cv.width,c.height);
+    if(!first)pdf.addPage();first=false;pdf.addImage(c.toDataURL('image/jpeg',.9),'JPEG',0,0,pw,c.height*pw/cv.width);
+   }
+  }
+  const blob=pdf.output('blob'),name=isWs?'금식수련회 '+WSQ[list[0]].t+'.pdf':'금식수련회 메시지노트 '+(which==='all'?'전체':list[0][1])+'.pdf';
+  await dlP;
+  if(dl){await dl.save({filename:name,data:blob});msg.textContent='저장했어요.'}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);msg.textContent='저장했어요. 다운로드 폴더를 확인해 주세요.'}
+ }catch(e){
+  const c=e&&e.code;msg.textContent=c==='declined'?'저장을 취소했어요.':c==='rate_limited'?'잠시 후 다시 눌러 주세요.':c==='host_unavailable'?'이 앱에서는 저장할 수 없어요. 브라우저에서 열어 주세요.':'PDF를 만들지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.';
+ }finally{if(w)w.remove();btn.disabled=false}
+}
+$('v-word').addEventListener('click',e=>{const b=e.target.closest('button[data-pdf]');if(b)makePdf(b.dataset.pdf,b)});
+
+// prayer cards
+const CARDS=[
+['전체','그런즉 너희는 먼저 그의 나라와 그의 의를 구하라 그리하면 이 모든 것을 너희에게 더하시리라 (마6:33)',['금식수련회를 통해 이 세상에서 예수님의 제자로 살아가는 우리에게 말씀하시는 하나님을 만나게 하시고, 나의 목적보다 하나님의 뜻을 묻는 시간이 되게 하소서.','우리의 삶을 무너뜨리고 혼돈케 하는 악한 세상의 영향력으로부터 우리를 지켜주시고 어둠에서 빛으로 옮겨주신 예수 그리스도의 사랑을 날마다 경험하며 하나님을 향한 우리의 갈망이 더욱 커져가게 하소서.','제자의 삶을 방해하는 말할 수 없는 은밀한 죄악들이 하나님 앞에 드러나게 하시고, 영적 근원보다 물질적인 세상을 더 우위에 두고 살아온 자신의 모습을 회개하게 하소서. 악한 세상에서 우리를 구원하신 십자가의 사랑을 경험하게 하소서.','거룩하신 하나님 앞에 우리 개인과 공동체의 숨은 모든 죄를 자백할 때 상하고 통회하는 마음으로 진실되게 고백하게 하소서. 성령 안에서 참된 회개의 운동이 일어나게 하소서.','가정과 관계의 상처로 인해 어그러진 부분들을 회복시켜 주소서. 또한 왜곡된 자아상과 가치관을 성경적인 자아상과 가치관으로 바꾸어 주셔서 건강한 자존감이 세워지게 하소서.','이 시대의 청년들이 이 나라와 세계의 미래 지도자들로 겸비되게 하소서. 금식 수련회를 통해 하나님의 선하시고 기뻐하시고 온전하신 뜻이 무엇인지 분별하여 일상 가운데 순종의 믿음으로 살아가는 모든 청년들이 되게 하소서.','이 민족의 죄악과 슬픔을 나의 죄로 여기며 하나님 앞에 전심으로 회개하며 기도하게 하소서. 수련회에 모인 모두가 아브라함과 모세와 같은 중보기도의 사람들이 되게 하시고 한국교회가 복음의 능력을 회복하고 십자가의 사랑을 전달하는 통로가 되며 그리스도의 향기가 뻗쳐가게 하소서.','북한에도 하나님의 은혜와 사랑이 흘러가게 하소서. 민족의 가슴마다 피 묻은 그리스도를 심어 성령의 늘 푸른 계절이 한반도에 임하기를 기도할 때에 북한을 기억하게 하여주소서.','우리 가운데서 역사하시는 능력대로 우리가 구하거나 생각하는 모든 것에 더 넘치도록 능히 하실 하나님을 신뢰합니다. 경인지역 9개 지구와 서울 아가페에 성령의 새로운 바람이 불게 하시고, 한국 CCC가 주님 오시는 날까지 충성스럽게, 겸손하게 주신 사명을 감당하도록 은혜를 부어 주소서.']],
+['수련회 준비','너희는 여호와를 만날 만한 때에 찾으라 가까이 계실 때에 그를 부르라 악인은 그 길을, 불의한 자는 그의 생각을 버리고 여호와께로 돌아오라 그리하면 그가 긍휼히 여기시리라 우리 하나님께로 돌아오라 그가 너그럽게 용서하시리라 (사55:6-7)',['하나님께서 값없이 주시는 은혜롭고 자비로운 선물을 누리라고 초청하시는 부르심에 우리 모두가 순종하게 하시고, 하나님의 사랑과 긍휼을 기대하며 금식을 준비하게 하소서.','사람에게 보이려고 하는 금식이 되지 않게 하시고, 올바른 동기를 가지고, 준비하는 동안 기도로 자신을 준비하며, 하나님에 대한 경외심을 배우게 하소서.','수련회 참석을 어렵게 하는 여러 환경적인 어려움들(계절학기, 아르바이트, 부모님의 반대, 재정의 문제)과 두려움을 기도로 극복하게 하시고, 하나님의 선한 손길을 경험하게 하소서.','순장들이 순원들에게 수련회를 권면할 때 담대함과 지혜를 주시고, 순원들이 금식 기도에 대한 사모함으로 응답하게 하소서. 이를 위하여 순장들이 끝까지 기도와 사랑의 수고를 감당하게 하소서.','금식수련회에 대한 홍보가 각 지구와 캠퍼스 가운데 능히 적극적으로 일어나게 하시고, 소식을 듣는 지체들마다 수련회에 참여하고 싶은 마음이 생겨나게 하소서.','수련회의 여러 부분을 준비하는 간사팀, 총단, 대표단을 성령충만하게 하시고 성령의 능력으로 맡겨주신 역할을 잘 감당하게 하소서.','기도보다 성령보다 앞서지 않는 준비기간이 되게 하소서.']],
+['수련회 진행','내가 기뻐하는 금식은 흉악의 결박을 풀어주며 멍에의 줄을 끌러 주며 압제 당하는 자를 자유하게 하며 모든 멍에를 꺾는 것이 아니겠느냐 (사58:6)',['하나님께서 기뻐하시는 금식이 되게 하시고, 여호와께 열납될 기도 제목들을 올려 드리게 하소서.','각 부분의 진행을 담당하는 담당자들에게 지혜를 주시고, 모든 상황에서 온유함과 겸손으로 기쁘게 섬기게 하소서.','금식을 하는 동안 순종함을 배우게 하시고 겸손한 태도로 기도하게 하소서. 참여하는 모든 지체들이 주님을 섬기고자 결심하며 금식하게 하소서. 참석자들의 마음을 지켜주셔서 끝까지 적극적으로 참여하게 하소서.','수련회 기간 중 안전사고, 도난사고 등의 사건들이 한 건도 일어나지 않게 비상으로 간섭하여 주소서.','개인과 가정, 캠퍼스, 나라와 민족을 위해 애통하며 기도하게 하시고 겸허한 마음과 태도를 가지고 서로를 위해 중보기도하게 하소서. 성령 안에 하나 되게 하시는 경험이 일어나게 하소서.','수련회 기간 가운데 우리의 입술과 마음을 지켜주셔서 원망과 시비가 없이 하나님께 감사와 찬양을 드리게 하소서.','연쇄기도체인을 섬기는 모든 지체들이 주 하나님의 임재를 경험하며 수련회를 위해 적극적으로 중보하게 하소서.','캠퍼스 관계자들과 진행팀 간사님들 간 적극적인 협력과 의사소통이 잘 이루어지게 하시고 서로에게 은혜를 끼치게 하소서.']],
+['수련회 집회, 교육','내가 금식하며 베옷을 입고 재를 덮어쓰고 주 하나님께 기도하며 간구하기를 결심하고 내 하나님 여호와께 기도하며 자복하여 이르기를 크시고 두려워할 주 하나님, 주를 사랑하고 주의 계명을 지키는 자를 위하여 언약을 지키시고 그에게 인자를 베푸시는 이시여 (단9:3-4)',['하나님과의 친밀함을 경험하며 주님과의 관계를 회복하고 하나님을 깊이 있게 만나는 시간이 되게 하소서.','집회에서 말씀을 전하는 간사님들께 성령의 능력을 덧입혀 주시고, 육체적, 정서적 강건함을 주시며, 하나님의 말씀을 능력 있게 전하게 하소서.','말씀을 듣는 모든 사람들의 마음이 좋은 밭이 되게 하시며 말씀을 깨닫는 은혜를 더하여 주시고 말씀에 순종함으로 삶에 결단이 일어나게 하소서.','찬양을 인도하는 찬양팀과 호산나가 거룩함으로 준비되게 하시고 참석자들이 전심으로 하나님을 찬양하고 기뻐하는 예배가 되게 하소서. 예배를 섬기는 모든 이에게 성령의 기름을 부어주옵소서.','집회 후 이어지는 합심기도 시간을 인도하는 간사님과 순장들에게 합심하여 기도할 기도제목을 성령께서 가르쳐 주시고, 성령께서 인도하시는 기도회 시간이 되게 하소서.','기도학교를 강의하시는 간사님들께 성령의 능력을 부어 주시고, 기도학교를 통해 하나님과 기도하는 방법을 배우는 시간이 되게 하시며, 하나님을 아는 것과 기도하는 삶의 지경이 넓혀지게 하소서. 참석자들 모두가 기도의 사람 되게 하소서.','집회와 교육을 통하여 하나님께서 우리를 지으신 목적과 이 땅에서의 사명을 깨닫게 하시고, 주님의 지상명령 성취를 돕는 일에 적극적으로 동참하기로 결단하는 시간 되게 하소서.','집회와 교육 시간에 학생들이 집중하여 들을 수 있도록 힘을 공급하여 주시며, 사모하는 마음으로 주도적으로 참석하게 하소서.']],
+['날씨, 등록, 숙소, 시설, 수송, 생활 순','환난 날에 나를 부르라 내가 너를 건지리니 네가 나를 영화롭게 하리로다 (시50:15)',['수련회 기간 동안 맑고 화창한 날씨를 허락하소서.','가등록이 지구마다 신속하게 이루어져 수련회를 준비하는 데에 어려움이 없게 하소서.','수련회 당일에 신속하고 정확하게 등록과 재정 결산이 이뤄지게 하시고, 수련회 재정이 규모 있게 사용되게 하소서.','교육 장소와 기도실 배치가 잘 이루어지며, 전체 진행에 어려움이 발생하지 않게 하소서.','각 지구와 캠퍼스별로 숙소가 최선으로 신속하게 배정되게 하시고, 난방과 온수 사용도 어려움이 없게 하소서.','참석자들이 모든 시설들을 주인의식을 가지고 깨끗하게 잘 사용하여 쾌적한 환경 속에서 수련회가 진행되게 하소서.','필요한 악기와 음향 시설, 영상 등이 잘 준비되고 설치, 작동되어 수련회의 은혜가 잘 전달되게 하소서.','생활 순모임에 풍성한 나눔과 격려, 기도가 있게 하시고, 생활 순장들이 따뜻한 마음과 사랑으로 지체들을 섬기게 하소서.','수련회에 오고 가는 교통편과 안전을 지켜주시고 등록한 지체들이 빠짐없이 올 수 있도록 인도해 주소서.','각 장소로 이동하는 동안 질서가 잘 이루어지게 하소서.']],
+['섭식, 의료','너희가 내 안에 거하고 내 말이 너희 안에 거하면 무엇이든지 원하는 대로 구하라 그리하면 이루리라 (요15:7)',['양질의 섭식이 준비되도록 섭식 담당자를 도우소서.','섭식이 질서 있게 진행되고, 탈이 나지 않도록 지키소서.','주님 주신 몸을 사랑하여 지혜롭게 섭식을 잘 할 수 있도록 절제의 능력 주셔서 믿음으로 금식했듯이 믿음으로 섭식해서 건강을 잘 돌보게 하소서.','불신 가정에서 섭식하는 지체들을 도우시고, 지혜롭게 섭식하여 가정에 덕을 끼치게 하소서.','수련회 기간 중 우리의 육체를 돌보셔서 금식으로 인해 아픈 지체들이 없게 하소서.','금식할 때 있을 수 있는 신체의 반응을 잘 숙지해서 당황하거나 염려로 기도가 방해받지 않도록 도우소서.','아가페에서 여러 상황에 지혜롭게 대처하게 하시고, 필요한 의료진과 약품이 최선으로 구비되게 하소서.','몸이 약할 때 마음도 약해지기 쉬운데 서로가 서로를 돌보며 기도의 마음을 잘 지키게 하소서.','금식을 통해 누린 은혜를 섭식 가운데서도 누리게 하소서.','섭식을 통해 생명의 주관자 되시는 하나님 앞에 감사하는 시간 되게 하소서.']],
+['수련회 이후의 삶','너를 낮추시며 너로 주리게 하시며 또 너도 알지 못하며 네 열조도 알지 못하던 만나를 네게 먹이신 것은 사람이 떡으로만 사는 것이 아니요 여호와의 입에서 나오는 모든 말씀으로 사는 줄을 너로 알게 하려 하심이니라 (신8:3)',['수련회 후에 또다시 우리를 유혹하는 것들로부터 보호하여 주시고, 기도함으로 능히 이기게 하소서. (롬8:37)','수련회 이후에 더 무너지기 쉽다는 것을 기억하고, 혼자 있기보다는 믿음의 사람들과 교제하기를 힘써 사랑과 선행에 격려를 지속적으로 받게 하소서. (히10:24)','수련회 이후에 믿음의 기도를 지속적으로 드리게 하시고 구체적인 기도의 응답을 보게 하소서.','수련회 이후 각자의 기도생활이 더욱 풍성해지고, 기도의 지경이 넓어져서 캠퍼스와 나라와 북한과 세계를 품고 기도하는 사람으로 변화되게 하소서.','수련회 이후에 우리의 삶에 구체적인 변화가 일어나 주변의 사람들로부터 칭찬과 인정을 받게 하소서. (마5:16)','예비순장들의 마음에 주님의 지상명령 성취에 동참하고자 하는 열망을 주시고 2027년 순장의 삶을 기대하며 기도하게 하소서. (마28:18~20)','단기선교와 STINT를 준비하는 이들을 통해 사역의 열매가 풍성하게 맺혀지게 하소서.','2027년도 한국 CCC가 하나님이 위에서 부르신 부름의 상을 위하여 한마음과 한 뜻으로 달려가게 하시고 모든 캠퍼스에 영적인 운동이 활발하게 일어나게 하소서.']]
+];
+$('cards').innerHTML=CARDS.map(([t,v,L],i)=>`<details class="box"${i===0?' open':''}><summary>${t}</summary><div class="in"><p class="verse">“${v.replace(/ \(([^)]+)\)$/,'”<br><span class="small">$1</span>')}</p><ol>${L.map(x=>`<li>${x}</li>`).join('')}</ol></div></details>`).join('');
+
+// prayer share (local demo)
+$('fdist').innerHTML='<option value="">지구를 고르세요</option>'+DIST.map(d=>`<option>${d[0]}</option>`).join('');
+const SAMPLE=[
+ {id:'s1',role:'순원',dist:'인천',camp:'인하대',name:'김하늘',text:'졸업을 앞두고 진로가 막막해요. 조급함 대신 하나님의 인도하심을 신뢰할 수 있도록 기도해 주세요.',n:14},
+ {id:'s2',role:'순원',dist:'인천',camp:'인천대',name:'익명',text:'엄마의 수술이 다음 주에 있어요. 수술이 잘 되고 회복이 빠르도록 기도 부탁드려요.',n:31},
+ {id:'s3',role:'순장',dist:'수원',camp:'○○대',name:'이주원',text:'이번 수련회에서 말씀이 다시 살아 있게 들리기를. 메마른 마음이 회복되도록.',n:3},
+ {id:'s4',role:'순원',dist:'부천',camp:'○○대',name:'최도윤',text:'금식이 처음이라 몸도 마음도 힘들어요. 끝까지 기도의 자리를 지킬 수 있게.',n:5},
+ {id:'s5',role:'순장',dist:'안양',camp:'○○대',name:'정예린',text:'순원들의 이름을 하나씩 부르며 기도하는 리더가 되도록.',n:8}
+];
+let prayed=store.get('fr-prayed',{}),mine=store.get('fr-mine',[]),scope='all',cur=null,drawn=false,pmode='share',editing=false;
+const pool=()=>SAMPLE.filter(p=>scope==='all'||(scope==='mine'?p.dist===prof.dist:p.dist!==prof.dist));
+async function pickLive(){try{const R=await rpc('fr_draw',{p_token:SESS,p_scope:scope,p_dist:prof.dist||null,p_exclude:cur?cur.id:null});const x=R&&R[0];if(!x){cur=null}else{cur={id:x.id,dist:x.dist,role:x.role,camp:x.camp,name:x.name,text:x.body,n:x.prayed-(x.marked?1:0)};prayed[x.id]=x.marked}}catch(e){cur=null;liveErr=errMsg(e)}renderPray()}
+let liveErr='',myCount=0;
+function pick(){if(LIVE){pickLive();return}const L=pool();if(!L.length){cur=null;return}const s=[...L].sort((a,b)=>(a.n+(prayed[a.id]?1:0))-(b.n+(prayed[b.id]?1:0)));const low=s.slice(0,Math.max(2,Math.ceil(s.length/2))).filter(p=>!cur||p.id!==cur.id);const P=low.length?low:s;cur=P[Math.floor(Math.random()*P.length)]}
+function fillForm(m){$('fdist').value=m?m.dist:(prof.dist||'');$('frole').value=m?(m.role||''):(prof.role||'');$('fcamp').value=m?m.camp:(prof.camp||'');$('fanon').checked=!!(m&&m.name==='익명');$('fname').value=m&&m.name!=='익명'?m.name:'';$('ftext').value=m?m.text:''}
+function renderPray(){
+ $('pmodes').innerHTML=[['share','기도제목'],['cards','기도카드'],['chain','연쇄기도']].map(([k,l])=>`<button type="button" data-m="${k}" aria-pressed="${k===pmode}">${l}</button>`).join('');
+ $('pm-share').hidden=pmode!=='share';$('pm-cards').hidden=pmode!=='cards';$('pm-chain').hidden=pmode!=='chain';
+ const my=mine[0];
+ $('addBtn').hidden=!!my||editing;$('p-mycard').hidden=!my||editing;$('p-post').hidden=!editing;
+ $('fsubmit').textContent=my?'수정 완료':'기도제목 올리기';
+ if(my){$('mywhere').textContent=[my.dist+'지구',my.camp,my.role,my.name].filter(Boolean).join(' · ');$('mytext').textContent=my.text}
+ $('pscope').value=scope;
+ if(!LIVE&&drawn&&cur&&!pool().includes(cur))pick();
+ $('firstDraw').hidden=drawn;$('p-drawn').hidden=!drawn;
+ if(drawn){
+  if(!cur){$('pwhere').textContent='';$('ptext').textContent=liveErr||(LIVE?'이 범위에는 아직 다른 사람의 기도제목이 없어요.':prof.dist?'이 범위에는 아직 기도제목이 없어요.':'내 기도제목을 먼저 올리면 지구별로 뽑을 수 있어요.');liveErr='';$('pmeta').textContent='';$('prayBtn').hidden=true}
+  else{const did=!!prayed[cur.id];$('prayBtn').hidden=false;
+   $('pwhere').textContent=[cur.dist+'지구',cur.camp,cur.role].filter(Boolean).join(' · ');$('ptext').textContent=cur.text;
+   $('pmeta').textContent=`${cur.name} · ${cur.n+(did?1:0)}명이 기도했어요`;
+   $('prayBtn').textContent=did?'기도했어요 ✓':'기도했어요';$('prayBtn').className='sbtn '+(did?'done':'pri')}
+ }
+ const n=LIVE?myCount:Object.values(prayed).filter(Boolean).length;
+ $('pcount').textContent=n?`내가 기도한 제목 ${n}개`:'';
+}
+$('v-pray').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(b){pmode=b.dataset.m;renderPray()}});
+$('pscope').addEventListener('change',e=>{scope=e.target.value;if(drawn)pick();renderPray()});
+$('firstDraw').addEventListener('click',()=>{drawn=true;pick();renderPray()});
+$('drawBtn').addEventListener('click',()=>{pick();renderPray()});
+$('prayBtn').addEventListener('click',async()=>{if(!cur)return;
+ if(LIVE){const b=$('prayBtn');b.disabled=true;try{const R=await rpc('fr_pray',{p_token:SESS,p_id:cur.id}),x=R&&R[0];if(x){prayed[cur.id]=x.marked;cur.n=x.prayed-(x.marked?1:0);myCount=x.my_count}}catch(e){$('pmeta').textContent=errMsg(e)}b.disabled=false;renderPray();return}
+ prayed[cur.id]=!prayed[cur.id];store.set('fr-prayed',prayed);renderPray()});
+$('editBtn').addEventListener('click',()=>{editing=true;fillForm(mine[0]);$('ferr').textContent='';renderPray();$('ftext').focus()});
+$('fcancel').addEventListener('click',()=>{editing=false;renderPray()});
+$('addBtn').addEventListener('click',()=>{editing=true;fillForm(null);$('ferr').textContent='';renderPray();$('fdist').focus()});
+fillForm(null);
+$('pform').addEventListener('submit',async e=>{e.preventDefault();
+ const v={dist:$('fdist').value,role:$('frole').value,camp:$('fcamp').value.trim(),name:$('fanon').checked?'익명':$('fname').value.trim(),text:$('ftext').value.trim()};
+ if(!v.dist||!v.role||!v.camp||!v.name||!v.text){$('ferr').textContent='지구, 구분, 캠퍼스, 이름(또는 익명), 기도제목을 모두 적어 주세요.';return}
+ $('ferr').textContent='';prof={...prof,dist:v.dist,camp:v.camp,role:v.role};store.set('fr-prof',prof);
+ if(LIVE){const b=$('fsubmit');b.disabled=true;try{await rpc('fr_save_prayer',{p_token:SESS,p_dist:v.dist,p_role:v.role,p_camp:v.camp,p_name:v.name,p_body:v.text});mine=[{...v}];editing=false;renderPray();renderDist()}catch(e){$('ferr').textContent=errMsg(e)}b.disabled=false;return}
+ mine=[{...v,at:(mine[0]&&mine[0].at)||Date.now(),edited:mine[0]?Date.now():undefined}];store.set('fr-mine',mine);
+ editing=false;renderPray();renderDist()});
+
+// testimonies (local demo)
+const RX=[['amen','아멘'],['grace','은혜예요'],['joy','함께 기뻐요']];
+const TS=[
+ {id:'t1',role:'순원',dist:'인천',name:'김하늘',day:'12/28',at:'2026-12-28T22:40',text:'오프닝 집회에서 "길이 없는 곳에 길을 내신다"는 말씀이 마음에 남았어요. 진로 때문에 막막했는데 다시 기대가 생겼어요.',rx:{amen:12,grace:8,joy:3}},
+ {id:'t2',role:'순원',dist:'수원',name:'익명',day:'12/28',at:'2026-12-28T23:05',text:'처음 하는 금식이라 걱정했는데 순원들이 서로 챙겨 줘서 버틸 수 있었어요.',rx:{amen:5,grace:4,joy:9}},
+ {id:'t3',role:'순장',dist:'부천',name:'이주원',day:'12/29',at:'2026-12-29T12:10',text:'Free Prayer 시간에 뽑은 기도제목이 제 상황과 너무 비슷해서 울면서 기도했어요.',rx:{amen:20,grace:15,joy:2}},
+ {id:'t4',role:'나사렛',dist:'안양',name:'정예린',day:'12/29',at:'2026-12-29T22:50',text:'지구 모임에서 오랜만에 친구와 화해했어요. 감사해요!',rx:{amen:7,grace:6,joy:18}},
+ {id:'t5',role:'간사',dist:'인천',name:'익명',day:'12/30',at:'2026-12-30T11:40',text:'클로징 집회 말씀대로, 두려워도 예수님께 시선을 두고 돌아가겠습니다.',rx:{amen:9,grace:11,joy:4}}
+];
+let myT=store.get('fr-ts',[]),myRx=store.get('fr-rx',{});
+{const seen={};for(const key of Object.keys(myRx)){const id=key.split('|')[0];if(!myRx[key]||seen[id])delete myRx[key];else seen[id]=1}}
+const tday=d=>{const m=d.getMonth()+1,dd=d.getDate();return`${m}/${dd}`};
+$('tdist').innerHTML='<option value="">지구를 고르세요</option>'+DIST.map(d=>`<option>${d[0]}</option>`).join('');
+$('tfdist').innerHTML='<option value="">전체 지구</option>'+DIST.map(d=>`<option value="${d[0]}">${d[0]}</option>`).join('');
+let TL=[],TDAYS=[];
+function tAll(){return LIVE?TL:[...myT.map(t=>({...t,mine:true})),...TS]}
+function tDays(){const set=new Set(['12/28','12/29','12/30',...(LIVE?TDAYS:myT.map(t=>t.day))]);return[...set].sort((a,b)=>{const[am,ad]=a.split('/').map(Number),[bm,bd]=b.split('/').map(Number);return(am-bm)||(ad-bd)})}
+function rxOn(t,k){return LIVE?t.my_kind===k:!!myRx[t.id+'|'+k]}
+function rxCount(t,k){if(LIVE)return t.rx[k]||0;return(t.rx&&t.rx[k]||0)+(myRx[t.id+'|'+k]?1:0)}
+function rxTotal(t){return RX.reduce((n,[k])=>n+rxCount(t,k),0)}
+function renderT(){
+ const fd=$('tfday').value;$('tfday').innerHTML='<option value="">전체 날짜</option>'+tDays().map(d=>`<option value="${d}"${d===fd?' selected':''}>${d}</option>`).join('');
+ const dist=$('tfdist').value,day=$('tfday').value,sort=$('tsort').value;
+ let L=tAll().filter(t=>(!dist||t.dist===dist)&&(!day||t.day===day));
+ L.sort(sort==='rx'?(a,b)=>rxTotal(b)-rxTotal(a)||(b.at>a.at?1:-1):(a,b)=>b.at>a.at?1:-1);
+ $('tlist').innerHTML=L.length?L.map(t=>`<article class="post"><div class="meta"><span>${esc([t.dist+'지구',t.role,t.name].filter(Boolean).join(' · '))}${t.mine?' · 나':''}</span><span>${esc(t.day)}${t.mine||LIVE?'':' · 예시'}</span></div><p class="txt">${esc(t.text)}</p><div class="rx">${RX.map(([k,l])=>`<button type="button" data-rx="${t.id}|${k}" aria-pressed="${rxOn(t,k)}">${l} ${rxCount(t,k)}</button>`).join('')}${t.mine?`<button type="button" class="del" data-del="${t.id}">삭제</button>`:''}</div></article>`).join(''):`<p class="small" style="margin-top:14px">${tErr||'조건에 맞는 간증이 아직 없어요.'}</p>`;
+}
+let tErr='',tBusy=false;
+async function loadT(){if(!LIVE){renderT();return}if(!ME)return;if(tBusy)return;tBusy=true;
+ try{const [L,D]=await Promise.all([rpc('fr_list_testimonies',{p_token:SESS,p_sort:$('tsort').value,p_dist:$('tfdist').value,p_day:$('tfday').value}),rpc('fr_days')]);
+  TL=(L||[]).map(x=>({id:x.id,dist:x.dist,role:x.role,name:x.name,day:x.day,at:x.created_at,text:x.body,rx:{amen:x.amen,grace:x.grace,joy:x.joy},mine:x.mine,my_kind:x.my_kind}));TDAYS=D||[];tErr=''}
+ catch(e){tErr=errMsg(e)}tBusy=false;renderT()}
+['tsort','tfdist','tfday'].forEach(id=>$(id).addEventListener('change',loadT));
+$('tlist').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+ if(LIVE){b.disabled=true;try{if(b.dataset.rx){const[id,k]=b.dataset.rx.split('|'),R=await rpc('fr_react',{p_token:SESS,p_id:id,p_kind:k}),x=R&&R[0],t=TL.find(t=>t.id===id);if(x&&t){t.rx={amen:x.amen,grace:x.grace,joy:x.joy};t.my_kind=x.my_kind}renderT()}else if(b.dataset.del){await rpc('fr_delete_testimony',{p_token:SESS,p_id:b.dataset.del});await loadT()}}catch(err){tErr=errMsg(err);renderT()}b.disabled=false;return}
+ if(b.dataset.rx){const key=b.dataset.rx,id=key.split('|')[0],was=!!myRx[key];RX.forEach(([k])=>delete myRx[id+'|'+k]);if(!was)myRx[key]=true;store.set('fr-rx',myRx);renderT()}
+ else if(b.dataset.del){myT=myT.filter(t=>t.id!==b.dataset.del);store.set('fr-ts',myT);renderT()}});
+$('tOpen').addEventListener('click',()=>{$('tform').hidden=false;$('tOpen').hidden=true;if(prof.dist)$('tdist').value=prof.dist;if(prof.role)$('trole').value=prof.role;$('ttext').focus()});
+$('tCancel').addEventListener('click',()=>{$('tform').hidden=true;$('tOpen').hidden=false;$('terr').textContent=''});
+$('tform').addEventListener('submit',async e=>{e.preventDefault();
+ const v={dist:$('tdist').value,role:$('trole').value,name:$('tanon').checked?'익명':$('tname').value.trim(),text:$('ttext').value.trim()};
+ if(!v.dist||!v.role||!v.name||!v.text){$('terr').textContent='지구, 구분, 이름(또는 익명), 간증을 모두 적어 주세요.';return}
+ prof={...prof,dist:v.dist,role:v.role};store.set('fr-prof',prof);
+ if(LIVE){const sb=e.submitter||$('tform').querySelector('button[type=submit]');if(sb)sb.disabled=true;try{await rpc('fr_add_testimony',{p_token:SESS,p_dist:v.dist,p_role:v.role,p_name:v.name,p_body:v.text});$('ttext').value='';$('terr').textContent='';$('tform').hidden=true;$('tOpen').hidden=false;$('tsort').value='new';$('tfdist').value='';$('tfday').value='';await loadT()}catch(err){$('terr').textContent=errMsg(err)}if(sb)sb.disabled=false;return}
+ const now=new Date(),pad2=n=>String(n).padStart(2,'0'),at=`${now.getFullYear()}-${pad2(now.getMonth()+1)}-${pad2(now.getDate())}T${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+ myT.unshift({id:'m'+Date.now(),...v,day:tday(now),at,rx:{}});store.set('fr-ts',myT);
+ $('ttext').value='';$('terr').textContent='';$('tform').hidden=true;$('tOpen').hidden=false;$('tsort').value='new';$('tfdist').value='';$('tfday').value='';renderT()});
+renderT();
+
+// warm-up / wrap-up (personal)
+const WSQ={warm:{t:'Warm-up',d:'수련회를 시작하며 나를 돌아봐요.',q:['2026년, 길이 막혔다 생각했던 것이 있나요?','새로운 출발을 하고 싶은 영역이 있나요? (ex. 학업, 진로, 관계, 영적 상태 등)','이번 금식수련회에 어떤 것을 기대하나요?']},
+ wrap:{t:'Wrap-up',d:'수련회를 마치며 받은 은혜를 정리해요.',q:['금식수련회를 통해 깨달은 것은 무엇인가요?','광야에도 길을 내시는 하나님이지만, 내 안에 신뢰하기 어려운 영역은 무엇인가요?','모든 상황 속에서 하나님께 찬송을 올려드리기 위한 적용점은?']}};
+const ws=store.get('fr-ws',{});
+for(const k of ['warm','wrap']){const W=WSQ[k];
+ $('nm-'+k).innerHTML=`<div class="card" id="n-${k}" style="gap:6px"><span style="font-size:24px;font-weight:700;line-height:1.2">${W.t}</span><span class="small">CCC 경인, 서울아가페 금식수련회 · ${W.d}</span>${W.q.map((q,i)=>`<div class="field" style="margin:14px 0 0"><label for="ws-${k}-${i}" style="color:var(--ink);font-size:15px">Q. ${q}</label><textarea id="ws-${k}-${i}" data-ws="${k}-${i}" rows="4">${esc(ws[k+'-'+i]||'')}</textarea></div>`).join('')}</div>
+<p class="small" style="margin:10px 0">나만 보는 기록이에요. 이 휴대폰에만 저장되고 다른 사람과 나누지 않아요.</p>
+<button type="button" class="btn ghost" data-pdf="ws-${k}">${W.t} PDF로 저장</button><p class="small" id="pdfmsg-ws-${k}" role="status" style="margin:6px 0 0;text-align:center"></p>`}
+$('v-share').addEventListener('input',e=>{const t=e.target;if(t.dataset.ws){ws[t.dataset.ws]=t.value;store.set('fr-ws',ws)}});
+let nmode='share';
+function renderN(){$('nmodes').innerHTML=[['share','간증 나누기'],['warm','Warm-up'],['wrap','Wrap-up']].map(([k,l])=>`<button type="button" data-n="${k}" aria-pressed="${k===nmode}">${l}</button>`).join('');
+ for(const k of ['share','warm','wrap'])$('nm-'+k).hidden=k!==nmode}
+$('nmodes').addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(b){nmode=b.dataset.n;renderN()}});
+renderN();
+$('v-share').addEventListener('click',e=>{const b=e.target.closest('button[data-pdf]');if(b)makePdf(b.dataset.pdf,b)});
+function wsSheet(k){const W=WSQ[k],w=document.createElement('div');
+ w.style.cssText='position:fixed;left:-10000px;top:0;width:794px;background:#fff;color:#1E1733;font:16px/1.75 Paperlogy,sans-serif;padding:56px 64px;word-break:keep-all';
+ w.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:flex-end"><div style="font-size:13px;color:#554D6B">CCC 경인, 서울아가페 금식수련회</div><div style="font-size:40px;font-weight:700;line-height:1">${W.t}</div></div>`+W.q.map((q,i)=>`<div style="margin-top:30px"><div style="font-weight:700;font-size:16px;border-bottom:2px solid #E6DEF3;padding-bottom:6px;margin-bottom:10px">Q. ${q}</div><div style="white-space:pre-wrap;min-height:120px">${esc((ws[k+'-'+i]||'').trim()||' ')}</div></div>`).join('')+`<div style="margin-top:40px;font-size:12px;color:#8A829E">NO WAY? GOD'S WAY! · 이사야 43:18-21</div>`;
+ document.body.appendChild(w);return w}
+
+// routing
+const VIEW={g:'guide',w:'word',p:'pray',s:'song',n:'share',a:'ad',d:'data'};
+function route(){
+ let h=location.hash.slice(1)||'schedule',sub=null;
+ const pre=h.split('-')[0];if(h.includes('-')&&VIEW[pre]){sub=h;h=VIEW[pre]}
+ if(!['schedule','pray','word','song','share','data','find','guide','ad'].includes(h))h='schedule';
+ if(sub==='p-share'){pmode='share';renderPray()}else if(sub&&sub.startsWith('n-')){nmode=sub==='n-warm'?'warm':sub==='n-wrap'?'wrap':'share';renderN()}else if(sub==='p-cards'){pmode='cards';renderPray()}
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+h));
+ if(h==='share'&&typeof LIVE!=='undefined'&&LIVE)loadT();
+ document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.v===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ const t=sub&&$(sub);if(t){if(t.tagName==='DETAILS')t.open=true;requestAnimationFrame(()=>t.scrollIntoView({block:'start'}))}
+ else if(location.hash)requestAnimationFrame(()=>document.querySelector('nav.tabs').scrollIntoView({block:'start'}));
+}
+document.addEventListener('toggle',e=>{const d=e.target;if(!(d instanceof HTMLDetailsElement)||!d.classList.contains('box')||!d.open)return;
+ let moved=false;for(const o of d.parentElement.querySelectorAll(':scope > details.box[open]'))if(o!==d){if(o.compareDocumentPosition(d)&Node.DOCUMENT_POSITION_FOLLOWING)moved=true;o.open=false}
+ if(moved&&d.getBoundingClientRect().top<84)d.scrollIntoView({block:'start'})},true);
+// ===== 검색 =====
+(function(){
+ if(typeof FIND==='undefined'){$('qres').innerHTML='<div class="card rcard"><p style="margin:0">검색 정보를 불러오지 못했어요. 새로고침해 주세요.</p></div>';return}
+ const qd=$('qdist'),qc=$('qcamp');
+ if(typeof FIND_AT!=='undefined')$('qat').textContent=`등록 정보 기준 · ${FIND_AT} 업데이트 (그 뒤에 바뀐 내용은 아직 반영되지 않았어요)`;
+ qd.innerHTML='<option value="">지구 선택</option>'+Object.keys(CAMPS).map(k=>`<option>${esc(k)}</option>`).join('');
+ qd.addEventListener('change',()=>{const L=CAMPS[qd.value]||[];qc.disabled=!L.length;qc.innerHTML=L.length?'<option value="">캠퍼스 선택</option>'+L.map(c=>`<option>${esc(c)}</option>`).join(''):'<option value="">지구를 먼저 골라요</option>'});
+ const norm=t=>(t||'').normalize('NFC').trim().toLowerCase().replace(/\s+/g,'');
+ const yr=t=>{const d=(t||'').replace(/\D/g,'');return d.slice(-2)};
+ async function hash(str){const enc=new TextEncoder(),k=await crypto.subtle.importKey('raw',enc.encode(str),'PBKDF2',false,['deriveBits']);
+  const b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode('fr2026-ccc-find'),iterations:20000},k,64);
+  return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+ const place=(row,kind)=>`<div class="rcard card"><span class="rk">${kind}</span><span class="rv">${esc(row[0])}</span><span class="rw">${esc(row[1])}</span><div class="rr"><b>${esc(row[2])}</b> ${go(row[2])}</div></div>`;
+ const later=kind=>`<div class="rcard card"><span class="rk">${kind}</span><span class="rv">추후 변경 예정</span><span class="rw">배정이 바뀔 예정이에요. 정해지면 다시 검색하거나 캠퍼스 간사님께 확인해 주세요.</span></div>`;
+ function show(code){const[b,l]=code.split('/');let h='';
+  if(b.includes('g'))h+=`<div class="rcard card"><span class="rk">기도학교 · 성서강해</span><span class="rv">기도학교</span><div class="rr"><b>교육문화관</b> ${go('교육문화관')}</div></div>`;
+  const bi=b.replace('g','');if(bi==='x')h+=later('기도학교 · 성서강해');else if(bi!=='')h+=place(BIBLE[+bi],'기도학교 · 성서강해');
+  if(l==='x')h+=later('선택특강');else if(l!=='')h+=place(LEC[+l],'선택특강');
+  return h}
+ $('findform').addEventListener('submit',async e=>{e.preventDefault();
+  const v=[qd.value,qc.value,$('qname').value,$('qsex').value,$('qyr').value];
+  if(v.some(x=>!norm(x))||!yr(v[4])){$('qerr').textContent='지구, 캠퍼스, 이름, 성별, 학번을 모두 입력해 주세요.';return}
+  $('qerr').textContent='';$('qbtn').disabled=true;$('qbtn').textContent='찾는 중…';
+  try{const key=[norm(v[0]),norm(v[1]),norm(v[2]),norm(v[3]),yr(v[4])].join('|'),hit=FIND[await hash(key)];
+   $('qres').innerHTML=hit?`<p class="sec" style="margin-top:18px">${esc(v[2].replace(/\s+/g,''))}님의 배정</p>`+hit.split('|').map(show).join(''):`<div class="card rcard"><span class="rv" style="font-size:16px">등록 정보를 찾지 못했어요</span><p style="margin:6px 0 0">지구·캠퍼스·이름·성별·학번이 등록할 때와 같은지 확인해 주세요. 학번은 두 자리(예: 25)로 적어요. 그래도 안 나오면 안내 부스나 캠퍼스 간사님께 문의해 주세요.</p></div>`;
+   $('qres').scrollIntoView({block:'nearest',behavior:'smooth'})}
+  catch(err){$('qres').innerHTML='<div class="card rcard"><p style="margin:0">이 브라우저에서는 검색이 안 돼요. 다른 브라우저로 열어 주세요.</p></div>'}
+  finally{$('qbtn').disabled=false;$('qbtn').textContent='검색하기'}});
+})();
+addEventListener('hashchange',route);
+let amode='login';
+function authHTML(k){const su=amode==='signup';return`<div class="card" style="gap:12px"><span style="font-size:18px;font-weight:700">로그인하고 함께해요</span>
+<p class="small" style="margin:0">기도제목과 간증을 나누려면 아이디로 로그인해 주세요. 휴대폰을 바꿔도 내 글이 그대로 있어요.</p>
+<div class="seg" role="group" aria-label="로그인 방법"><button type="button" data-am="login" aria-pressed="${!su}">로그인</button><button type="button" data-am="signup" aria-pressed="${su}">처음이에요 (회원가입)</button></div>
+<form data-k="${k}" autocomplete="on" novalidate>
+<div><label for="aid-${k}">아이디</label><input type="text" id="aid-${k}" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="영문 소문자·숫자 4–20자"></div>
+<div><label for="apw-${k}">비밀번호</label><input type="password" id="apw-${k}" name="password" autocomplete="${su?'new-password':'current-password'}" placeholder="6자 이상"></div>
+${su?`<div><label for="apw2-${k}">비밀번호 확인</label><input type="password" id="apw2-${k}" autocomplete="new-password" placeholder="한 번 더 입력"></div>`:''}
+<p class="small aerr" role="alert" style="margin:0"></p>
+<button class="btn" type="submit">${su?'회원가입하고 시작하기':'로그인'}</button></form>
+<p class="small" style="margin:0">${su?'아이디와 비밀번호는 꼭 기억해 두세요. 이메일이나 전화번호는 받지 않아요.':'비밀번호를 잊었다면 안내 부스에 말해 주세요.'}</p></div>`}
+function gate(){if(!LIVE)return;const need=!ME;
+ for(const k of ['p','n']){const root=$(k==='p'?'pm-share':'nm-share');
+  [...root.children].forEach(el=>{if(el.classList.contains('authbox')){el.hidden=!need;if(need)el.innerHTML=authHTML(k)}else if(el.classList.contains('authline')){el.hidden=need;el.innerHTML=need?'':`<span><b>${esc(ME)}</b> 로그인 중</span><button type="button" data-logout>로그아웃</button>`}else if(el.id!=='pdemo'&&el.id!=='tdemo')el.style.display=need?'none':''})}}
+async function afterLogin(){prayed={};mine=[];cur=null;drawn=false;myCount=0;
+ try{const R=await rpc('fr_my_prayer',{p_token:SESS}),x=R&&R[0];myCount=x?x.my_count||0:0;if(x&&x.id)mine=[{dist:x.dist,role:x.role,camp:x.camp,name:x.name,text:x.body}]}catch(e){}
+ gate();renderPray();loadT()}
+document.addEventListener('click',async e=>{const a=e.target.closest('[data-am]');if(a){const k=a.closest('.authbox').dataset.k,v=$('aid-'+k).value;amode=a.dataset.am;gate();$('aid-'+k).value=v;$('aid-'+k).focus();return}
+ if(e.target.closest('[data-logout]')){try{await rpc('fr_logout',{p_token:SESS})}catch(err){}setSess();prayed={};mine=[];cur=null;drawn=false;TL=[];gate();renderPray()}});
+document.addEventListener('submit',async e=>{const f=e.target;if(!f.closest||!f.closest('.authbox'))return;e.preventDefault();
+ const k=f.dataset.k,id=$('aid-'+k).value.trim().toLowerCase(),pw=$('apw-'+k).value,err=f.querySelector('.aerr'),btn=f.querySelector('button[type=submit]');
+ if(!/^[a-z0-9_]{4,20}$/.test(id)){err.textContent='아이디는 영문 소문자, 숫자, _ 로 4–20자예요.';return}
+ if(pw.length<6){err.textContent='비밀번호는 6자 이상이에요.';return}
+ if(amode==='signup'&&pw!==$('apw2-'+k).value){err.textContent='비밀번호 확인이 달라요.';return}
+ err.textContent='';btn.disabled=true;
+ try{if(amode==='signup'){const t=await rpc('fr_signup',{p_id:id,p_pw:pw});setSess(t,id)}
+  else{const t=await rpc('fr_login',{p_id:id,p_pw:pw});if(!t){err.textContent='아이디 또는 비밀번호가 맞지 않아요.';btn.disabled=false;return}if(t==='LOCKED'){err.textContent='비밀번호를 여러 번 틀려서 10분 동안 잠겼어요.';btn.disabled=false;return}setSess(t,id)}
+  await afterLogin()}
+ catch(x){const m=String(x.message||x);err.textContent=/id taken/.test(m)?'이미 있는 아이디예요. 다른 아이디를 써 주세요.':/bad id/.test(m)?'아이디는 영문 소문자, 숫자, _ 로 4–20자예요.':/bad pw/.test(m)?'비밀번호는 6자 이상이에요.':'연결이 잠시 불안정해요. 잠시 후 다시 시도해 주세요.';btn.disabled=false}});
+renderNow();renderSched();renderPray();route();
+(async()=>{try{if(await rpc('fr_ping')!==1)return}catch(e){return}
+ LIVE=true;prayed={};mine=[];$('pdemo').hidden=true;$('tdemo').hidden=true;
+ if(SESS){try{ME=await rpc('fr_me',{p_token:SESS})||'';if(!ME)setSess()}catch(e){ME=''}}
+ gate();if(!ME){renderPray();return}
+ try{const R=await rpc('fr_my_prayer',{p_token:SESS}),x=R&&R[0];myCount=x?x.my_count||0:0;if(x&&x.id)mine=[{dist:x.dist,role:x.role,camp:x.camp,name:x.name,text:x.body}]}catch(e){}
+ cur=null;if(drawn)await pickLive();else renderPray();
+ loadT();})();
+setInterval(()=>{if(!LIVE||!ME)return;if(document.visibilityState==='visible'&&$('v-share').classList.contains('on')&&nmode==='share')loadT()},45000);
+setInterval(()=>{if(!preview){renderNow();renderSched()}},30000);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#fdist,#fcamp,#fname,#fanon,#ftext,#lq,#tdist,#trole,#tname,#tanon,#ttext,#frole').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
