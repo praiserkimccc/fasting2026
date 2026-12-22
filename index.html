@@ -68,6 +68,16 @@ a{color:inherit}button,input,textarea,select{font:inherit;font-size:16px;color:i
 #acct .abar button{flex:none}
 #acct .authbox{margin-top:10px}
 </style>
+<style>
+.corder{margin:6px 0 0;padding:0;list-style:none;counter-reset:c;display:grid;gap:6px}
+.corder li{counter-increment:c;display:grid;grid-template-columns:22px 1fr auto;column-gap:8px;align-items:baseline}
+.corder li::before{content:counter(c);font-size:12px;font-weight:700;color:var(--acc);background:var(--soft);border-radius:50%;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center}
+.corder li span{color:var(--mute);font-size:14px}
+.corder li small{grid-column:2/4;color:var(--mute);font-size:13px}
+#crows .row .cl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#crows .row .mine{font-style:normal;font-size:12px;font-weight:600;color:var(--acc);background:var(--soft);border-radius:999px;padding:1px 8px}
+#crows .row.off{color:var(--mute)}
+</style>
 </head>
 <body>
 
@@ -254,7 +264,13 @@ input[type=text],input[type=password],textarea{width:100%;min-height:48px;border
 </div>
 
 <div id="pm-chain" hidden>
-<div class="card"><h3>연쇄기도체인</h3><p style="margin:0"><span class="small" style="font-weight:500">장소</span><br><b>생활관 D동 1층 휴게실</b></p><p style="margin:0">수련회 기간 동안 이어서 중보하는 연쇄기도체인 시간표는 준비 중이에요. 정해지면 이곳에 올라와요.</p><a class="go" href="https://map.naver.com/p/search/%ED%98%B8%EC%84%9C%EB%8C%80%ED%95%99%EA%B5%90%20%EC%95%84%EC%82%B0%EC%BA%A0%ED%8D%BC%EC%8A%A4%20%EC%83%9D%ED%99%9C%EA%B4%80%20D%EB%8F%99" target="_blank" rel="noopener">생활관 D동 길찾기</a></div>
+<div class="card"><h3>연쇄기도체인</h3><p style="margin:0"><span class="small" style="font-weight:500">장소</span><br><b>생활관 D동 1층 휴게실</b></p><a class="go" href="https://map.naver.com/p/search/%ED%98%B8%EC%84%9C%EB%8C%80%ED%95%99%EA%B5%90%20%EC%95%84%EC%82%B0%EC%BA%A0%ED%8D%BC%EC%8A%A4%20%EC%83%9D%ED%99%9C%EA%B4%80%20D%EB%8F%99" target="_blank" rel="noopener">생활관 D동 길찾기</a>
+<p style="margin:8px 0 0"><span class="small" style="font-weight:500">1시간 진행 순서</span></p>
+<ol class="corder"><li><b>찬양</b><span>5분</span></li><li><b>시편 말씀묵상</b><span>10분</span></li><li><b>기도제목</b><span>25분</span><small>진행 중인 순서 · 수련회 전체 · 우리 지구</small></li><li><b>중보기도와 기도제목 나눔</b><span>20분</span></li></ol>
+<p style="margin:8px 0 0"><span class="small" style="font-weight:500">시간표</span></p>
+<div class="chips" id="cdays"></div>
+<div id="crows"></div>
+</div>
 </div>
 </section>
 
@@ -655,16 +671,26 @@ function slGo(i){const sl=$('sl');slIdx=Math.max(0,Math.min(slN()-1,i));sl.child
 $('slp').addEventListener('click',()=>slGo(slIdx-1));$('sln').addEventListener('click',()=>slGo(slIdx+1));
 $('sl').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();slGo(slIdx-1)}if(e.key==='ArrowRight'){e.preventDefault();slGo(slIdx+1)}});
 {let t;$('sl').addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{const sl=$('sl');slIdx=Math.round(sl.scrollLeft/sl.clientWidth);slUpd()},80)})}
-function renderSched(){
+const CHAIN=[
+ [[13,'의정부1'],[14,'의정부2'],[15,'의정부3'],[16,'인천1'],[17,'인천2'],[18,'인천3'],[19,'인천4'],[20,'안산1'],[21,'안산2'],[22,'부천1'],[23,'부천2']],
+ [[6,'부천3'],[7,'평안1'],[8,'평안2'],[9,'수원1'],[10,'수원2'],[11,'수원3'],[12,'수원4'],[13,'수원5'],[14,'성남1'],[15,'성남2'],[16,'안양1'],[17,'안양2'],[18,'아가페1'],[19,'용인1'],[20,'용인2'],[21,'용인3'],[22,'용인4'],[23,'용인5']],
+ [[6,'용인6'],[7,'용인7'],[8,'수원6'],[9,'수원7'],[10,'수원8'],[11,'정리 및 귀가',1]]];
+let cDay=null;
+function renderChain(){const c=clock(),now=c.di,d=cDay??(now??0),my=(prof&&prof.dist)||'';
+ $('cdays').innerHTML=S.map((x,i)=>`<button type="button" data-d="${i}" aria-pressed="${i===d}">${x.label}</button>`).join('');
+ $('crows').innerHTML=CHAIN[d].map(([h,t,off])=>{const cur=now===d&&c.m>=h*60&&c.m<h*60+60,done=now!=null&&(now>d||(now===d&&c.m>=h*60+60));const mine=!off&&my&&t.replace(/\d+$/,'')===my;
+  return`<div class="row${cur?' cur':''}${done&&!cur?' done':''}${off?' off':''}"><span class="t">${hm(h*60)}–${hm(h*60+60)}</span><span class="cl">${esc(t)}${mine?'<em class="mine">우리 지구</em>':''}</span></div>`}).join('')}
+function renderSched(){renderChain();
  const s=state(),d=viewDay??(s.di??0);
  $('days').innerHTML=S.map((x,i)=>`<button type="button" data-d="${i}" aria-pressed="${i===d}">${x.label}</button>`).join('');
  $('dtheme').textContent="No Way? God's Way! : "+S[d].theme;
  $('rows').innerHTML=S[d].items.map(x=>{const cur=s.cur===x,done=s.di!=null&&(s.di>d||(s.di===d&&s.m>=x[1]));return`<div class="row${cur?' cur':''}${done&&!cur?' done':''}"><span class="t">${hm(x[0])}–${hm(x[1])}</span><span>${esc(x[2])}</span></div>`}).join('');
 }
+$('cdays').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cDay=+b.dataset.d;renderChain()}});
 $('days').addEventListener('click',e=>{const b=e.target.closest('button');if(b){viewDay=+b.dataset.d;renderSched()}});
 const opts=[['','실제 현재 시간']];S.forEach((x,di)=>x.items.forEach(it=>opts.push([di+'|'+(it[0]+10),x.label+' '+hm(it[0]+10)+' · '+it[2]])));
 $('pvsel').innerHTML=opts.map(o=>`<option value="${o[0]}">${esc(o[1])}</option>`).join('');
-$('pvsel').addEventListener('change',e=>{const v=e.target.value;preview=v?{di:+v.split('|')[0],m:+v.split('|')[1]}:null;viewDay=null;renderNow();renderSched()});
+$('pvsel').addEventListener('change',e=>{const v=e.target.value;preview=v?{di:+v.split('|')[0],m:+v.split('|')[1]}:null;viewDay=null;cDay=null;renderNow();renderSched()});
 
 // places
 const DIST=[['부천','제1공학관 501호'],['성남','보건과학관 403호'],['수원','교육문화관'],['안산','강석규교육관 412호'],['안양','조형과학관 103호'],['용인','제2공학관 104호'],['의정부','제1공학관 502호'],['인천','예술관 211호'],['평안','강석규교육관 319호'],['아가페','조형과학관 102호']];
