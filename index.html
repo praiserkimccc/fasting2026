@@ -729,12 +729,13 @@ const bldBtn=b=>`<a href="${nav('호서대학교 아산캠퍼스 '+b)}" target="
 $('bldRoom').innerHTML=['생활관 A동','생활관 B동','생활관 C동','생활관 D동','생활관 F동'].map(bldBtn).join('');
 $('bldMeal').innerHTML=bldBtn('후생관');
 $('blds').innerHTML=BLDS.map(b=>`<a href="${nav('호서대학교 아산캠퍼스 '+b)}" target="_blank" rel="noopener">${b}<span>${PIN}</span></a>`).join('');
-function renderLec(){const q=$('lq').value.trim();const L=q?LEC.filter(r=>r.join(' ').includes(q)):LEC;$('tb-lecture').innerHTML=rows3(L);$('lqn').textContent=q?`${L.length}개 찾음`:''}
+const LEC_VIEW=[...LEC.filter(r=>r[1].startsWith('이종태')),...LEC.filter(r=>!r[1].startsWith('이종태'))];
+function renderLec(){const q=$('lq').value.trim();const L=q?LEC_VIEW.filter(r=>r.join(' ').includes(q)):LEC_VIEW;$('tb-lecture').innerHTML=rows3(L);$('lqn').textContent=q?`${L.length}개 찾음`:''}
 $('lq').addEventListener('input',renderLec);renderLec();renderDist();
 
 // galleries + lightbox
 const gal=(id,L)=>$(id).innerHTML=L.map(([src,alt])=>`<button type="button" data-src="${src}"><img src="${src}" alt="${esc(alt)}" loading="lazy"></button>`).join('');
-gal('mapgal',[['img/campus-map.webp','호서대 아산캠퍼스 지도: 전체 집회장, 숙소 A·B동과 C·D·E동, 예술관, 조형관, 보건관, 자연대, 2공학관, 1공학관, 강석규관, 행복 기숙사, 입구 위치'],['img/campus-buildings.webp','건물 번호 지도: 1 중앙 잔디, 2 강석규 교육관, 3 1공학관, 4 보건과학관, 5 조형과학관, 6 2공학관, 7 예술관, 8 자연과학관'],['img/photo-hall.webp','집회장 교육문화회관 정면 사진: 왼쪽은 강의실, 오른쪽은 숙소 방향']]);
+gal('mapgal',[['img/campus-map.webp','호서대 아산캠퍼스 지도: 전체 집회장, 숙소 A·B동과 C·D·E동, 예술관, 조형관, 보건관, 자연대, 2공학관, 1공학관, 강석규관, 행복 기숙사, 입구 위치'],['img/photo-hall.webp','집회장 교육문화회관 정면 사진: 왼쪽은 강의실, 오른쪽은 숙소 방향']]);
 const QT={29:[['img/qt-29-1.webp','12월 29일 QT 본문 룻기 3:6-18'],['img/qt-29-2.webp','12월 29일 참고와 적용'],['img/qt-guide-1.webp','주간 묵상 길라잡이 28일, 29일']],30:[['img/qt-30-1.webp','12월 30일 QT 본문 룻기 4:1-10'],['img/qt-30-2.webp','12월 30일 참고와 적용'],['img/qt-guide-2.webp','주간 묵상 길라잡이 30일, 31일']]};
 let qd=29;function renderQt(){$('qtdays').innerHTML=[29,30].map(d=>`<button type="button" data-q="${d}" aria-pressed="${d===qd}">12월 ${d}일</button>`).join('');gal('qtgal',QT[qd])}
 $('qtdays').addEventListener('click',e=>{const b=e.target.closest('button');if(b){qd=+b.dataset.q;renderQt()}});
