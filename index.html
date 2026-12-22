@@ -430,6 +430,7 @@ tr.me td{background:var(--soft)}
 
 <section class="view" id="v-data">
 <h2>자료</h2>
+<div class="card" id="d-school" style="margin-top:12px;gap:8px"><span class="small" style="font-weight:500">기도학교</span><span style="font-size:18px;font-weight:700;line-height:1.4">기도학교 자료</span><p style="margin:0">기도학교 자료는 추후 업로드 예정이에요.</p></div>
 <div class="card" id="d-bible" style="margin-top:12px;gap:8px"><span class="small" style="font-weight:500">성서강해</span><span style="font-size:18px;font-weight:700;line-height:1.4">성서강해 자료</span><p style="margin:0">성서강해 자료는 추후 업로드 예정이에요.</p></div>
 <div class="card" id="d-lecture" style="margin-top:12px;gap:8px"><span class="small" style="font-weight:500">선택특강</span><span style="font-size:18px;font-weight:700;line-height:1.4">선택특강 자료</span><p style="margin:0">선택특강 자료는 추후 업로드 예정이에요.</p></div>
 </section>
@@ -603,7 +604,7 @@ const errMsg=e=>{const m=String(e&&e.message||e);if(/login required/.test(m)){se
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const pad=n=>String(n).padStart(2,'0'),hm=m=>pad(Math.floor(m/60))+':'+pad(m%60),T=(h,m=0)=>h*60+m;
 
-const A={'g-room':'숙소','g-place':'숙소 · 섭식 장소','g-rules':'준수사항','g-map':'교내 지도','g-bible':'성서강해 장소','g-lecture':'선택특강 장소','g-district':'지구별 모임 장소','g-fast':'금식 중 주의사항','g-meal':'섭식 수칙','g-agape':'아가페실','g-booth':'안내 부스','g-shuttle':'셔틀','w-qt':'오늘 QT','w-m1':'메시지 노트','w-m2':'메시지 노트','w-m3':'메시지 노트','w-m4':'메시지 노트','w-m5':'메시지 노트','p-share':'기도 뽑기','n-write':'간증 나누기','n-warm':'Warm-up','n-wrap':'Wrap-up','p-cards':'기도카드','s-list':'찬양 재생목록','a-offer':'JEMI 헌신결의'};
+const A={'d-school':'기도학교·성서강해 자료','g-room':'숙소','g-place':'숙소 · 섭식 장소','g-rules':'준수사항','g-map':'교내 지도','g-bible':'성서강해 장소','g-lecture':'선택특강 장소','g-district':'지구별 모임 장소','g-fast':'금식 중 주의사항','g-meal':'섭식 수칙','g-agape':'아가페실','g-booth':'안내 부스','g-shuttle':'셔틀','w-qt':'오늘 QT','w-m1':'메시지 노트','w-m2':'메시지 노트','w-m3':'메시지 노트','w-m4':'메시지 노트','w-m5':'메시지 노트','p-share':'기도 뽑기','n-write':'간증 나누기','n-warm':'Warm-up','n-wrap':'Wrap-up','p-cards':'기도카드','s-list':'찬양 재생목록','a-offer':'JEMI 헌신결의'};
 const M={
  reg:'도착하셨나요? 접수하고 숙소를 배정받으세요. 이불과 베개 챙기셨죠?',meet:'예배 시간이에요. 휴대폰은 잠시 내려두고 말씀에 집중해요.',
  school:'성경과 노트를 챙겨 강의실로 모여 주세요. 기도학교는 교육문화관이에요.',rest:'잠시 쉬어 가요. 물은 조금씩 나누어 씹듯이 마셔 주세요.',
@@ -613,8 +614,8 @@ const M={
  out:'짐을 챙겨 퇴실해 주세요. 두고 가는 물건이 없는지 확인해요.',home:'조심히 돌아가세요. 함께해서 감사했어요.'
 };
 const S=[
- {label:'12/28 (월)',theme:'Forget All',items:[[T(11),T(13,30),'등록 및 숙소배정','reg',['g-room','n-warm','g-rules','g-map']],[T(13,30),T(14,30),'오프닝집회 (김용석 간사)','meet',['s-list','p-cards']],[T(14,30),T(14,45),'교육장소로 이동','move',['g-bible','g-map'],'기도학교는 교육문화관, 성서강해는 강의별 강의실로 가요.'],[T(14,45),T(17,45),'기도학교 #1, 성서강해 #1','school',['g-bible','g-map']],[T(17,45),T(18,30),'휴식','rest',['g-fast','g-agape']],[T(18,30),T(22),'저녁집회 (류정길 목사)','meet',['w-m1','s-list']],[T(22),T(22,15),'숙소로 이동','move',['g-room','g-map'],'숙소로 이동해서 순별 모임을 준비해요.'],[T(22,15),T(23),'순별 모임','group',['p-share']],[T(23),T(24),'세면 및 취침','sleep',['n-write','g-rules']]]},
- {label:'12/29 (화)',theme:'I will make a way',items:[[T(6),T(7),'새벽기도','dawn',['w-m2','s-list']],[T(7),T(8),'세면','wash',['w-qt']],[T(8),T(9),'QT','qt',['w-qt']],[T(9),T(11),'기도학교 #2, 성서강해 #2','school',['g-bible','g-map']],[T(11),T(11,15),'교육문화관으로 이동','move',['g-map'],'Free Prayer를 위해 교육문화관으로 모여 주세요.'],[T(11,15),T(12,15),'Free Prayer','free',['p-share','p-cards','s-list']],[T(12,15),T(12,30),'교육장소로 이동','move',['g-lecture','g-map'],'신청한 선택특강 강의실로 가요. 제1공학관 6층은 3층 출입구 앞 계단으로 올라가요.'],[T(12,30),T(14,30),'선택특강','lecture',['g-lecture','g-map']],[T(14,30),T(14,45),'숙소로 이동','move',['g-place','g-meal','g-map'],'숙소로 이동해 주세요.'],[T(14,45),T(16,30),'섭식','meal',['g-meal','g-place']],[T(16,30),T(16,45),'교육문화관으로 이동','move',['s-list','g-map'],'헌신집회를 위해 교육문화관으로 모여 주세요.'],[T(16,45),T(20,45),'헌신집회 (박성민 목사)','meet',['w-m3','a-offer','s-list']],[T(20,45),T(21),'지구별모임으로 이동','move',['g-district','g-map'],'우리 지구 모임 장소로 가요.'],[T(21),T(23),'지구 및 캠퍼스 모임','group',['g-district']],[T(23),T(24),'세면 및 취침','sleep',['n-write','g-rules']]]},
+ {label:'12/28 (월)',theme:'Forget All',items:[[T(11),T(13,30),'등록 및 숙소배정','reg',['g-room','n-warm','g-rules','g-map']],[T(13,30),T(14,30),'오프닝집회 (김용석 간사)','meet',['s-list','p-cards']],[T(14,30),T(14,45),'교육장소로 이동','move',['g-bible','g-map'],'기도학교는 교육문화관, 성서강해는 강의별 강의실로 가요.'],[T(14,45),T(17,45),'기도학교 #1, 성서강해 #1','school',['d-school','g-bible']],[T(17,45),T(18,30),'휴식','rest',['g-fast','g-agape']],[T(18,30),T(22),'저녁집회 (류정길 목사)','meet',['w-m1','s-list']],[T(22),T(22,15),'숙소로 이동','move',['g-room','g-map'],'숙소로 이동해서 순별 모임을 준비해요.'],[T(22,15),T(23),'순별 모임','group',['p-share']],[T(23),T(24),'세면 및 취침','sleep',['n-write','g-rules']]]},
+ {label:'12/29 (화)',theme:'I will make a way',items:[[T(6),T(7),'새벽기도','dawn',['w-m2','s-list']],[T(7),T(8),'세면','wash',['w-qt']],[T(8),T(9),'QT','qt',['w-qt']],[T(9),T(11),'기도학교 #2, 성서강해 #2','school',['d-school','g-bible']],[T(11),T(11,15),'교육문화관으로 이동','move',['g-map'],'Free Prayer를 위해 교육문화관으로 모여 주세요.'],[T(11,15),T(12,15),'Free Prayer','free',['p-share','p-cards','s-list']],[T(12,15),T(12,30),'교육장소로 이동','move',['g-lecture','g-map'],'신청한 선택특강 강의실로 가요. 제1공학관 6층은 3층 출입구 앞 계단으로 올라가요.'],[T(12,30),T(14,30),'선택특강','lecture',['g-lecture','g-map']],[T(14,30),T(14,45),'숙소로 이동','move',['g-place','g-meal','g-map'],'숙소로 이동해 주세요.'],[T(14,45),T(16,30),'섭식','meal',['g-meal','g-place']],[T(16,30),T(16,45),'교육문화관으로 이동','move',['s-list','g-map'],'헌신집회를 위해 교육문화관으로 모여 주세요.'],[T(16,45),T(20,45),'헌신집회 (박성민 목사)','meet',['w-m3','a-offer','s-list']],[T(20,45),T(21),'지구별모임으로 이동','move',['g-district','g-map'],'우리 지구 모임 장소로 가요.'],[T(21),T(23),'지구 및 캠퍼스 모임','group',['g-district']],[T(23),T(24),'세면 및 취침','sleep',['n-write','g-rules']]]},
  {label:'12/30 (수)',theme:'Honor Me',items:[[T(6),T(7),'새벽기도','dawn',['w-m4','s-list']],[T(7),T(8),'세면 및 QT','qt',['w-qt']],[T(8),T(9,30),'섭식','meal',['g-meal','g-place']],[T(9,30),T(10),'퇴실','out',['g-booth']],[T(10),T(11,30),'클로징집회 (임산호 간사)','meet',['w-m5','n-wrap','s-list']],[T(11,30),T(13),'정리 및 귀가','home',['n-wrap','g-shuttle','g-booth']]]}
 ];
 const link=k=>`<a href="#${k}">${A[k]}</a>`;
@@ -634,6 +635,7 @@ function state(){
 const SUM={
  'g-room':'침구가 없어요. 이불과 베개를 꼭 챙겨 오세요. 숙소 배정은 추후 안내돼요.',
  'g-rules':'명찰은 항상 착용하고, 시간표를 꼭 지켜 주세요. 건의·문의는 생활순장을 통해 해 주세요.',
+ 'd-school':'기도학교와 성서강해 자료를 받아주세요.',
  'g-map':'전체 집회장은 교육문화관이에요. 건물 위치는 교내 지도에서 확인해요.',
  'g-bible':'기도학교는 교육문화관, 성서강해는 강의별 강의실로 가요.',
  'g-lecture':'21개 선택특강의 강의실을 강의·강사·건물 이름으로 찾을 수 있어요.',
