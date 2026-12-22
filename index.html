@@ -726,7 +726,9 @@ $('lbx').addEventListener('click',()=>{try{lb.close()}catch(x){lb.removeAttribut
 
 // message notes
 const MSG=[['w-m1','첫째날 저녁집회','12/28 (월)','류정길 목사님 (제주 성안교회)',''],['w-m2','둘째날 새벽기도','12/29 (화)','이종훈 간사님 (성남)',''],['w-m3','둘째날 헌신집회','12/29 (화)','박성민 목사님 (KCCC 대표)',''],['w-m4','셋째날 새벽기도','12/30 (수)','조인환 간사님 (용인)',''],['w-m5','클로징 집회','12/30 (수)','임산호 간사님 (성남지구 책임)','마태복음 14:22-33']];
-const NF=[['t','제목',1],['v','본문',1],['c','내용',5],['a','적용',4],['o','한 줄 정리',2]];
+const NF=[['c','내용',5],['a','적용',4],['o','한 줄 정리',2]];
+// 설교 제목·본문은 정해지면 MSG의 [4]본문 · [5]제목에 넣어요
+const msgInfo=(txt,tt)=>[tt?`<b>제목</b> · ${esc(tt)}`:'',txt?`<b>본문</b> · ${esc(txt)}`:''].filter(Boolean).join('<br>');
 const notes=store.get('fr-notes',{});
 let noteQ={},noteT=null;
 function queueNote(k,v){if(!LIVE||!ME)return;noteQ[k]=v;clearTimeout(noteT);noteT=setTimeout(flushNotes,900)}
@@ -740,7 +742,7 @@ async function syncNotes(){try{const R=await rpc('fr_get_notes',{p_token:SESS})|
 function clearLocalNotes(){for(const k of Object.keys(notes))delete notes[k];for(const k of Object.keys(ws))delete ws[k];store.set('fr-notes',notes);store.set('fr-ws',ws);fillNotes()}
 function fillNotes(){document.querySelectorAll('#notes [data-n]').forEach(el=>{const[id,f]=[el.dataset.n.replace(/-[a-z]$/,''),el.dataset.n.slice(-1)];const m=MSG.find(x=>x[0]===id);el.value=notes[el.dataset.n]??(f==='v'&&m?m[4]:'')});document.querySelectorAll('[data-ws]').forEach(el=>el.value=ws[el.dataset.ws]||'')}
 const nv=(id,k,txt)=>notes[id+'-'+k]??(k==='v'?txt:'');
-$('notes').innerHTML=MSG.map(([id,t,dt,who,txt])=>`<details class="box" id="${id}"><summary>${t}</summary><div class="in"><p class="small" style="margin-top:0">${dt} · 메신저 · ${who}</p>${NF.map(([k,l,r])=>`<div class="field"><label for="${id}-${k}">${l}</label><textarea id="${id}-${k}" data-n="${id}-${k}" rows="${r}">${esc(nv(id,k,txt))}</textarea></div>`).join('')}<button type="button" class="btn ghost" data-pdf="${id}">이 노트 PDF로 저장</button><p class="small" id="pdfmsg-${id}" role="status" style="margin:6px 0 0;text-align:center"></p></div></details>`).join('');
+$('notes').innerHTML=MSG.map(([id,t,dt,who,txt,tt])=>`<details class="box" id="${id}"><summary>${t}</summary><div class="in"><p class="small" style="margin-top:0">${dt} · 메신저 · ${who}</p>${msgInfo(txt,tt)?`<p style="margin:0 0 4px;background:var(--soft);border-radius:10px;padding:10px 12px">${msgInfo(txt,tt)}</p>`:''}${NF.map(([k,l,r])=>`<div class="field"><label for="${id}-${k}">${l}</label><textarea id="${id}-${k}" data-n="${id}-${k}" rows="${r}">${esc(nv(id,k,txt))}</textarea></div>`).join('')}<button type="button" class="btn ghost" data-pdf="${id}">이 노트 PDF로 저장</button><p class="small" id="pdfmsg-${id}" role="status" style="margin:6px 0 0;text-align:center"></p></div></details>`).join('');
 $('notes').addEventListener('input',e=>{const t=e.target;if(t.dataset.n){notes[t.dataset.n]=t.value;store.set('fr-notes',notes);queueNote('n:'+t.dataset.n,t.value)}});
 
 // PDF
@@ -749,8 +751,8 @@ let dl;const dlP=(async()=>{try{if(self.claude?.use)dl=await claude.use('downloa
 function sheet(list){
  const w=document.createElement('div');
  w.style.cssText='position:fixed;left:-10000px;top:0;width:794px;background:#fff;color:#1E1733;font:16px/1.75 Paperlogy,sans-serif;padding:56px 64px;word-break:keep-all';
- w.innerHTML=list.map(([id,t,dt,who,txt],i)=>{const sec=NF.slice(2).map(([k,l])=>`<div style="margin-top:22px"><div style="font-weight:700;color:#5B3E8C;font-size:15px;border-bottom:2px solid #E6DEF3;padding-bottom:4px;margin-bottom:8px">${l}</div><div style="white-space:pre-wrap;min-height:${k==='o'?28:60}px">${esc(nv(id,k,txt).trim()||' ')}</div></div>`).join('');
-  return`<section style="${i?'margin-top:56px;padding-top:40px;border-top:1px dashed #DCD6EA':''}"><div style="font-size:13px;color:#554D6B">2026 경인&amp;아가페 금식수련회 · 메시지 노트</div><div style="font-size:30px;font-weight:700;margin:8px 0 2px">${t}</div><div style="font-size:14px;color:#554D6B">${dt} · ${who}</div><div style="margin-top:16px;background:#F3EFFA;border-radius:12px;padding:12px 16px;font-size:15px"><b>제목</b> · ${esc(nv(id,'t',txt).trim()||' ')}<br><b>본문</b> · ${esc(nv(id,'v',txt).trim()||' ')}</div>${sec}</section>`}).join('')+`<div style="margin-top:40px;font-size:12px;color:#8A829E">NO WAY? GOD'S WAY! · 이사야 43:18-21</div>`;
+ w.innerHTML=list.map(([id,t,dt,who,txt,tt],i)=>{const info=msgInfo(txt,tt);const sec=NF.map(([k,l])=>`<div style="margin-top:22px"><div style="font-weight:700;color:#5B3E8C;font-size:15px;border-bottom:2px solid #E6DEF3;padding-bottom:4px;margin-bottom:8px">${l}</div><div style="white-space:pre-wrap;min-height:${k==='o'?28:60}px">${esc(nv(id,k,txt).trim()||' ')}</div></div>`).join('');
+  return`<section style="${i?'margin-top:56px;padding-top:40px;border-top:1px dashed #DCD6EA':''}"><div style="font-size:13px;color:#554D6B">2026 경인&amp;아가페 금식수련회 · 메시지 노트</div><div style="font-size:30px;font-weight:700;margin:8px 0 2px">${t}</div><div style="font-size:14px;color:#554D6B">${dt} · ${who}</div>${info?`<div style="margin-top:16px;background:#F3EFFA;border-radius:12px;padding:12px 16px;font-size:15px">${info}</div>`:''}${sec}</section>`}).join('')+`<div style="margin-top:40px;font-size:12px;color:#8A829E">NO WAY? GOD'S WAY! · 이사야 43:18-21</div>`;
  document.body.appendChild(w);return w;
 }
 async function makePdf(which,btn){
