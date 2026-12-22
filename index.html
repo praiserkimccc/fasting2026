@@ -78,6 +78,18 @@ a{color:inherit}button,input,textarea,select{font:inherit;font-size:16px;color:i
 #crows .row .mine{font-style:normal;font-size:12px;font-weight:600;color:var(--acc);background:var(--soft);border-radius:999px;padding:1px 8px}
 #crows .row.off{color:var(--mute)}
 </style>
+<style>
+.rtb{display:flex;gap:4px;flex-wrap:wrap;margin:2px 0 6px}
+.rtb button{min-width:32px;height:32px;border:1px solid var(--line);background:var(--card);border-radius:9px;padding:0 7px;font-size:14px;color:var(--ink,inherit);cursor:pointer}
+.rtb button:active{background:var(--soft)}
+.rtb .sw{width:30px;min-width:30px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.rtb .sw i{width:16px;height:16px;border-radius:50%;display:block}
+.rtb .hl i{border-radius:3px}
+@media (max-width:374px){.rtb{gap:3px}.rtb button{min-width:28px;padding:0 5px;font-size:13px}.rtb .sw{width:26px;min-width:26px}}
+.rte{min-height:96px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:10px 14px;line-height:1.6;outline:none;white-space:pre-wrap;word-break:break-word}
+.rte:focus{border-color:var(--acc)}
+.rte:empty::before{content:attr(data-ph);color:var(--mute)}
+</style>
 </head>
 <body>
 
@@ -740,10 +752,34 @@ async function syncNotes(){try{const R=await rpc('fr_get_notes',{p_token:SESS})|
   for(const[k,v]of Object.entries(srv)){if(k.startsWith('n:'))notes[k.slice(2)]=v;else if(k.startsWith('w:'))ws[k.slice(2)]=v}
   store.set('fr-notes',notes);store.set('fr-ws',ws);fillNotes()}catch(e){}}
 function clearLocalNotes(){for(const k of Object.keys(notes))delete notes[k];for(const k of Object.keys(ws))delete ws[k];store.set('fr-notes',notes);store.set('fr-ws',ws);fillNotes()}
-function fillNotes(){document.querySelectorAll('#notes [data-n]').forEach(el=>{const[id,f]=[el.dataset.n.replace(/-[a-z]$/,''),el.dataset.n.slice(-1)];const m=MSG.find(x=>x[0]===id);el.value=notes[el.dataset.n]??(f==='v'&&m?m[4]:'')});document.querySelectorAll('[data-ws]').forEach(el=>el.value=ws[el.dataset.ws]||'')}
+function fillNotes(){document.querySelectorAll('#notes .rte[data-n]').forEach(el=>{el.innerHTML=cleanHTML(notes[el.dataset.n]||'')});document.querySelectorAll('[data-ws]').forEach(el=>el.value=ws[el.dataset.ws]||'')}
 const nv=(id,k,txt)=>notes[id+'-'+k]??(k==='v'?txt:'');
-$('notes').innerHTML=MSG.map(([id,t,dt,who,txt,tt])=>`<details class="box" id="${id}"><summary>${t}</summary><div class="in"><p class="small" style="margin-top:0">${dt} · 메신저 · ${who}</p>${msgInfo(txt,tt)?`<p style="margin:0 0 4px;background:var(--soft);border-radius:10px;padding:10px 12px">${msgInfo(txt,tt)}</p>`:''}${NF.map(([k,l,r])=>`<div class="field"><label for="${id}-${k}">${l}</label><textarea id="${id}-${k}" data-n="${id}-${k}" rows="${r}">${esc(nv(id,k,txt))}</textarea></div>`).join('')}<button type="button" class="btn ghost" data-pdf="${id}">이 노트 PDF로 저장</button><p class="small" id="pdfmsg-${id}" role="status" style="margin:6px 0 0;text-align:center"></p></div></details>`).join('');
-$('notes').addEventListener('input',e=>{const t=e.target;if(t.dataset.n){notes[t.dataset.n]=t.value;store.set('fr-notes',notes);queueNote('n:'+t.dataset.n,t.value)}});
+// 서식 있는 노트: 허용한 태그·색만 남겨요
+const RCOL={'#5b3e8c':1,'#d93025':1,'#1a73e8':1,'#188038':1,'#fff59d':1,'#c8f2c2':1,'#ffd6e7':1};
+function cleanHTML(h){if(!h)return'';if(!/[<&]/.test(h))return esc(h).replace(/\n/g,'<br>');
+ const doc=new DOMParser().parseFromString('<div>'+h+'</div>','text/html'),root=doc.body.firstChild;
+ const walk=n=>{let o='';n.childNodes.forEach(c=>{if(c.nodeType===3){o+=esc(c.nodeValue);return}if(c.nodeType!==1)return;const t=c.tagName.toLowerCase(),inner=walk(c);
+  if(t==='br'){o+='<br>';return}
+  if(t==='b'||t==='strong'){o+=`<b>${inner}</b>`;return}if(t==='u'){o+=`<u>${inner}</u>`;return}if(t==='i'||t==='em'){o+=`<i>${inner}</i>`;return}
+  if(t==='div'||t==='p'){o+=(o&&!o.endsWith('<br>')?'<br>':'')+inner;return}
+  let st='';const col=(c.getAttribute('color')||c.style.color||'').toLowerCase(),bg=(c.style.backgroundColor||'').toLowerCase();
+  const hex=v=>{const m=v.match(/rgb\((\d+),\s*(\d+),\s*(\d+)\)/);return m?'#'+[m[1],m[2],m[3]].map(x=>(+x).toString(16).padStart(2,'0')).join(''):v};
+  if(col&&RCOL[hex(col)])st+=`color:${hex(col)};`;if(bg&&RCOL[hex(bg)])st+=`background-color:${hex(bg)};`;
+  if(c.style.fontWeight==='bold'||+c.style.fontWeight>=600)inner&&(st+='font-weight:700;');if(c.style.textDecoration&&c.style.textDecoration.includes('underline'))st+='text-decoration:underline;';
+  o+=st?`<span style="${st}">${inner}</span>`:inner});return o};
+ return walk(root)}
+const plainLen=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent.trim().length};
+const RTB=`<div class="rtb" role="toolbar" aria-label="서식"><button type="button" data-cmd="bold" aria-label="굵게"><b>B</b></button><button type="button" data-cmd="underline" aria-label="밑줄"><u>U</u></button><button type="button" class="sw" data-color="#d93025" aria-label="빨간 글씨"><i style="background:#d93025"></i></button><button type="button" class="sw" data-color="#1a73e8" aria-label="파란 글씨"><i style="background:#1a73e8"></i></button><button type="button" class="sw" data-color="#5b3e8c" aria-label="보라 글씨"><i style="background:#5b3e8c"></i></button><button type="button" class="sw hl" data-hl="#fff59d" aria-label="노란 형광펜"><i style="background:#fff59d;border:1px solid #e6d66a"></i></button><button type="button" class="sw hl" data-hl="#c8f2c2" aria-label="초록 형광펜"><i style="background:#c8f2c2;border:1px solid #9fd897"></i></button><button type="button" data-cmd="removeFormat" aria-label="서식 지우기" style="font-size:13px">지우기</button></div>`;
+$('notes').innerHTML=MSG.map(([id,t,dt,who,txt,tt])=>`<details class="box" id="${id}"><summary>${t}</summary><div class="in"><p class="small" style="margin-top:0">${dt} · 메신저 · ${who}</p>${msgInfo(txt,tt)?`<p style="margin:0 0 4px;background:var(--soft);border-radius:10px;padding:10px 12px">${msgInfo(txt,tt)}</p>`:''}${NF.map(([k,l,r])=>`<div class="field"><label id="lb-${id}-${k}">${l}</label>${RTB}<div class="rte" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="lb-${id}-${k}" id="${id}-${k}" data-n="${id}-${k}" data-ph="${k==='o'?'한 줄로 정리해요':'여기에 적어요'}" style="min-height:${r*26+20}px">${cleanHTML(nv(id,k,txt))}</div></div>`).join('')}<button type="button" class="btn ghost" data-pdf="${id}">이 노트 PDF로 저장</button><p class="small" id="pdfmsg-${id}" role="status" style="margin:6px 0 0;text-align:center"></p></div></details>`).join('');
+const saveRte=t=>{let h=cleanHTML(t.innerHTML);if(!plainLen(h))h='';notes[t.dataset.n]=h;store.set('fr-notes',notes);queueNote('n:'+t.dataset.n,h)};
+$('notes').addEventListener('input',e=>{const t=e.target.closest('[data-n]');if(t)saveRte(t)});
+$('notes').addEventListener('paste',e=>{const t=e.target.closest('.rte');if(!t)return;e.preventDefault();const txt=(e.clipboardData||window.clipboardData).getData('text/plain');document.execCommand('insertText',false,txt)});
+$('notes').addEventListener('mousedown',e=>{if(e.target.closest('.rtb'))e.preventDefault()});
+$('notes').addEventListener('click',e=>{const b=e.target.closest('.rtb button');if(!b)return;const ed=b.closest('.field').querySelector('.rte');
+ const sel=getSelection();if(!sel.rangeCount||!ed.contains(sel.anchorNode)){ed.focus();return}
+ try{document.execCommand('styleWithCSS',false,true)}catch(x){}
+ if(b.dataset.cmd)document.execCommand(b.dataset.cmd);else if(b.dataset.color)document.execCommand('foreColor',false,b.dataset.color);else if(b.dataset.hl){if(!document.execCommand('hiliteColor',false,b.dataset.hl))document.execCommand('backColor',false,b.dataset.hl)}
+ saveRte(ed)});
 
 // PDF
 const loadJs=src=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
@@ -751,7 +787,7 @@ let dl;const dlP=(async()=>{try{if(self.claude?.use)dl=await claude.use('downloa
 function sheet(list){
  const w=document.createElement('div');
  w.style.cssText='position:fixed;left:-10000px;top:0;width:794px;background:#fff;color:#1E1733;font:16px/1.75 Paperlogy,sans-serif;padding:56px 64px;word-break:keep-all';
- w.innerHTML=list.map(([id,t,dt,who,txt,tt],i)=>{const info=msgInfo(txt,tt);const sec=NF.map(([k,l])=>`<div style="margin-top:22px"><div style="font-weight:700;color:#5B3E8C;font-size:15px;border-bottom:2px solid #E6DEF3;padding-bottom:4px;margin-bottom:8px">${l}</div><div style="white-space:pre-wrap;min-height:${k==='o'?28:60}px">${esc(nv(id,k,txt).trim()||' ')}</div></div>`).join('');
+ w.innerHTML=list.map(([id,t,dt,who,txt,tt],i)=>{const info=msgInfo(txt,tt);const sec=NF.map(([k,l])=>`<div style="margin-top:22px"><div style="font-weight:700;color:#5B3E8C;font-size:15px;border-bottom:2px solid #E6DEF3;padding-bottom:4px;margin-bottom:8px">${l}</div><div style="white-space:pre-wrap;line-height:1.6;min-height:${k==='o'?28:60}px">${cleanHTML(nv(id,k,txt))||' '}</div></div>`).join('');
   return`<section style="${i?'margin-top:56px;padding-top:40px;border-top:1px dashed #DCD6EA':''}"><div style="font-size:13px;color:#554D6B">2026 경인&amp;아가페 금식수련회 · 메시지 노트</div><div style="font-size:30px;font-weight:700;margin:8px 0 2px">${t}</div><div style="font-size:14px;color:#554D6B">${dt} · ${who}</div>${info?`<div style="margin-top:16px;background:#F3EFFA;border-radius:12px;padding:12px 16px;font-size:15px">${info}</div>`:''}${sec}</section>`}).join('')+`<div style="margin-top:40px;font-size:12px;color:#8A829E">NO WAY? GOD'S WAY! · 이사야 43:18-21</div>`;
  document.body.appendChild(w);return w;
 }
