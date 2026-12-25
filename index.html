@@ -415,7 +415,21 @@ tr.me td{background:var(--soft)}
 <span class="small" style="font-weight:500">둘째날 헌신집회</span>
 <span style="font-size:18px;font-weight:700;line-height:1.4">JEMI 헌신결의와 헌금</span>
 <p style="margin:0">둘째날 헌신예배 때 JEMI 헌신결의와 헌금 시간이 있습니다.</p>
+<p style="margin:6px 0 0;font-weight:600">지구별 헌금 계좌</p>
+<p class="small" style="margin:0">내 지구 계좌로 보내 주세요. <b>복사</b>를 누르면 계좌번호가 복사돼요.</p>
+<div id="jemiAcc" class="jacc"></div>
+<p class="small" id="jemiMsg" role="status" style="margin:0;min-height:1.2em"></p>
 </div>
+<style>
+.jacc{display:grid;gap:8px}
+.jacc .ja{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--card)}
+.jacc .ja.my{border-color:var(--acc);background:var(--soft)}
+.jacc .jd{font-weight:700}
+.jacc .jd em{font-style:normal;font-size:12px;font-weight:600;color:var(--acc);margin-left:6px}
+.jacc .jn{grid-column:1;font-size:14px;color:var(--mute)}
+.jacc .jno{grid-column:1;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.jacc button{grid-column:2;grid-row:1/4;height:36px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600}
+</style>
 <div class="card" id="a-jemi" style="margin-top:12px;gap:10px">
 <span class="small" style="font-weight:500">JEMI 2028</span>
 <span style="font-size:18px;font-weight:700;line-height:1.4">JEMI 2028에 여러분을 초대합니다.</span>
@@ -1063,6 +1077,14 @@ document.addEventListener('submit',async e=>{const f=e.target;if(!f.closest||!f.
 function confirmDel(w){return window.confirm(`${w}을(를) 지울까요? 되돌릴 수 없어요.`)}
 async function admLoad(){try{const R=await rpc('fr_admin_stats',{p_token:SESS}),x=R&&R[0];if(x)$('admStats').innerHTML=`가입 <b>${x.accounts}</b>명 · 기도제목 <b>${x.prayers}</b>개 · 기도했어요 <b>${x.marks}</b>번<br>간증 <b>${x.testimonies}</b>개 · 반응 <b>${x.reactions}</b>개`}catch(e){$('admStats').textContent=errMsg(e)}}
 $('admRefresh').addEventListener('click',admLoad);
+const JEMI=[['수원','수원지구','문혜련','JEMI수원','29923452518585'],['용인','용인지구','이승재A','JEMI용인','29923452518682'],['인천','인천지구','유명훈','JEMI인천','29923452518712'],['부천','부천지구','공주연','JEMI부천','29923452518801'],['성남','성남지구','고성찬','JEMI성남','29923452518828'],['안산','안산지구','박현영','JEMI안산','29923452518869'],['안양','안양지구','강정평','JEMI안양','29923452518877'],['의정부','의정부지구','장주혜','JEMI의정부','29923452518893'],['평안','평택안성지구','최은지','JEMI평택안성','29923452518933'],['','의료선교부','정윤옥','JEMI의료선교','29923453318051']];
+function renderJemi(){const my=(prof&&prof.dist)||'';const L=[...JEMI.filter(x=>x[0]&&x[0]===my),...JEMI.filter(x=>!(x[0]&&x[0]===my))];
+ $('jemiAcc').innerHTML=L.map(([k,d,who,holder,no])=>`<div class="ja${k&&k===my?' my':''}"><span class="jd">${d}${k&&k===my?'<em>우리 지구</em>':''}</span><span class="jn">${holder} · 담당 ${who}</span><span class="jno">우리은행 ${no}</span><button type="button" data-acc="${no}" aria-label="${d} 계좌번호 복사">복사</button></div>`).join('')}
+renderJemi();
+$('jemiAcc').addEventListener('click',async e=>{const b=e.target.closest('[data-acc]');if(!b)return;const no=b.dataset.acc;let ok=false;
+ try{await navigator.clipboard.writeText(no);ok=true}catch(x){try{const t=document.createElement('textarea');t.value=no;document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(y){}}
+ if(ok){b.textContent='복사됨';setTimeout(()=>b.textContent='복사',1800)}
+ $('jemiMsg').textContent=ok?`우리은행 ${no} 복사했어요. 은행 앱에 붙여 넣으세요.`:`복사가 안 되면 직접 적어 주세요: 우리은행 ${no}`});
 $('admPw').addEventListener('submit',async e=>{e.preventDefault();const u=$('admUid').value.trim().toLowerCase(),n=$('admNew').value;
  if(!u||n.length<6){$('admMsg').textContent='아이디와 6자 이상 새 비밀번호를 넣어 주세요.';return}
  try{await rpc('fr_admin_reset_pw',{p_token:SESS,p_uid:u,p_new:n});$('admMsg').textContent=`${u}의 비밀번호를 바꿨어요. 새 비밀번호를 본인에게 알려 주세요.`;$('admNew').value='';if(u===ME){setSess();gate();renderPray()}}
