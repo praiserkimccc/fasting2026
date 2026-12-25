@@ -657,6 +657,7 @@ tr.me td{background:var(--soft)}
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ttl=t=>esc(t).replace(' / 2. ','<br>2. ');
 const SB={url:'https://ffqptxbbwvvthkmmtqih.supabase.co',key:'sb_publishable_Lw4oJPcV51y3ZpTmpAWzvQ_lZRXhCmA'};
 let LIVE=false;
 let SESS=(()=>{try{return localStorage.getItem('fr-sess')||''}catch(e){return''}})(),ME='',ADMIN=false;
@@ -786,7 +787,7 @@ const PIN='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="c
 const F6='6층은 3층 출입구 앞 계단으로만 올라갈 수 있어요';
 const tip=room=>/^제1공학관 6\d\d/.test(room)?`<span class="tip">${F6}</span>`:'';
 const go=room=>`${tip(room)||'<br>'}<a class="go" href="${nav('호서대학교 아산캠퍼스 '+bld(room))}" target="_blank" rel="noopener">${PIN}길찾기</a>`;
-const rows3=L=>L.map(r=>`<tr><td data-l="강의">${esc(r[0])}</td><td data-l="강사">${esc(r[1])}</td><td data-l="강의실" class="rm">${esc(r[2])}${go(r[2])}</td></tr>`).join('');
+const rows3=L=>L.map(r=>`<tr><td data-l="강의">${ttl(r[0])}</td><td data-l="강사">${esc(r[1])}</td><td data-l="강의실" class="rm">${esc(r[2])}${go(r[2])}</td></tr>`).join('');
 const BLDS=['교육문화관','강석규교육관','제1공학관','제2공학관','보건과학관','조형과학관','예술관','자연과학관'];
 let prof=store.get('fr-prof',{});
 function renderDist(){$('tb-district').innerHTML=DIST.map(d=>`<tr${prof.dist===d[0]?' class="me"':''}><td><b>${d[0]}</b>${prof.dist===d[0]?' · 우리 지구':''}</td><td class="rm">${d[1]}${go(d[1])}</td></tr>`).join('')}
@@ -808,7 +809,7 @@ const DOCS={
 };
 function docRow(r){const k=r[1].split(' ')[0];const d=DOCS[k];
  const b=d?d.map(([l,id])=>`<a href="${GD(id)}" target="_blank" rel="noopener">${d.length>1?'강의안 '+l:l}</a>`).join(''):'<span class="wait">자료 업로드 예정</span>';
- return `<div class="doc"><div class="dt">${r[0]}</div><div class="dw">${r[1]?r[1]+' / ':''}${r[2]}</div>${tip(r[2])?`<div class="dw">${tip(r[2])}</div>`:''}<div class="db">${b}<a class="gol" href="${nav('호서대학교 아산캠퍼스 '+bld(r[2]))}" target="_blank" rel="noopener">${PIN}길찾기</a></div></div>`}
+ return `<div class="doc"><div class="dt">${ttl(r[0])}</div><div class="dw">${r[1]?r[1]+' / ':''}${r[2]}</div>${tip(r[2])?`<div class="dw">${tip(r[2])}</div>`:''}<div class="db">${b}<a class="gol" href="${nav('호서대학교 아산캠퍼스 '+bld(r[2]))}" target="_blank" rel="noopener">${PIN}길찾기</a></div></div>`}
 function renderDocs(){
  $('dl-school').innerHTML=docRow(['2026 기도학교','','교육문화관']).replace('<span class="wait">자료 업로드 예정</span>','<a href="'+GD('18H0_zsn3b_ifuXzw_ydkHEXDel_XZ4lh')+'" target="_blank" rel="noopener">강의안</a>');
  $('dl-bible').innerHTML=BIBLE.map(docRow).join('');$('dl-lecture').innerHTML=LEC_VIEW.map(docRow).join('')}
@@ -1082,7 +1083,7 @@ document.addEventListener('toggle',e=>{const d=e.target;if(!(d instanceof HTMLDe
  async function hash(str){const enc=new TextEncoder(),k=await crypto.subtle.importKey('raw',enc.encode(str),'PBKDF2',false,['deriveBits']);
   const b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode('fr2026-ccc-find'),iterations:20000},k,64);
   return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
- const place=(row,kind)=>`<div class="rcard card"><span class="rk">${kind}</span><span class="rv">${esc(row[0])}</span><span class="rw">${esc(row[1])}</span><div class="rr"><b>${esc(row[2])}</b> ${go(row[2])}</div></div>`;
+ const place=(row,kind)=>`<div class="rcard card"><span class="rk">${kind}</span><span class="rv">${ttl(row[0])}</span><span class="rw">${esc(row[1])}</span><div class="rr"><b>${esc(row[2])}</b> ${go(row[2])}</div></div>`;
  const later=kind=>`<div class="rcard card"><span class="rk">${kind}</span><span class="rv">추후 변경 예정</span><span class="rw">배정이 바뀔 예정이에요. 정해지면 다시 검색하거나 캠퍼스 간사님께 확인해 주세요.</span></div>`;
  function show(code){const[b,l]=code.split('/');let h='';
   if(b.includes('g'))h+=`<div class="rcard card"><span class="rk">기도학교 · 성서강해</span><span class="rv">기도학교</span><div class="rr"><b>교육문화관</b> ${go('교육문화관')}</div></div>`;
