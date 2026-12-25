@@ -571,8 +571,22 @@ tr.me td{background:var(--soft)}
 <li>생수를 500원에 살 수 있어요.</li>
 <li>그 밖의 문의도 안내 부스로 와 주세요.</li>
 </ul></div></details>
-<details class="box" id="g-shuttle"><summary>셔틀</summary><div class="in">
+<details class="box" id="g-shuttle"><summary>셔틀 (천안아산역 ↔ 호서대)</summary><div class="in">
 <p class="note" style="margin-top:0"><b>셔틀 신청은 마감되었어요.</b></p>
+<details class="jdet" style="margin:0 0 14px"><summary>12/28 (월) 천안아산역 탑승 시간</summary>
+<div class="btime" id="btime">
+<div data-d="부천"><b>10:50</b><span>부천지구</span></div>
+<div data-d="용인"><b>11:00</b><span>용인지구</span></div>
+<div data-d="성남"><b>11:10</b><span>성남지구</span></div>
+<div data-d="안산"><b>11:20</b><span>안산지구</span></div>
+<div data-d="안양"><b>11:20</b><span>안양지구</span></div>
+<div data-d="평안 기타"><b>11:30</b><span>평안지구, 기타지구</span></div>
+</div>
+</details>
+<style>.btime{display:grid;margin-top:10px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.btime>div{display:flex;gap:14px;align-items:center;padding:11px 14px;border-top:1px solid var(--line)}.btime>div:first-child{border-top:none}
+.btime b{font-variant-numeric:tabular-nums;min-width:48px}.btime .my{background:var(--soft)}
+.btime em{font-style:normal;font-size:12px;font-weight:600;color:var(--acc);margin-left:auto}</style>
 <p style="margin:0 0 6px"><b>타는 곳</b></p>
 <ul style="margin-top:0">
 <li><b>천안아산역(KTX)</b> 3번 출구로 나오면 바로 버스 승강장이 있어요.</li>
@@ -636,7 +650,7 @@ const errMsg=e=>{const m=String(e&&e.message||e);if(/login required/.test(m)){se
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const pad=n=>String(n).padStart(2,'0'),hm=m=>pad(Math.floor(m/60))+':'+pad(m%60),T=(h,m=0)=>h*60+m;
 
-const A={'d-school':'기도학교·성서강해 자료','g-room':'숙소','g-place':'숙소 · 섭식 장소','g-rules':'준수사항','g-map':'교내 지도','g-bible':'성서강해 장소','g-lecture':'선택특강 장소','g-district':'지구별 모임 장소','g-fast':'금식 중 주의사항','g-meal':'섭식 수칙','g-agape':'아가페실','g-booth':'안내 부스','g-shuttle':'셔틀','w-qt':'오늘 QT','w-m1':'메시지 노트','w-m2':'메시지 노트','w-m3':'메시지 노트','w-m4':'메시지 노트','w-m5':'메시지 노트','p-share':'기도 뽑기','n-write':'간증 나누기','n-warm':'Warm-up','n-wrap':'Wrap-up','p-cards':'기도카드','s-list':'찬양 재생목록','a-offer':'JEMI 헌신결의'};
+const A={'d-school':'기도학교·성서강해 자료','g-room':'숙소','g-place':'숙소 · 섭식 장소','g-rules':'준수사항','g-map':'교내 지도','g-bible':'성서강해 장소','g-lecture':'선택특강 장소','g-district':'지구별 모임 장소','g-fast':'금식 중 주의사항','g-meal':'섭식 수칙','g-agape':'아가페실','g-booth':'안내 부스','g-shuttle':'셔틀 (천안아산역 ↔ 호서대)','w-qt':'오늘 QT','w-m1':'메시지 노트','w-m2':'메시지 노트','w-m3':'메시지 노트','w-m4':'메시지 노트','w-m5':'메시지 노트','p-share':'기도 뽑기','n-write':'간증 나누기','n-warm':'Warm-up','n-wrap':'Wrap-up','p-cards':'기도카드','s-list':'찬양 재생목록','a-offer':'JEMI 헌신결의'};
 const M={
  reg:'도착하셨나요? 접수하고 숙소를 배정받으세요. 이불과 베개 챙기셨죠?',meet:'예배 시간이에요. 휴대폰은 잠시 내려두고 말씀에 집중해요.',
  school:'성경과 노트를 챙겨 강의실로 모여 주세요. 기도학교는 교육문화관이에요.',rest:'잠시 쉬어 가요. 물은 조금씩 나누어 씹듯이 마셔 주세요.',
@@ -1088,6 +1102,7 @@ const JEMI=[['수원','수원지구','문혜련','JEMI수원','29923452518585'],
 function renderJemi(){const my=(prof&&prof.dist)||'';const L=[...JEMI.filter(x=>x[0]&&x[0]===my),...JEMI.filter(x=>!(x[0]&&x[0]===my))];
  $('jemiAcc').innerHTML=L.map(([k,d,who,holder,no])=>`<div class="ja${k&&k===my?' my':''}"><span class="jd">${d}${k&&k===my?'<em>우리 지구</em>':''}</span><span class="jn">${holder} · 담당 ${who}</span><span class="jno">우리은행 ${no}</span><button type="button" data-acc="${no}" aria-label="${d} 계좌번호 복사">복사</button></div>`).join('')}
 renderJemi();
+(()=>{const my=(prof&&prof.dist)||'';if(!my)return;document.querySelectorAll('#btime>div').forEach(d=>{if(d.dataset.d.split(' ').includes(my)){d.classList.add('my');d.insertAdjacentHTML('beforeend','<em>우리 지구</em>')}})})();
 $('jemiAcc').addEventListener('click',async e=>{const b=e.target.closest('[data-acc]');if(!b)return;const no=b.dataset.acc;let ok=false;
  try{await navigator.clipboard.writeText(no);ok=true}catch(x){try{const t=document.createElement('textarea');t.value=no;document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(y){}}
  if(ok){b.textContent='복사됨';setTimeout(()=>b.textContent='복사',1800)}
