@@ -572,9 +572,10 @@ tr.me td{background:var(--soft)}
 <li>그 밖의 문의도 안내 부스로 와 주세요.</li>
 </ul></div></details>
 <details class="box" id="g-shuttle"><summary>셔틀 (천안아산역 ↔ 호서대)</summary><div class="in">
+<div id="shPre">
 <p class="note" style="margin-top:0"><b>셔틀 신청은 마감되었어요.</b></p>
-<details class="jdet" id="btdet" style="margin:0 0 14px"><summary>12/28 (월) 천안아산역 탑승 시간</summary>
-<div class="btime" id="btime">
+<details class="jdet" style="margin:0 0 14px"><summary>12/28 (월) 천안아산역 탑승 시간</summary>
+<div class="btime">
 <div data-d="부천"><b>10:50</b><span>부천지구</span></div>
 <div data-d="용인"><b>11:00</b><span>용인지구</span></div>
 <div data-d="성남"><b>11:10</b><span>성남지구</span></div>
@@ -583,10 +584,6 @@ tr.me td{background:var(--soft)}
 <div data-d="평안 기타 인천 의정부 수원 아가페"><b>11:30</b><span>평안지구, 기타지구</span></div>
 </div>
 </details>
-<style>.btime{display:grid;margin-top:10px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
-.btime>div{display:flex;gap:14px;align-items:center;padding:11px 14px;border-top:1px solid var(--line)}.btime>div:first-child{border-top:none}
-.btime b{font-variant-numeric:tabular-nums;min-width:48px}.btime .my{background:var(--soft)}
-.btime em{font-style:normal;font-size:12px;font-weight:600;color:var(--acc);margin-left:auto}</style>
 <p style="margin:0 0 6px"><b>타는 곳</b></p>
 <ul style="margin-top:0">
 <li><b>천안아산역(KTX)</b> 3번 출구로 나오면 바로 버스 승강장이 있어요.</li>
@@ -594,11 +591,28 @@ tr.me td{background:var(--soft)}
 </ul>
 <div class="gal" id="shutgal"></div>
 <p class="small" style="margin:4px 0 14px">천안아산역 3번 출구 앞 버스 승강장 · 사진을 누르면 크게 볼 수 있어요.</p>
-<ul>
+<ul style="margin-bottom:0">
 <li><b>천안아산역 ↔ 호서대</b> <a class="go" href="https://map.naver.com/p/search/%EC%B2%9C%EC%95%88%EC%95%84%EC%82%B0%EC%97%AD" target="_blank" rel="noopener">천안아산역 길찾기</a></li>
 <li>왕복 5,000원 / 편도 3,000원</li>
-<li>지구 버스 담당 간사님께 문의해 주세요.</li>
-</ul></div></details>
+</ul>
+</div>
+<div id="shPost" hidden>
+<p style="margin:0 0 4px"><b>12/30 (수) 호서대 → 천안아산역</b></p>
+<div class="btime">
+<div data-d="기타 인천 의정부 수원 아가페 부천"><b>11:50</b><span>기타지구, 부천지구</span></div>
+<div data-d="용인"><b>12:00</b><span>용인지구</span></div>
+<div data-d="성남"><b>12:10</b><span>성남지구</span></div>
+<div data-d="안산"><b>12:20</b><span>안산지구</span></div>
+<div data-d="안양"><b>12:30</b><span>안양지구</span></div>
+<div data-d="평안"><b>12:40</b><span>평안지구</span></div>
+</div>
+</div>
+<ul style="margin-top:14px"><li>지구 버스 담당 간사님께 문의해 주세요.</li></ul>
+<style>.btime{display:grid;margin-top:10px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.btime>div{display:flex;gap:14px;align-items:center;padding:11px 14px;border-top:1px solid var(--line)}.btime>div:first-child{border-top:none}
+.btime b{font-variant-numeric:tabular-nums;min-width:48px}.btime .my{background:var(--soft)}
+.btime em{font-style:normal;font-size:12px;font-weight:600;color:var(--acc);margin-left:auto}</style>
+</div></details>
 
 <p class="sec">금식 · 건강</p>
 <details class="box" id="g-fast"><summary>금식 중 주의사항</summary><div class="in"><ol>
@@ -716,7 +730,7 @@ function infoSlide(k){
  return`<div class="sd hero1"><span class="lab">함께 보기</span><span class="ttl">${t}</span><p style="white-space:pre-line">${esc(txt||'')}</p><a class="more" href="#${k}">자세히 보기 →</a></div>`;
 }
 let slIdx=0;
-function renderNow(){
+function renderNow(){btShow();
  const s=state();let main,keys=[];
  if(s.pre){main=`<div class="when"><span>수련회까지 · 12/28 (월) 11:00 등록 시작</span></div><p class="big">D-<b>${s.pre}</b>, 기도로 준비해요</p><p class="p4" style="margin:0">이불과 베개를 꼭 챙겨 오세요. 숙소에 침구가 없어요.<br><a href="#find" style="color:inherit;font-weight:600">검색</a> 버튼에서 기도학교&amp;성서강해, 선택특강 등록 정보를 알 수 있습니다.</p>`;keys=['n-warm','g-room','g-shuttle','g-rules','a-offer','p-cards']}
  else if(s.post){main=`<p class="big">함께해서 <b>감사했어요</b></p><p style="margin:0">수련회는 끝났지만, 서로를 위한 기도는 계속돼요.</p>`;keys=['n-wrap','p-cards','w-qt']}
@@ -745,7 +759,7 @@ function renderChain(){const c=clock(),now=c.di,d=cDay??(now??0),my=(prof&&prof.
  $('crows').innerHTML=CHAIN[d].map(([h,t,off])=>{const cur=now===d&&c.m>=h*60&&c.m<h*60+60,done=now!=null&&(now>d||(now===d&&c.m>=h*60+60));const mine=!off&&my&&t.replace(/\d+$/,'')===my;
   return`<div class="row${cur?' cur':''}${done&&!cur?' done':''}${off?' off':''}"><span class="t">${hm(h*60)}–${hm(h*60+60)}</span><span class="cl">${esc(t)}${mine?'<em class="mine">우리 지구</em>':''}</span></div>`}).join('')}
 // 탑승 시간표는 12/28 12:30이 지나면 숨겨요
-function btShow(){const c=clock(),st=state();const gone=st.post||(c.di!=null&&(c.di>0||c.m>=12*60+30));const d=$('btdet');if(d)d.hidden=!!gone}
+function btShow(){const c=clock(),st=state();const gone=!!(st.post||(c.di!=null&&(c.di>0||c.m>=12*60+30)));$('shPre').hidden=gone;$('shPost').hidden=!gone;SUM['g-shuttle']=gone?'12/30 (수) 호서대 → 천안아산역 셔틀은 지구별로 11:50부터 출발해요.':'천안아산역(KTX)은 3번 출구, 지하철 아산역은 1번 출구로 나오면 버스 승강장이에요.'}
 function renderSched(){renderChain();btShow();
  const s=state(),d=viewDay??(s.di??0);
  $('days').innerHTML=S.map((x,i)=>`<button type="button" data-d="${i}" aria-pressed="${i===d}">${x.label}</button>`).join('');
@@ -1104,7 +1118,7 @@ const JEMI=[['수원','수원지구','문혜련','JEMI수원','29923452518585'],
 function renderJemi(){const my=(prof&&prof.dist)||'';const L=[...JEMI.filter(x=>x[0]&&x[0]===my),...JEMI.filter(x=>!(x[0]&&x[0]===my))];
  $('jemiAcc').innerHTML=L.map(([k,d,who,holder,no])=>`<div class="ja${k&&k===my?' my':''}"><span class="jd">${d}${k&&k===my?'<em>우리 지구</em>':''}</span><span class="jn">${holder} · 담당 ${who}</span><span class="jno">우리은행 ${no}</span><button type="button" data-acc="${no}" aria-label="${d} 계좌번호 복사">복사</button></div>`).join('')}
 renderJemi();
-(()=>{const my=(prof&&prof.dist)||'';if(!my)return;document.querySelectorAll('#btime>div').forEach(d=>{if(d.dataset.d.split(' ').includes(my)){d.classList.add('my');d.insertAdjacentHTML('beforeend','<em>우리 지구</em>')}})})();
+(()=>{const my=(prof&&prof.dist)||'';if(!my)return;document.querySelectorAll('.btime>div').forEach(d=>{if(d.dataset.d.split(' ').includes(my)){d.classList.add('my');d.insertAdjacentHTML('beforeend','<em>우리 지구</em>')}})})();
 $('jemiAcc').addEventListener('click',async e=>{const b=e.target.closest('[data-acc]');if(!b)return;const no=b.dataset.acc;let ok=false;
  try{await navigator.clipboard.writeText(no);ok=true}catch(x){try{const t=document.createElement('textarea');t.value=no;document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(y){}}
  if(ok){b.textContent='복사됨';setTimeout(()=>b.textContent='복사',1800)}
