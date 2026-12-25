@@ -336,7 +336,7 @@ input[type=text],input[type=password],textarea{width:100%;min-height:48px;border
 <p class="sec">집회 찬양</p>
 <style>
 .songs{list-style:none;margin:10px 0 0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:18px}
-.doc{padding:10px 0;border-bottom:1px solid var(--line)}.doc:last-child{border-bottom:0;padding-bottom:0}.doc .dt{font-size:15px;line-height:1.4;font-weight:500}.doc .dw{font-size:13px;color:var(--mute);margin-top:2px}.doc .db{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.doc .db a{min-height:34px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;border:1px solid var(--line);font-size:13px;font-weight:500;text-decoration:none;color:var(--acc)}.doc .db .wait{font-size:13px;color:var(--mute)}
+.doc{padding:10px 0;border-bottom:1px solid var(--line)}.doc:last-child{border-bottom:0;padding-bottom:0}.doc .dt{font-size:15px;line-height:1.4;font-weight:500}.doc .dw{font-size:13px;color:var(--mute);margin-top:2px}.doc .db{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.doc .db a{min-height:34px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;border:1px solid var(--line);font-size:13px;font-weight:500;text-decoration:none;color:var(--acc)}.doc .db a.gol{gap:4px;color:var(--ink,inherit)}.doc .db .wait{align-self:center;margin-right:4px;font-size:13px;color:var(--mute)}
 .song{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}.song:last-child{border-bottom:0}
 .sn{flex:none;width:20px;color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
 .st{flex:1;font-size:15px;line-height:1.4}
@@ -803,15 +803,15 @@ const DOCS={
  '이건설':[['강의안','1yR6oYLkeIo5ueZf0CnMtwAM2R1lBnZSd']],
  '강영수':[['1','1I_J-f3-SnGVUMgCPx6zR4qnoq-9ww_Yl'],['2','1bRQ7iCpL1jHnr_psd4uC8x6aF2XoKqPm'],['3','1H4GmuEX270N6-rg1jxKu7aUKq1HvuWOl'],['4','1fYri2VCGxBgurGfslhDWlh1ctchy-KMd'],['5','1quurSvIG1JG7ZDHc_-5o3P0DcPPO-Q1J'],['6','1E1dpMliwP97foz-qIJcPqsAcarwEqq5n']],
  '구일':[['강의안','1J_UeOjpd3GsNt_XFtIPtygoUfruxmyIV']],
- '이기순':[['강의안','18H0_zsn3b_ifuXzw_ydkHEXDel_XZ4lh']],
  '정현주':[['강의안','1_HvkJn90Sfgs3GeTSZBnpScbqwTmGjvQ']],
  '남해남':[['강의안','12IUeSxErrUFxiuuZo3E6CNN4y2Qd64yY']]
 };
-function docRow(r,multi){const k=r[1].split(' ')[0];const d=DOCS[k];
- const b=d?d.map(([l,id])=>`<a href="${GD(id)}" target="_blank" rel="noopener">${d.length>1?'강의안 '+l:l}</a>`).join(''):'<span class="wait">업로드 예정</span>';
- return `<div class="doc"><div class="dt">${r[0]}</div><div class="dw">${r[1]}</div><div class="db">${b}</div></div>`}
-function renderDocs(){const sch=BIBLE.filter(r=>r[1].startsWith('이기순')),bib=BIBLE.filter(r=>!r[1].startsWith('이기순'));
- $('dl-school').innerHTML=sch.map(docRow).join('');$('dl-bible').innerHTML=bib.map(docRow).join('');$('dl-lecture').innerHTML=LEC_VIEW.map(docRow).join('')}
+function docRow(r){const k=r[1].split(' ')[0];const d=DOCS[k];
+ const b=d?d.map(([l,id])=>`<a href="${GD(id)}" target="_blank" rel="noopener">${d.length>1?'강의안 '+l:l}</a>`).join(''):'<span class="wait">자료 업로드 예정</span>';
+ return `<div class="doc"><div class="dt">${r[0]}</div><div class="dw">${r[1]?r[1]+' / ':''}${r[2]}</div>${tip(r[2])?`<div class="dw">${tip(r[2])}</div>`:''}<div class="db">${b}<a class="gol" href="${nav('호서대학교 아산캠퍼스 '+bld(r[2]))}" target="_blank" rel="noopener">${PIN}길찾기</a></div></div>`}
+function renderDocs(){
+ $('dl-school').innerHTML=docRow(['2026 기도학교','','교육문화관']).replace('<span class="wait">자료 업로드 예정</span>','<a href="'+GD('18H0_zsn3b_ifuXzw_ydkHEXDel_XZ4lh')+'" target="_blank" rel="noopener">강의안</a>');
+ $('dl-bible').innerHTML=BIBLE.map(docRow).join('');$('dl-lecture').innerHTML=LEC_VIEW.map(docRow).join('')}
 renderDocs();
 
 function renderLec(){const q=$('lq').value.trim();const L=q?LEC_VIEW.filter(r=>r.join(' ').includes(q)):LEC_VIEW;$('tb-lecture').innerHTML=rows3(L);$('lqn').textContent=q?`${L.length}개 찾음`:''}
