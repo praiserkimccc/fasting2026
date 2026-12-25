@@ -573,7 +573,7 @@ tr.me td{background:var(--soft)}
 </ul></div></details>
 <details class="box" id="g-shuttle"><summary>셔틀 (천안아산역 ↔ 호서대)</summary><div class="in">
 <p class="note" style="margin-top:0"><b>셔틀 신청은 마감되었어요.</b></p>
-<details class="jdet" style="margin:0 0 14px"><summary>12/28 (월) 천안아산역 탑승 시간</summary>
+<details class="jdet" id="btdet" style="margin:0 0 14px"><summary>12/28 (월) 천안아산역 탑승 시간</summary>
 <div class="btime" id="btime">
 <div data-d="부천"><b>10:50</b><span>부천지구</span></div>
 <div data-d="용인"><b>11:00</b><span>용인지구</span></div>
@@ -744,7 +744,9 @@ function renderChain(){const c=clock(),now=c.di,d=cDay??(now??0),my=(prof&&prof.
  $('cdays').innerHTML=S.map((x,i)=>`<button type="button" data-d="${i}" aria-pressed="${i===d}">${x.label}</button>`).join('');
  $('crows').innerHTML=CHAIN[d].map(([h,t,off])=>{const cur=now===d&&c.m>=h*60&&c.m<h*60+60,done=now!=null&&(now>d||(now===d&&c.m>=h*60+60));const mine=!off&&my&&t.replace(/\d+$/,'')===my;
   return`<div class="row${cur?' cur':''}${done&&!cur?' done':''}${off?' off':''}"><span class="t">${hm(h*60)}–${hm(h*60+60)}</span><span class="cl">${esc(t)}${mine?'<em class="mine">우리 지구</em>':''}</span></div>`}).join('')}
-function renderSched(){renderChain();
+// 탑승 시간표는 12/28 12:30이 지나면 숨겨요
+function btShow(){const c=clock(),st=state();const gone=st.post||(c.di!=null&&(c.di>0||c.m>=12*60+30));const d=$('btdet');if(d)d.hidden=!!gone}
+function renderSched(){renderChain();btShow();
  const s=state(),d=viewDay??(s.di??0);
  $('days').innerHTML=S.map((x,i)=>`<button type="button" data-d="${i}" aria-pressed="${i===d}">${x.label}</button>`).join('');
  $('dtheme').textContent="No Way? God's Way! : "+S[d].theme;
