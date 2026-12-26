@@ -67,6 +67,20 @@ a{color:inherit}button,input,textarea,select{font:inherit;font-size:16px;color:i
 #acct .abar span{line-height:1.45}
 #acct .abar button{flex:none}
 #acct .authbox{margin-top:10px}
+#acct .abtns{display:flex;gap:6px;flex:none}
+#acct .pwbox{margin-top:10px}
+#notice{margin:0 0 14px;background:var(--soft);border:1px solid var(--acc);border-radius:14px;padding:12px 14px}
+#notice .nh{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--acc);margin-bottom:4px}
+#notice p{margin:0;font-size:15px;line-height:1.55;white-space:pre-line}
+.lv{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:4px}
+.lv div{background:var(--soft);border-radius:12px;padding:10px 12px}
+.lv b{display:block;font-size:22px;line-height:1.2}
+.lv span{font-size:12.5px;color:var(--mute)}
+.lv em{display:block;font-style:normal;font-size:12.5px;color:var(--acc);font-weight:600}
+.lvd{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+.lvd th,.lvd td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}
+.lvd th:first-child,.lvd td:first-child{text-align:left}
+.lvd th{font-size:12.5px;color:var(--mute);font-weight:500}
 </style>
 <style>
 .corder{margin:6px 0 0;padding:0;list-style:none;counter-reset:c;display:grid;gap:6px}
@@ -134,6 +148,7 @@ select{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line
 <main class="wrap">
 <p class="cap">2026 경인&amp;서울아가페 CCC 금식수련회<br>12/28–30 · 호서대 아산캠퍼스</p>
 <div id="acct" hidden></div>
+<div id="notice" role="status" aria-live="polite" hidden></div>
 <section class="now" aria-roledescription="carousel" aria-label="지금 안내">
 <div class="sl" id="sl" tabindex="0"></div>
 <button type="button" class="arw l" id="slp" aria-label="이전"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
@@ -484,8 +499,18 @@ tr.me td{background:var(--soft)}
 <h2>안내</h2>
 
 <details class="box" id="g-admin" hidden><summary>운영진</summary><div class="in">
-<p style="margin:0" id="admStats">불러오는 중…</p>
-<button type="button" class="sbtn" id="admRefresh" style="margin-top:8px">새로고침</button>
+<b>실시간 참여 현황</b>
+<p class="small" style="margin:2px 0 0" id="admAt">20초마다 자동으로 새로고침돼요.</p>
+<div id="admStats">불러오는 중…</div>
+<button type="button" class="sbtn" id="admRefresh" style="margin-top:10px">지금 새로고침</button>
+<form id="admNotice" style="display:grid;gap:10px;margin-top:22px">
+<b>공지 올리기</b>
+<p class="small" style="margin:0">올리면 모든 사람의 홈 화면 맨 위에 바로 떠요(1분 안에 반영). 새 공지를 올리면 이전 공지는 내려가요.</p>
+<p class="small" id="admNowNotice" style="margin:0"></p>
+<div><label for="admNoticeTxt">공지 내용 (300자 이내)</label><textarea id="admNoticeTxt" rows="3" maxlength="300" placeholder="예: 저녁집회가 19:00에 시작해요."></textarea></div>
+<p class="small" id="admNoticeMsg" role="status" style="margin:0"></p>
+<div style="display:flex;gap:8px"><button class="btn" type="submit" style="flex:1">공지 올리기</button><button class="sbtn" type="button" id="admNoticeOff">공지 내리기</button></div>
+</form>
 <form id="admPw" style="display:grid;gap:10px;margin-top:18px">
 <b>비밀번호 초기화</b>
 <p class="small" style="margin:0">비밀번호를 잊은 사람의 아이디와 새 임시 비밀번호를 넣어요. 그 사람은 모든 기기에서 로그아웃돼요.</p>
@@ -502,6 +527,8 @@ tr.me td{background:var(--soft)}
 <li>지금 진행 중인 순서와 다음 순서를 시간에 맞춰 알려 줘요. 수련회 전에는 남은 날짜가 보여요.</li>
 <li>양쪽 ‹ › 버튼을 누르거나 옆으로 밀면, 지금 필요한 안내(장소, 노트 등)가 한 장씩 넘어가요. 오른쪽 아래 숫자는 몇 번째 장인지 알려 줘요.</li>
 <li>각 장의 "자세히 보기"를 누르면 해당 내용으로 바로 이동해요.</li>
+<li>운영진이 공지를 올리면 안내 카드 위에 "공지"가 떠요. 일정이나 장소가 바뀌면 여기서 먼저 확인해 주세요.</li>
+<li>로그인한 뒤 맨 위의 "비밀번호 바꾸기"에서 비밀번호를 직접 바꿀 수 있어요.</li>
 </ul>
 <h3 style="font-size:16px;margin:16px 0 6px">메뉴</h3>
 <ul>
@@ -1114,18 +1141,26 @@ ${su?`<div><label for="apw2-${k}">비밀번호 확인</label><input type="passwo
 <p class="small aerr" role="alert" style="margin:0"></p>
 <button class="btn" type="submit">${su?'회원가입하고 시작하기':'로그인'}</button></form>
 <p class="small" style="margin:0">${su?'아이디와 비밀번호는 꼭 기억해 두세요. 이메일이나 전화번호는 받지 않아요.':'비밀번호를 잊었다면 안내 부스에 말해 주세요.'}</p></div>`}
-let topOpen=false;
+let topOpen=false,pwOpen=false;
+function pwHTML(){return`<form class="card pwbox" id="pwform" style="gap:12px" autocomplete="on" novalidate><span style="font-size:17px;font-weight:700">비밀번호 바꾸기</span>
+<input type="text" name="username" autocomplete="username" value="${esc(ME)}" hidden>
+<div><label for="pwOld">지금 비밀번호</label><input type="password" id="pwOld" autocomplete="current-password"></div>
+<div><label for="pwNew">새 비밀번호 (6자 이상)</label><input type="password" id="pwNew" autocomplete="new-password"></div>
+<div><label for="pwNew2">새 비밀번호 확인</label><input type="password" id="pwNew2" autocomplete="new-password"></div>
+<p class="small" id="pwMsg" role="status" style="margin:0"></p>
+<button class="btn" type="submit">바꾸기</button></form>`}
 function pvShow(){const on=ADMIN||!LIVE;$('pvbox').hidden=!on;if(!on&&preview){preview=null;viewDay=null;$('pvsel').value='';renderNow();renderSched()}}
 function gate(){if(!LIVE)return;const need=!ME;pvShow();
- const A=$('acct');A.hidden=false;A.innerHTML=need?`<div class="abar"><span>로그인하면 기도제목·메시지 노트·Warm-up을 어느 브라우저에서든 볼 수 있어요.</span><button type="button" class="sbtn pri" data-toplogin>${topOpen?'닫기':'로그인'}</button></div>${topOpen?`<div class="authbox" data-k="t">${authHTML('t')}</div>`:''}`:`<div class="abar"><span><b>${esc(ME)}</b> 로그인 중${ADMIN?' · 운영진':''}</span><button type="button" class="sbtn" data-logout>로그아웃</button></div>`;$('g-admin').hidden=!ADMIN;if(ADMIN)admLoad();
+ const A=$('acct');A.hidden=false;A.innerHTML=need?`<div class="abar"><span>로그인하면 기도제목·메시지 노트·Warm-up을 어느 브라우저에서든 볼 수 있어요.</span><button type="button" class="sbtn pri" data-toplogin>${topOpen?'닫기':'로그인'}</button></div>${topOpen?`<div class="authbox" data-k="t">${authHTML('t')}</div>`:''}`:`<div class="abar"><span><b>${esc(ME)}</b> 로그인 중${ADMIN?' · 운영진':''}</span><span class="abtns"><button type="button" class="sbtn" data-pwopen>${pwOpen?'닫기':'비밀번호 바꾸기'}</button><button type="button" class="sbtn" data-logout>로그아웃</button></span></div>${pwOpen?pwHTML():''}`;$('g-admin').hidden=!ADMIN;if(ADMIN)admLoad();
  for(const k of ['p','n']){const root=$(k==='p'?'pm-share':'nm-share');
   [...root.children].forEach(el=>{if(el.classList.contains('authbox')){el.hidden=!need;if(need)el.innerHTML=authHTML(k)}else if(el.classList.contains('authline')){el.hidden=need;el.innerHTML=need?'':`<span><b>${esc(ME)}</b> 로그인 중</span><button type="button" data-logout>로그아웃</button>`}else if(el.id!=='pdemo'&&el.id!=='tdemo')el.style.display=need?'none':''})}}
 async function afterLogin(){topOpen=false;try{const W=await rpc('fr_whoami',{p_token:SESS}),w=W&&W[0];ADMIN=!!(w&&w.admin)}catch(e){}prayed={};mine=[];cur=null;drawn=false;myCount=0;
  try{const R=await rpc('fr_my_prayer',{p_token:SESS}),x=R&&R[0];myCount=x?x.my_count||0:0;if(x&&x.id)mine=[{dist:x.dist,role:x.role,camp:x.camp,name:x.name,text:x.body}]}catch(e){}
  gate();renderPray();loadT();syncNotes()}
-document.addEventListener('click',async e=>{if(e.target.closest('[data-toplogin]')){topOpen=!topOpen;gate();if(topOpen)$('aid-t').focus();return}
+document.addEventListener('click',async e=>{if(e.target.closest('[data-pwopen]')){pwOpen=!pwOpen;gate();if(pwOpen)$('pwOld').focus();return}
+ if(e.target.closest('[data-toplogin]')){topOpen=!topOpen;gate();if(topOpen)$('aid-t').focus();return}
  const a=e.target.closest('[data-am]');if(a){const k=a.closest('.authbox').dataset.k,v=$('aid-'+k).value;amode=a.dataset.am;gate();$('aid-'+k).value=v;$('aid-'+k).focus();return}
- if(e.target.closest('[data-logout]')){await flushNotes();try{await rpc('fr_logout',{p_token:SESS})}catch(err){}setSess();clearLocalNotes();prayed={};mine=[];cur=null;drawn=false;TL=[];gate();renderPray()}});
+ if(e.target.closest('[data-logout]')){pwOpen=false;await flushNotes();try{await rpc('fr_logout',{p_token:SESS})}catch(err){}setSess();clearLocalNotes();prayed={};mine=[];cur=null;drawn=false;TL=[];gate();renderPray()}});
 document.addEventListener('submit',async e=>{const f=e.target;if(!f.closest||!f.closest('.authbox'))return;e.preventDefault();
  const k=f.dataset.k,id=$('aid-'+k).value.trim().toLowerCase(),pw=$('apw-'+k).value,err=f.querySelector('.aerr'),btn=f.querySelector('button[type=submit]');
  if(!/^[a-z0-9_]{4,20}$/.test(id)){err.textContent='아이디는 영문 소문자, 숫자, _ 로 4–20자예요.';return}
@@ -1137,7 +1172,28 @@ document.addEventListener('submit',async e=>{const f=e.target;if(!f.closest||!f.
   await afterLogin()}
  catch(x){const m=String(x.message||x);err.textContent=/id taken/.test(m)?'이미 있는 아이디예요. 다른 아이디를 써 주세요.':/bad id/.test(m)?'아이디는 영문 소문자, 숫자, _ 로 4–20자예요.':/bad pw/.test(m)?'비밀번호는 6자 이상이에요.':'연결이 잠시 불안정해요. 잠시 후 다시 시도해 주세요.';btn.disabled=false}});
 function confirmDel(w){return window.confirm(`${w}을(를) 지울까요? 되돌릴 수 없어요.`)}
-async function admLoad(){try{const R=await rpc('fr_admin_stats',{p_token:SESS}),x=R&&R[0];if(x)$('admStats').innerHTML=`가입 <b>${x.accounts}</b>명 · 기도제목 <b>${x.prayers}</b>개 · 기도했어요 <b>${x.marks}</b>번<br>간증 <b>${x.testimonies}</b>개 · 반응 <b>${x.reactions}</b>개`}catch(e){$('admStats').textContent=errMsg(e)}}
+async function admLoad(){if(!ADMIN)return;try{const x=await rpc('fr_admin_live',{p_token:SESS});if(!x)return;
+ const td=n=>n?`<em>오늘 +${n}</em>`:'';const c=(v,l,t)=>`<div><b>${v}</b><span>${l}</span>${t||''}</div>`;
+ const D=(x.by_dist||[]).map(r=>`<tr><td>${esc(r.d)}</td><td>${r.p}</td><td>${r.t}</td></tr>`).join('');
+ $('admStats').innerHTML=`<div class="lv">${c(x.accounts,'가입자',td(x.accounts_today))}${c(x.login_1h,'최근 1시간 로그인한 사람')}${c(x.prayers,'올라온 기도제목',td(x.prayers_today))}${c(x.marks,'"기도했어요"',td(x.marks_today))}${c(x.pray_people,'기도해 준 사람')}${c(x.marks_1h,'최근 1시간 "기도했어요"')}${c(x.testimonies,'간증',td(x.testimonies_today))}${c(x.reactions,'간증 반응')}${c(x.note_users,'노트를 쓴 사람')}</div>${D?`<table class="lvd"><thead><tr><th>지구</th><th>기도제목</th><th>간증</th></tr></thead><tbody>${D}</tbody></table>`:''}`;
+ const t=new Date();$('admAt').textContent=`마지막 갱신 ${pad(t.getHours())}:${pad(t.getMinutes())}:${pad(t.getSeconds())} · 20초마다 자동 새로고침`}catch(e){$('admAt').textContent=errMsg(e)}
+ loadNotice()}
+setInterval(()=>{if(ADMIN&&LIVE&&!document.hidden&&$('g-admin').open)admLoad()},20000);
+$('g-admin').addEventListener('toggle',()=>{if($('g-admin').open)admLoad()});
+let NOTICE=null;
+async function loadNotice(){if(!LIVE)return;try{const R=await rpc('fr_notice'),n=R&&R[0];NOTICE=n||null;const el=$('notice');
+ if(n){const t=new Date(n.created_at);el.innerHTML=`<div class="nh"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>공지 · ${t.getMonth()+1}/${t.getDate()} ${pad(t.getHours())}:${pad(t.getMinutes())}</div><p>${esc(n.body)}</p>`;el.hidden=false}else{el.hidden=true;el.innerHTML=''}
+ if(ADMIN)$('admNowNotice').textContent=n?`지금 떠 있는 공지: "${n.body}"`:'지금 떠 있는 공지는 없어요.'}catch(e){}}
+setInterval(()=>{if(LIVE&&!document.hidden)loadNotice()},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&LIVE)loadNotice()});
+async function postNotice(b){const m=$('admNoticeMsg');try{await rpc('fr_admin_notice',{p_token:SESS,p_body:b});m.textContent=b?'공지를 올렸어요.':'공지를 내렸어요.';if(b)$('admNoticeTxt').value='';loadNotice()}catch(e){m.textContent=/too long/.test(String(e.message))?'300자 이내로 써 주세요.':errMsg(e)}}
+$('admNotice').addEventListener('submit',e=>{e.preventDefault();const b=$('admNoticeTxt').value.trim();if(!b){$('admNoticeMsg').textContent='공지 내용을 써 주세요.';return}postNotice(b)});
+$('admNoticeOff').addEventListener('click',()=>{if(window.confirm('지금 떠 있는 공지를 내릴까요?'))postNotice('')});
+document.addEventListener('submit',async e=>{if(e.target.id!=='pwform')return;e.preventDefault();const o=$('pwOld').value,n=$('pwNew').value,n2=$('pwNew2').value,m=$('pwMsg'),btn=e.target.querySelector('button');
+ if(!o){m.textContent='지금 비밀번호를 넣어 주세요.';return}if(n.length<6){m.textContent='새 비밀번호는 6자 이상이에요.';return}if(n!==n2){m.textContent='새 비밀번호 두 칸이 서로 달라요.';return}if(n===o){m.textContent='지금 비밀번호와 다른 비밀번호로 정해 주세요.';return}
+ btn.disabled=true;try{const ok=await rpc('fr_change_pw',{p_token:SESS,p_old:o,p_new:n});if(ok===false){m.textContent='지금 비밀번호가 맞지 않아요.';btn.disabled=false;return}
+  pwOpen=false;gate();const A=$('acct').querySelector('.abar span');if(A)A.insertAdjacentHTML('beforeend','<br><span class="small">비밀번호를 바꿨어요. 다른 기기에서는 다시 로그인해 주세요.</span>')}
+ catch(x){const s=String(x.message||x);m.textContent=/locked/.test(s)?'여러 번 틀려서 10분 동안 잠겼어요. 잠시 후 다시 해 주세요.':/bad pw/.test(s)?'새 비밀번호는 6–72자예요.':errMsg(x);btn.disabled=false}});
 $('admRefresh').addEventListener('click',admLoad);
 const JEMI=[['수원','수원지구','문혜련','JEMI수원','29923452518585'],['용인','용인지구','이승재A','JEMI용인','29923452518682'],['인천','인천지구','유명훈','JEMI인천','29923452518712'],['부천','부천지구','공주연','JEMI부천','29923452518801'],['성남','성남지구','고성찬','JEMI성남','29923452518828'],['안산','안산지구','박현영','JEMI안산','29923452518869'],['안양','안양지구','강정평','JEMI안양','29923452518877'],['의정부','의정부지구','장주혜','JEMI의정부','29923452518893'],['평안','평택안성지구','최은지','JEMI평택안성','29923452518933'],['아가페','아가페 (의료선교부)','정윤옥','JEMI의료선교','29923453318051']];
 function renderJemi(){const my=(prof&&prof.dist)||'';const L=[...JEMI.filter(x=>x[0]&&x[0]===my),...JEMI.filter(x=>!(x[0]&&x[0]===my))];
@@ -1154,7 +1210,7 @@ $('admPw').addEventListener('submit',async e=>{e.preventDefault();const u=$('adm
  catch(x){const m=String(x.message||x);$('admMsg').textContent=/no user/.test(m)?'그 아이디는 없어요.':/bad pw/.test(m)?'새 비밀번호는 6자 이상이에요.':errMsg(x)}});
 renderNow();renderSched();renderPray();route();
 (async()=>{try{if(await rpc('fr_ping')!==1){$('pvbox').hidden=false;return}}catch(e){$('pvbox').hidden=false;return}
- LIVE=true;prayed={};mine=[];$('pdemo').hidden=true;$('tdemo').hidden=true;
+ LIVE=true;loadNotice();prayed={};mine=[];$('pdemo').hidden=true;$('tdemo').hidden=true;
  if(SESS){try{const W=await rpc('fr_whoami',{p_token:SESS}),w=W&&W[0];ME=w?w.uid:'';ADMIN=!!(w&&w.admin);if(!ME)setSess()}catch(e){ME=''}}
  gate();if(!ME){renderPray();return}
  try{const R=await rpc('fr_my_prayer',{p_token:SESS}),x=R&&R[0];myCount=x?x.my_count||0:0;if(x&&x.id)mine=[{dist:x.dist,role:x.role,camp:x.camp,name:x.name,text:x.body}]}catch(e){}
