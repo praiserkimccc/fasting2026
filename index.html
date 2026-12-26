@@ -679,9 +679,9 @@ tr.me td{background:var(--soft)}
 <li>금식한 끼니 수만큼 섭식해요.</li>
 </ol></div></details>
 <details class="box" id="g-agape"><summary>아가페실 (의료)</summary><div class="in"><ul>
-<li><b>24시간 운영</b> · 장소는 추후 안내</li>
+<li><b>24시간 운영</b> · 생활관 E동 101호, 102호</li>
 <li>메스꺼움, 어지러움, 두통, 현기증, 근육통은 금식 중 흔한 증상이에요. 바로 오기보다는, 시간이 지나도 계속되면 방문해 주세요.</li>
-</ul></div></details>
+</ul><div class="blds" id="bldAgape" style="margin-top:12px"></div></div></details>
 
 <p class="sec">준비 중</p>
 <div class="box" style="padding:16px 18px"><p style="margin:0">저녁집회 스트리밍, 포토존, 기도학교 자료(드라이브 공유 예정)는 정해지면 이곳에 올라와요.</p></div>
@@ -750,7 +750,7 @@ const SUM={
  'g-fast':'물은 하루 7컵 정도, 조금씩 나누어 씹듯이 마셔요. 과격한 움직임은 피해요.',
  'g-place':'숙소는 생활관 A·B·C·D·F동, 섭식은 후생관이에요. 길찾기를 눌러 찾아가요.',
  'g-meal':'첫 끼는 김치 국물과 묽은 미음부터. 밀가루 음식과 육류는 피해요.',
- 'g-agape':'24시간 운영해요. 증상이 시간이 지나도 계속되면 방문해 주세요.',
+ 'g-agape':'생활관 E동 101·102호, 24시간 운영해요. 증상이 시간이 지나도 계속되면 방문해 주세요.',
  'g-booth':'08:00–22:00 대강당 로비. 분실물 접수, 생수 500원.',
  'g-shuttle':'천안아산역(KTX)은 3번 출구, 지하철 아산역은 1번 출구로 나오면 버스 승강장이에요.',
  'w-qt':'오늘의 풍삶 QT 본문과 묵상 길라잡이를 볼 수 있어요.',
@@ -835,7 +835,7 @@ let prof=store.get('fr-prof',{});
 function renderDist(){$('tb-district').innerHTML=DIST.map(d=>`<tr${prof.dist===d[0]?' class="me"':''}><td><b>${d[0]}</b>${prof.dist===d[0]?' · 우리 지구':''}</td><td class="rm">${d[1]}${go(d[1])}</td></tr>`).join('')}
 $('tb-bible').innerHTML=rows3(BIBLE);
 const bldBtn=b=>`<a href="${nav('호서대학교 아산캠퍼스 '+b)}" target="_blank" rel="noopener">${b}<span>${PIN}</span></a>`;
-$('bldRoom').innerHTML=['생활관 A동','생활관 B동','생활관 C동','생활관 D동','생활관 F동'].map(bldBtn).join('');
+$('bldAgape').innerHTML=bldBtn('생활관 E동');$('bldRoom').innerHTML=['생활관 A동','생활관 B동','생활관 C동','생활관 D동','생활관 F동'].map(bldBtn).join('');
 $('bldMeal').innerHTML=bldBtn('후생관');
 $('blds').innerHTML=BLDS.map(b=>`<a href="${nav('호서대학교 아산캠퍼스 '+b)}" target="_blank" rel="noopener">${b}<span>${PIN}</span></a>`).join('');
 const LEC_VIEW=[...LEC.filter(r=>r[1].startsWith('이종태')),...LEC.filter(r=>!r[1].startsWith('이종태'))];
