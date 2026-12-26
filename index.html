@@ -1082,7 +1082,7 @@ const WSQ={warm:{t:'Warm-up',d:'수련회를 시작하며 나를 돌아봐요.',
  wrap:{t:'Wrap-up',d:'수련회를 마치며 받은 은혜를 정리해요.',q:['금식수련회를 통해 깨달은 것은 무엇인가요?','광야에도 길을 내시는 하나님이지만, 내 안에 신뢰하기 어려운 영역은 무엇인가요?','모든 상황 속에서 하나님께 찬송을 올려드리기 위한 적용점은?']}};
 const ws=store.get('fr-ws',{});
 for(const k of ['warm','wrap']){const W=WSQ[k];
- $('nm-'+k).innerHTML=`<div class="card" id="n-${k}" style="gap:6px"><span style="font-size:24px;font-weight:700;line-height:1.2">${W.t}</span><span class="small">CCC 경인, 서울아가페 금식수련회 · ${W.d}</span>${W.q.map((q,i)=>`<div class="field" style="margin:14px 0 0"><label for="ws-${k}-${i}" style="color:var(--ink);font-size:15px">Q. ${q}</label><textarea id="ws-${k}-${i}" data-ws="${k}-${i}" rows="4">${esc(ws[k+'-'+i]||'')}</textarea></div>`).join('')}</div>
+ $('nm-'+k).innerHTML=`<div class="card" id="n-${k}" style="gap:6px"><span style="font-size:24px;font-weight:700;line-height:1.2">${W.t}</span><span class="small">CCC 경인, 서울아가페 금식수련회<br>${W.d}</span>${W.q.map((q,i)=>`<div class="field" style="margin:14px 0 0"><label for="ws-${k}-${i}" style="color:var(--ink);font-size:15px">Q. ${q}</label><textarea id="ws-${k}-${i}" data-ws="${k}-${i}" rows="4">${esc(ws[k+'-'+i]||'')}</textarea></div>`).join('')}</div>
 <p class="small" style="margin:10px 0">나만 보는 기록이에요. 다른 사람과 나누지 않아요. 로그인하면 어느 브라우저에서든 볼 수 있어요.</p>
 <button type="button" class="btn ghost" data-pdf="ws-${k}">${W.t} PDF로 저장</button><p class="small" id="pdfmsg-ws-${k}" role="status" style="margin:6px 0 0;text-align:center"></p>`}
 $('v-share').addEventListener('input',e=>{const t=e.target;if(t.dataset.ws){ws[t.dataset.ws]=t.value;store.set('fr-ws',ws);queueNote('w:'+t.dataset.ws,t.value)}});
