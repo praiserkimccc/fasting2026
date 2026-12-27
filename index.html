@@ -689,6 +689,16 @@ tr.me td{background:var(--soft)}
 <li>메스꺼움, 어지러움, 두통, 현기증, 근육통은 금식 중 흔한 증상이에요. 바로 오기보다는, 시간이 지나도 계속되면 방문해 주세요.</li>
 </ul><div class="blds" id="bldAgape" style="margin-top:12px"></div></div></details>
 
+<details class="box" id="g-event"><summary>금수 이벤트</summary><div class="in">
+<p style="margin:0 0 10px"><b>은혜, 감사, 기도제목을 나누며 함께 예수님께로 가는 길을 완성해요.</b></p>
+<ul>
+<li><b>구성</b> · 네모 칸이 그려진 판 5개 + 길이 그려진 종이(타일)</li>
+<li><b>참여 방법</b> · 종이에 이름과 내용을 적어, 5개의 판 중 원하는 곳에 자유롭게 붙여요.</li>
+</ul>
+<div class="gal" id="evgal"></div>
+<p class="small" style="margin:4px 0 0">START(NO WAY?)에서 GOAL(GOD’S WAY!)까지 타일이 이어지면 길이 완성돼요. 사진은 예시예요.</p>
+</div></details>
+
 <p class="sec">준비 중</p>
 <div class="box" style="padding:16px 18px"><p style="margin:0">저녁집회 스트리밍, 포토존, 기도학교 자료(드라이브 공유 예정)는 정해지면 이곳에 올라와요.</p></div>
 </section>
@@ -717,7 +727,7 @@ const errMsg=e=>{const m=String(e&&e.message||e);if(/login required/.test(m)){se
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const pad=n=>String(n).padStart(2,'0'),hm=m=>pad(Math.floor(m/60))+':'+pad(m%60),T=(h,m=0)=>h*60+m;
 
-const A={'d-school':'기도학교·성서강해 자료','g-room':'숙소','g-place':'숙소 · 섭식 장소','g-rules':'준수사항','g-map':'교내 지도','g-bible':'성서강해 장소','g-lecture':'선택특강 장소','g-district':'지구별 모임 장소','g-fast':'금식 중 주의사항','g-meal':'섭식 수칙','g-agape':'아가페실','g-booth':'안내 부스','g-shuttle':'셔틀 (천안아산역 ↔ 호서대)','w-qt':'오늘 QT','w-m1':'메시지 노트','w-m2':'메시지 노트','w-m3':'메시지 노트','w-m4':'메시지 노트','w-m5':'메시지 노트','p-share':'기도 뽑기','n-write':'간증 나누기','n-warm':'Warm-up','n-wrap':'Wrap-up','p-cards':'기도카드','s-list':'찬양 재생목록','a-offer':'JEMI 헌신결의'};
+const A={'d-school':'기도학교·성서강해 자료','g-room':'숙소','g-place':'숙소 · 섭식 장소','g-rules':'준수사항','g-map':'교내 지도','g-bible':'성서강해 장소','g-lecture':'선택특강 장소','g-district':'지구별 모임 장소','g-fast':'금식 중 주의사항','g-meal':'섭식 수칙','g-agape':'아가페실','g-booth':'안내 부스','g-event':'금수 이벤트','g-shuttle':'셔틀 (천안아산역 ↔ 호서대)','w-qt':'오늘 QT','w-m1':'메시지 노트','w-m2':'메시지 노트','w-m3':'메시지 노트','w-m4':'메시지 노트','w-m5':'메시지 노트','p-share':'기도 뽑기','n-write':'간증 나누기','n-warm':'Warm-up','n-wrap':'Wrap-up','p-cards':'기도카드','s-list':'찬양 재생목록','a-offer':'JEMI 헌신결의'};
 const M={
  reg:'도착하셨나요? 이불과 베개 챙기셨죠?\n숙소에 짐을 두고, 총단 인도 하에 움직여주세요.',meet:'예배 시간이에요. 휴대폰은 잠시 내려두고 말씀에 집중해요.',
  school:'성경과 노트를 챙겨 강의실로 모여 주세요. 기도학교는 교육문화관이에요.',rest:'잠시 쉬어 가요. 물은 조금씩 나누어 씹듯이 마셔 주세요.',
@@ -869,7 +879,7 @@ $('lq').addEventListener('input',renderLec);renderLec();renderDist();
 
 // galleries + lightbox
 const gal=(id,L)=>$(id).innerHTML=L.map(([src,alt])=>`<button type="button" data-src="${src}"><img src="${src}" alt="${esc(alt)}" loading="lazy"></button>`).join('');
-gal('shutgal',[['img/shuttle-stop.webp','천안아산역 3번 출구 앞 고가 아래 버스 승강장. 관광버스가 서 있는 전세버스 승차장']]);
+gal('evgal',[['img/event-board.webp','금수 이벤트 판 예시. 아래 START에서 위 GOAL까지 길이 그려진 타일이 이어진 모습']]);gal('shutgal',[['img/shuttle-stop.webp','천안아산역 3번 출구 앞 고가 아래 버스 승강장. 관광버스가 서 있는 전세버스 승차장']]);
 gal('mapgal',[['img/campus-map.webp','호서대 아산캠퍼스 지도: 전체 집회장, 숙소 A·B동과 C·D·E동, 예술관, 조형관, 보건관, 자연대, 2공학관, 1공학관, 강석규관, 행복 기숙사, 입구 위치'],['img/photo-hall.webp','집회장 교육문화회관 정면 사진: 왼쪽은 강의실, 오른쪽은 숙소 방향']]);
 const QT={29:[['img/qt-29-1.webp','12월 29일 QT 본문 룻기 3:6-18'],['img/qt-29-2.webp','12월 29일 참고와 적용'],['img/qt-guide-1.webp','주간 묵상 길라잡이 28일, 29일']],30:[['img/qt-30-1.webp','12월 30일 QT 본문 룻기 4:1-10'],['img/qt-30-2.webp','12월 30일 참고와 적용'],['img/qt-guide-2.webp','주간 묵상 길라잡이 30일, 31일']]};
 let qd=29;function renderQt(){$('qtdays').innerHTML=[29,30].map(d=>`<button type="button" data-q="${d}" aria-pressed="${d===qd}">12월 ${d}일</button>`).join('');gal('qtgal',QT[qd])}
