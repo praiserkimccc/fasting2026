@@ -587,6 +587,7 @@ tr.me td{background:var(--soft)}
 <details class="box" id="g-live" open><summary>저녁집회 스트리밍</summary><div class="in">
 <p style="margin:0 0 12px">집회장에 함께하지 못할 때 유튜브 라이브로 함께 예배해요.</p>
 <div class="mrow" style="border-top:0"><span><b>12/28 (월)</b> 첫째날 저녁집회 · 18:30</span><a class="go" href="https://www.youtube.com/live/eXX4XglGCKQ" target="_blank" rel="noopener">라이브 보기</a></div>
+<div class="mrow"><span><b>12/29 (화)</b> 둘째날 헌신집회 · 16:45</span><a class="go" href="https://www.youtube.com/live/EZr8uvqghA4" target="_blank" rel="noopener">라이브 보기</a></div>
 </div></details>
 <p class="sec">이벤트</p>
 <details class="box" id="g-event"><summary>금수 이벤트</summary><div class="in">
@@ -766,7 +767,7 @@ const M={
 };
 const S=[
  {label:'12/28 (월)',theme:'Forget All',items:[[T(11),T(13,30),'등록','reg',['g-room','n-warm','g-rules','g-map']],[T(13,30),T(14,30),'오프닝집회 (김용석 간사)','meet',['s-list','p-cards']],[T(14,30),T(14,45),'교육장소로 이동','move',['g-bible','g-map'],'기도학교는 교육문화관, 성서강해는 강의별 강의실로 가요.'],[T(14,45),T(17,45),'기도학교 #1, 성서강해 #1','school',['d-school','g-bible']],[T(17,45),T(18,30),'휴식','rest',['g-fast','g-agape']],[T(18,30),T(22),'저녁집회 (류정길 목사)','meet',['w-m1','g-live','s-list']],[T(22),T(22,15),'숙소로 이동','move',['g-room-note','g-map'],'숙소로 이동해서 순별 모임을 준비해요.'],[T(22,15),T(23),'순별 모임','group',['p-share']],[T(23),T(24),'세면 및 취침','sleep',['n-write','g-rules']]]},
- {label:'12/29 (화)',theme:'I will make a way',items:[[T(6),T(7),'새벽기도','dawn',['w-m2','s-list']],[T(7),T(8),'세면','wash',['w-qt']],[T(8),T(8,45),'QT','qt',['w-qt']],[T(8,45),T(9),'교육장소로 이동','move',['g-bible','g-map']],[T(9),T(11),'기도학교 #2, 성서강해 #2','school',['d-school','g-bible']],[T(11),T(11,15),'교육문화관으로 이동','move',['g-map'],'Free Prayer를 위해 교육문화관으로 모여 주세요.'],[T(11,15),T(12,15),'Free Prayer','free',['p-share','p-cards','s-list']],[T(12,15),T(12,30),'교육장소로 이동','move',['g-lecture','g-map'],'신청한 선택특강 강의실로 가요. 제1공학관 6층은 3층 출입구 앞 계단으로 올라가요.'],[T(12,30),T(14,30),'선택특강','lecture',['g-lecture','g-map']],[T(14,30),T(14,45),'숙소로 이동','move',['g-place','g-meal','g-map'],'숙소로 이동해 주세요.'],[T(14,45),T(16,30),'섭식','meal',['a-eat','g-meal','g-place']],[T(16,30),T(16,45),'교육문화관으로 이동','move',['s-list','g-map'],'헌신집회를 위해 교육문화관으로 모여 주세요.'],[T(16,45),T(20,45),'헌신집회 (박성민 목사)','meet',['w-m3','a-offer','s-list']],[T(20,45),T(21),'지구별모임으로 이동','move',['g-district','g-map'],'우리 지구 모임 장소로 가요.'],[T(21),T(23),'지구 및 캠퍼스 모임','group',['g-district']],[T(23),T(24),'세면 및 취침','sleep',['n-write','g-rules']]]},
+ {label:'12/29 (화)',theme:'I will make a way',items:[[T(6),T(7),'새벽기도','dawn',['w-m2','s-list']],[T(7),T(8),'세면','wash',['w-qt']],[T(8),T(8,45),'QT','qt',['w-qt']],[T(8,45),T(9),'교육장소로 이동','move',['g-bible','g-map']],[T(9),T(11),'기도학교 #2, 성서강해 #2','school',['d-school','g-bible']],[T(11),T(11,15),'교육문화관으로 이동','move',['g-map'],'Free Prayer를 위해 교육문화관으로 모여 주세요.'],[T(11,15),T(12,15),'Free Prayer','free',['p-share','p-cards','s-list']],[T(12,15),T(12,30),'교육장소로 이동','move',['g-lecture','g-map'],'신청한 선택특강 강의실로 가요. 제1공학관 6층은 3층 출입구 앞 계단으로 올라가요.'],[T(12,30),T(14,30),'선택특강','lecture',['g-lecture','g-map']],[T(14,30),T(14,45),'숙소로 이동','move',['g-place','g-meal','g-map'],'숙소로 이동해 주세요.'],[T(14,45),T(16,30),'섭식','meal',['a-eat','g-meal','g-place']],[T(16,30),T(16,45),'교육문화관으로 이동','move',['s-list','g-map'],'헌신집회를 위해 교육문화관으로 모여 주세요.'],[T(16,45),T(20,45),'헌신집회 (박성민 목사)','meet',['w-m3','g-live','a-offer','s-list']],[T(20,45),T(21),'지구별모임으로 이동','move',['g-district','g-map'],'우리 지구 모임 장소로 가요.'],[T(21),T(23),'지구 및 캠퍼스 모임','group',['g-district']],[T(23),T(24),'세면 및 취침','sleep',['n-write','g-rules']]]},
  {label:'12/30 (수)',theme:'Honor Me',items:[[T(6),T(7),'새벽기도','dawn',['w-m4','s-list']],[T(7),T(8),'세면 및 QT','qt',['w-qt']],[T(8),T(9,30),'섭식','meal',['a-eat','g-meal','g-place']],[T(9,30),T(10),'퇴실','out',['g-booth']],[T(10),T(11,30),'클로징집회 (임산호 간사)','meet',['w-m5','n-wrap','s-list']],[T(11,30),T(13),'정리 및 귀가','home',['n-wrap','g-shuttle','g-booth']]]}
 ];
 const link=k=>`<a href="#${k}">${A[k]}</a>`;
@@ -795,7 +796,7 @@ const SUM={
  'g-place':'숙소는 생활관 A·B·C·D·F동, 섭식은 후생관이에요. 길찾기를 눌러 찾아가요.',
  'g-meal':'첫 끼는 김치 국물과 묽은 미음부터. 밀가루 음식과 육류는 피해요.',
  'g-agape':'생활관 E동 101호, 24시간 운영해요. 증상이 시간이 지나도 계속되면 방문해 주세요.',
- 'g-booth':'08:00–22:00 교육문화관 로비. 분실물 접수, 생수 500원.','g-room-note':'주의사항을 꼭 확인해주세요.','a-eat':'지구별 섭식 순서를 확인하고 차례에 맞춰 와 주세요.','g-live':'첫째날 저녁집회를 유튜브 라이브로 함께 볼 수 있어요.',
+ 'g-booth':'08:00–22:00 교육문화관 로비. 분실물 접수, 생수 500원.','g-room-note':'주의사항을 꼭 확인해주세요.','a-eat':'지구별 섭식 순서를 확인하고 차례에 맞춰 와 주세요.','g-live':'집회를 유튜브 라이브로 함께 볼 수 있어요.',
  'g-shuttle':'천안아산역(KTX)은 3번 출구, 지하철 아산역은 1번 출구로 나오면 버스 승강장이에요.',
  'w-qt':'오늘의 풍삶 QT 본문과 묵상 길라잡이를 볼 수 있어요.',
  'n-warm':'수련회를 시작하며 세 가지 질문으로 나를 돌아봐요. 나만 보는 기록이에요.',
