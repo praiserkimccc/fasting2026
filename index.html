@@ -442,6 +442,7 @@ tr.me td{background:var(--soft)}
 
 <section class="view" id="v-ad">
 <h2>광고</h2>
+<a class="card" id="a-survey" href="https://forms.gle/F8woeuXLqYUpvi6M9" target="_blank" rel="noopener" style="margin-top:12px;text-decoration:none;color:inherit;display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:10px"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:17px;font-weight:700;line-height:1.4">수련회 피드백 설문</span><span class="small">받은 은혜와 아쉬웠던 점을 들려주세요.</span></span><span class="small" style="font-weight:600;color:var(--acc);white-space:nowrap">설문하기 ›</span></a>
 <button type="button" class="card adopen" data-set="eve1" id="a-eve1" style="margin-top:12px;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:10px"><span style="font-size:17px;font-weight:700;line-height:1.4">첫째날 저녁집회 광고</span><span class="small" style="font-weight:600;color:var(--acc);white-space:nowrap">광고 보기 (12장) ›</span></button>
 <div class="card" id="a-meal" style="margin-top:12px;gap:6px">
 <span style="font-size:17px;font-weight:700;line-height:1.4">추가 식사 신청자 안내</span>
@@ -830,8 +831,10 @@ function renderNow(){btShow();
   if(s.gap){main=`<div class="when"><span>${day}</span></div><p class="big">지금은 <b>쉬는</b> 시간이에요</p><div class="next">${nxt}</div>`}
   else{const c=s.cur,pct=Math.round((s.m-c[0])/(c[1]-c[0])*100);keys=c[4];
    main=`<div class="when"><span>${day} · ${hm(c[0])}–${hm(c[1])}</span></div><p class="big">지금은 <b>${esc(c[2].replace(/ \(.+\)/,''))}</b>${c[3]==='move'?'하는':''} 시간입니다</p><p>${String(c[5]||M[c[3]]).replace(/\n/g,'<br>')}</p><div class="next">${nxt}</div>`}}
- const html=`<div class="sd hero1">${main}</div>`+ADS.filter(a=>adOn(a,s)).map(adSlide).join('')+keys.map(infoSlide).join(''),sl=$('sl');
- const sig=keys.join()+'|'+ADS.filter(a=>adOn(a,s)).length;if(sl.dataset.k!==sig)slIdx=0;sl.dataset.k=sig;
+ const svOn=!s.pre&&(s.post||s.di>=2);
+ const sv=svOn?`<div class="sd hero1"><span class="lab">피드백 설문</span><span class="ttl">수련회 피드백 설문에 참여해 주세요</span><p>받은 은혜와 아쉬웠던 점을 들려주세요. 다음 수련회를 준비하는 데 큰 힘이 돼요.</p><a class="more" href="https://forms.gle/F8woeuXLqYUpvi6M9" target="_blank" rel="noopener">설문하러 가기 →</a></div>`:'';
+ const html=sv+`<div class="sd hero1">${main}</div>`+ADS.filter(a=>adOn(a,s)).map(adSlide).join('')+keys.map(infoSlide).join(''),sl=$('sl');
+ const sig=(svOn?'S|':'')+keys.join()+'|'+ADS.filter(a=>adOn(a,s)).length;if(sl.dataset.k!==sig)slIdx=0;sl.dataset.k=sig;
  if(sl.dataset.h!==html){sl.dataset.h=html;sl.innerHTML=html;slIdx=Math.min(slIdx,sl.children.length-1);sl.scrollLeft=slIdx*sl.clientWidth}
  slUpd();
 }
